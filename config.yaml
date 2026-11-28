@@ -1,6 +1,6 @@
 github:
-  owner: ''
-  repo: daily-paper-reader
+  owner: Bsh54
+  repo: blog-shadrakbessanh
 arxiv_paper_setting:
   mode: standard
   days_window: 9
@@ -25,3 +25,403 @@ subscriptions:
     stage: A
     diff_threshold_pct: 15
   keyword_recall_mode: or
+  intent_profiles:
+
+    - tag: NLP-LR
+      description: NLP for low-resource and African languages
+      enabled: true
+      keywords:
+        - keyword: low-resource languages
+          keyword_fr: langues peu dotees
+          query: NLP methods for low-resource and endangered languages
+        - keyword: African languages NLP
+          keyword_fr: TAL langues africaines
+          query: natural language processing for African languages
+        - keyword: Fon language
+          keyword_fr: langue Fon
+          query: Fongbe Fon language processing and resources
+        - keyword: Swahili
+          keyword_fr: Swahili
+          query: Swahili language models and datasets
+        - keyword: Yoruba
+          keyword_fr: Yoruba
+          query: Yoruba NLP resources and benchmarks
+        - keyword: parallel corpus
+          keyword_fr: corpus parallele
+          query: building parallel corpora for low-resource machine translation
+        - keyword: cross-lingual transfer
+          keyword_fr: transfert interlingue
+          query: cross-lingual transfer learning for low-resource languages
+      intent_queries:
+        - query: multilingual LLMs performance on African languages
+          query_fr: performance des LLM multilingues sur les langues africaines
+          enabled: true
+          source: manual
+        - query: dataset creation for under-represented languages
+          query_fr: creation de jeux de donnees pour les langues sous-representees
+          enabled: true
+          source: manual
+        - query: speech recognition for low-resource African languages
+          query_fr: reconnaissance vocale pour langues africaines peu dotees
+          enabled: true
+          source: manual
+
+    - tag: AFR-AI
+      description: AI applied to African contexts (health, agriculture, finance, mobility)
+      enabled: true
+      keywords:
+        - keyword: AI Africa
+          keyword_fr: IA Afrique
+          query: artificial intelligence applications in African contexts
+        - keyword: AI agriculture
+          keyword_fr: IA agriculture
+          query: machine learning for smallholder agriculture and crop monitoring
+        - keyword: AI health Africa
+          keyword_fr: IA sante Afrique
+          query: AI for health equity and disease detection in Africa
+        - keyword: digital public goods
+          keyword_fr: biens publics numeriques
+          query: open-source digital public goods and infrastructure
+        - keyword: fintech Africa
+          keyword_fr: fintech Afrique
+          query: AI and machine learning for African fintech and mobile money
+      intent_queries:
+        - query: AI deployment challenges in emerging markets
+          query_fr: enjeux de deploiement de l IA sur les marches emergents
+          enabled: true
+          source: manual
+        - query: ethical AI for the Global South
+          query_fr: IA ethique pour les Suds globaux
+          enabled: true
+          source: manual
+
+    - tag: DID
+      description: Digital identity, verifiable credentials, decentralized identity
+      enabled: true
+      keywords:
+        - keyword: digital identity
+          keyword_fr: identite numerique
+          query: digital identity systems and architectures
+        - keyword: verifiable credentials
+          keyword_fr: credentials verifiables
+          query: W3C verifiable credentials and selective disclosure
+        - keyword: decentralized identifiers
+          keyword_fr: identifiants decentralises
+          query: DID methods and decentralized identity
+        - keyword: self-sovereign identity
+          keyword_fr: identite auto-souveraine
+          query: self-sovereign identity frameworks and user agency
+        - keyword: eSignet MOSIP
+          keyword_fr: eSignet MOSIP
+          query: modular open-source identity platforms and national ID
+        - keyword: zero-knowledge proofs
+          keyword_fr: preuves a divulgation nulle
+          query: zero-knowledge proofs for privacy-preserving identity
+      intent_queries:
+        - query: privacy-preserving digital identity systems
+          query_fr: systemes d identite numerique preservant la vie privee
+          enabled: true
+          source: manual
+        - query: biometric identity and civil registration
+          query_fr: identite biometrique et enregistrement civil
+          enabled: true
+          source: manual
+
+    - tag: RAG
+      description: Retrieval-augmented generation, grounded LLMs, anti-hallucination
+      enabled: true
+      keywords:
+        - keyword: retrieval augmented generation
+          keyword_fr: generation augmentee par recuperation
+          query: retrieval-augmented generation methods and architectures
+        - keyword: grounded language models
+          keyword_fr: modeles de langue ancres
+          query: grounded generation and factual consistency
+        - keyword: hallucination mitigation
+          keyword_fr: mitigation des hallucinations
+          query: reducing hallucinations in large language models
+        - keyword: dense retrieval
+          keyword_fr: recuperation dense
+          query: dense passage retrieval and vector search
+        - keyword: knowledge graphs LLM
+          keyword_fr: graphes de connaissances LLM
+          query: knowledge graph augmented language models
+        - keyword: long context retrieval
+          keyword_fr: recuperation contexte long
+          query: long-context retrieval and in-context learning
+      intent_queries:
+        - query: evaluation of RAG systems and benchmarks
+          query_fr: evaluation des systemes RAG et benchmarks
+          enabled: true
+          source: manual
+        - query: graph RAG and hybrid retrieval architectures
+          query_fr: graph RAG et architectures de recuperation hybrides
+          enabled: true
+          source: manual
+
+    - tag: AGENTS
+      description: LLM agents, tool use, multi-agent systems
+      enabled: true
+      keywords:
+        - keyword: LLM agents
+          keyword_fr: agents LLM
+          query: autonomous LLM agents and planning
+        - keyword: tool use LLM
+          keyword_fr: utilisation d outils LLM
+          query: tool use and function calling in language models
+        - keyword: multi-agent systems
+          keyword_fr: systemes multi-agents
+          query: multi-agent coordination and communication
+        - keyword: agentic workflow
+          keyword_fr: flux de travail agentique
+          query: agentic workflows and task decomposition
+        - keyword: computer use agents
+          keyword_fr: agents d utilisation informatique
+          query: computer-use agents and GUI automation
+        - keyword: ReAct agents
+          keyword_fr: agents ReAct
+          query: reasoning and acting with language models
+      intent_queries:
+        - query: evaluation of agent benchmarks and reliability
+          query_fr: evaluation des benchmarks d agents et fiabilite
+          enabled: true
+          source: manual
+        - query: production-grade agent systems and failure modes
+          query_fr: systemes d agents en production et modes d echec
+          enabled: true
+          source: manual
+
+    - tag: LLM
+      description: Large language models, training, architectures, evaluation
+      enabled: true
+      keywords:
+        - keyword: large language models
+          keyword_fr: grands modeles de langue
+          query: large language model architectures and training
+        - keyword: mixture of experts
+          keyword_fr: melange d experts
+          query: mixture of experts architectures and routing
+        - keyword: pretraining
+          keyword_fr: pre-entrainement
+          query: pretraining strategies and data curation
+        - keyword: fine-tuning
+          keyword_fr: ajustement fin
+          query: supervised fine-tuning and instruction tuning
+        - keyword: RLHF DPO
+          keyword_fr: RLHF DPO
+          query: reinforcement learning from human feedback and preference optimization
+        - keyword: evaluation benchmarks
+          keyword_fr: benchmarks d evaluation
+          query: LLM evaluation benchmarks and leaderboards
+      intent_queries:
+        - query: state-of-the-art open-weight language models
+          query_fr: modeles de langue a poids ouverts de pointe
+          enabled: true
+          source: manual
+        - query: data-efficient LLM training methods
+          query_fr: methodes d entrainement de LLM efficaces en donnees
+          enabled: true
+          source: manual
+
+    - tag: SPEECH
+      description: Speech recognition, TTS, voice agents, audio LLMs
+      enabled: true
+      keywords:
+        - keyword: automatic speech recognition
+          keyword_fr: reconnaissance vocale automatique
+          query: automatic speech recognition systems and models
+        - keyword: text-to-speech
+          keyword_fr: synthese vocale
+          query: neural text-to-speech synthesis
+        - keyword: voice agents
+          keyword_fr: agents vocaux
+          query: voice-based conversational agents and streaming
+        - keyword: Whisper
+          keyword_fr: Whisper
+          query: Whisper and robust multilingual ASR
+        - keyword: speech translation
+          keyword_fr: traduction vocale
+          query: direct speech-to-speech translation models
+      intent_queries:
+        - query: speech models for African language coverage
+          query_fr: modeles de parole pour la couverture des langues africaines
+          enabled: true
+          source: manual
+        - query: streaming speech-to-text latency optimization
+          query_fr: optimisation de latence pour la transcription en streaming
+          enabled: true
+          source: manual
+
+    - tag: VISION
+      description: Computer vision, vision-language models, generative imagery
+      enabled: true
+      keywords:
+        - keyword: vision language models
+          keyword_fr: modeles vision langage
+          query: vision-language models and multimodal reasoning
+        - keyword: object detection
+          keyword_fr: detection d objets
+          query: object detection architectures and benchmarks
+        - keyword: image generation
+          keyword_fr: generation d images
+          query: text-to-image generation and diffusion models
+        - keyword: video understanding
+          keyword_fr: comprehension video
+          query: video understanding and temporal reasoning
+        - keyword: medical imaging
+          keyword_fr: imagerie medicale
+          query: medical imaging and diagnostic AI
+      intent_queries:
+        - query: efficient vision-language model inference
+          query_fr: inference efficace des modeles vision langage
+          enabled: true
+          source: manual
+        - query: document understanding and layout analysis
+          query_fr: comprehension de documents et analyse de mise en page
+          enabled: true
+          source: manual
+
+    - tag: REASON
+      description: Reasoning, chain-of-thought, planning, math LLMs
+      enabled: true
+      keywords:
+        - keyword: chain of thought
+          keyword_fr: chaine de pensee
+          query: chain-of-thought reasoning and intermediate steps
+        - keyword: reasoning LLM
+          keyword_fr: LLM de raisonnement
+          query: large language model reasoning capabilities
+        - keyword: mathematical reasoning
+          keyword_fr: raisonnement mathematique
+          query: mathematical reasoning benchmarks and methods
+        - keyword: planning LLM
+          keyword_fr: planification LLM
+          query: planning and world modeling with language models
+        - keyword: test time compute
+          keyword_fr: calcul au moment du test
+          query: test-time compute scaling and inference
+      intent_queries:
+        - query: efficient reasoning models under compute constraints
+          query_fr: modeles de raisonnement efficaces sous contraintes de calcul
+          enabled: true
+          source: manual
+        - query: self-consistency and verifier-based reasoning
+          query_fr: raisonnement auto-coherent et base sur un verificateur
+          enabled: true
+          source: manual
+
+    - tag: EFF
+      description: Model efficiency, quantization, distillation, edge inference
+      enabled: true
+      keywords:
+        - keyword: model quantization
+          keyword_fr: quantification de modeles
+          query: model quantization methods and deployment
+        - keyword: knowledge distillation
+          keyword_fr: distillation de connaissances
+          query: knowledge distillation and model compression
+        - keyword: edge inference
+          keyword_fr: inference en peripherie
+          query: edge and on-device model inference
+        - keyword: KV cache
+          keyword_fr: cache KV
+          query: KV cache optimization and attention efficiency
+        - keyword: speculative decoding
+          keyword_fr: decodage speculatif
+          query: speculative decoding and generation acceleration
+      intent_queries:
+        - query: on-device LLMs for resource-constrained environments
+          query_fr: LLM sur appareil pour environnements contraints
+          enabled: true
+          source: manual
+        - query: serving LLMs efficiently at scale
+          query_fr: servir les LLM efficacement a l echelle
+          enabled: true
+          source: manual
+
+    - tag: SAFETY
+      description: AI safety, alignment, evaluation, red teaming
+      enabled: true
+      keywords:
+        - keyword: AI safety
+          keyword_fr: securite de l IA
+          query: AI safety research and alignment
+        - keyword: alignment
+          keyword_fr: alignement
+          query: language model alignment and preference learning
+        - keyword: red teaming LLM
+          keyword_fr: red teaming des LLM
+          query: red teaming and adversarial evaluation of language models
+        - keyword: jailbreak
+          keyword_fr: jailbreak
+          query: jailbreak and prompt injection attacks on LLMs
+        - keyword: mechanistic interpretability
+          keyword_fr: interpretabilite mecaniste
+          query: mechanistic interpretability of neural networks
+      intent_queries:
+        - query: evaluating LLM robustness and safety at deployment
+          query_fr: evaluation de la robustesse et de la securite des LLM en deploiement
+          enabled: true
+          source: manual
+        - query: bias and fairness in deployed language models
+          query_fr: biais et equite dans les modeles de langue deployes
+          enabled: true
+          source: manual
+
+    - tag: CODE
+      description: Code LLMs, agentic coding, autonomous software engineering
+      enabled: true
+      keywords:
+        - keyword: code generation
+          keyword_fr: generation de code
+          query: code generation and code language models
+        - keyword: agentic coding
+          keyword_fr: codage agentique
+          query: agentic coding assistants and autonomous developers
+        - keyword: software engineering LLM
+          keyword_fr: LLM genie logiciel
+          query: LLMs for software engineering tasks and SWE-bench
+        - keyword: code review automation
+          keyword_fr: automatisation des revues de code
+          query: automated code review and static analysis with LLMs
+        - keyword: repo-level coding
+          keyword_fr: codage au niveau du depot
+          query: repository-scale code understanding and editing
+      intent_queries:
+        - query: benchmarking autonomous coding agents on real tasks
+          query_fr: evaluation des agents de codage autonomes sur des taches reelles
+          enabled: true
+          source: manual
+        - query: hallucination and correctness in code-generating LLMs
+          query_fr: hallucination et correction dans les LLM de generation de code
+          enabled: true
+          source: manual
+
+    - tag: IMPACT
+      description: AI for social good, SDG, equity, policy
+      enabled: true
+      keywords:
+        - keyword: AI for social good
+          keyword_fr: IA pour le bien commun
+          query: AI applications for social good and sustainable development
+        - keyword: AI equity
+          keyword_fr: equite dans l IA
+          query: equity and access in AI deployment
+        - keyword: AI policy
+          keyword_fr: politique de l IA
+          query: AI policy regulation and governance
+        - keyword: climate AI
+          keyword_fr: IA climat
+          query: machine learning for climate and sustainability
+        - keyword: AI education
+          keyword_fr: IA education
+          query: AI in education and personalized learning
+      intent_queries:
+        - query: measuring real-world impact of AI deployments
+          query_fr: mesurer l impact reel des deploiements d IA
+          enabled: true
+          source: manual
+        - query: AI policy and the Global South
+          query_fr: politique de l IA et les Suds globaux
+          enabled: true
+          source: manual
