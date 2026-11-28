@@ -2,17 +2,37 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+
+interface ArticleData {
+  publishedTime: string;
+  modifiedTime?: string;
+  authors?: string[];
+  tags?: string[];
+  section?: string;
+  sourceUrl?: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
+  path?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  article?: ArticleData;
+  noindex?: boolean;
 }
 
 const {
   title = 'Shadrak Bessanh — Writing on AI',
   description = 'An AI engineer from Benin writing about retrieval, agents, multilingual systems and what matters for the Global South.',
-  canonical,
+  path = Astro.url.pathname,
+  image,
+  imageAlt,
+  type = 'website',
+  article,
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -20,14 +40,17 @@ const {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content={description}>
-  {canonical && <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#FBF8F3">
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
+  <SEO
+    title={title}
+    description={description}
+    path={path}
+    image={image}
+    imageAlt={imageAlt}
+    type={type}
+    article={article}
+    noindex={noindex}
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>

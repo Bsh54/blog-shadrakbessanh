@@ -1,0 +1,197 @@
+---
+// SEO.astro — centralises every tag that helps indexing and social sharing.
+// Pass `article` props on article pages, leave empty on list pages.
+
+const SITE = 'https://blog.shadrakbessanh.me';
+const DEFAULT_IMAGE = `${SITE}/avatar.jpg`;
+const AUTHOR = 'Shadrak Bessanh';
+const SAME_AS = [
+  'https://shadrakbessanh.me',
+  'https://github.com/Bsh54',
+  'https://www.linkedin.com/in/shadrak-bessanh',
+];
+
+interface ArticleData {
+  publishedTime: string;
+  modifiedTime?: string;
+  authors?: string[];
+  tags?: string[];
+  section?: string;
+  sourceUrl?: string;
+  wordCount?: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  article?: ArticleData;
+  titleFr?: string;
+  descriptionFr?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = '/',
+  image = DEFAULT_IMAGE,
+  imageAlt = title,
+  type = 'website',
+  article,
+  titleFr,
+  descriptionFr,
+  noindex = false,
+} = Astro.props;
+
+const url = new URL(path, SITE).toString();
+const absoluteImage = image.startsWith('http') ? image : new URL(image, SITE).toString();
+
+// JSON-LD: BlogPosting for articles, Blog + Person for the root.
+const personSchema = {
+  '@type': 'Person',
+  '@id': `${SITE}/#person`,
+  name: AUTHOR,
+  url: SITE,
+  image: DEFAULT_IMAGE,
+  sameAs: SAME_AS,
+  jobTitle: 'AI engineer',
+  nationality: { '@type': 'Country', name: 'Benin' },
+};
+
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: AUTHOR,
+  url: SITE,
+  logo: {
+    '@type': 'ImageObject',
+    url: DEFAULT_IMAGE,
+    width: 800,
+    height: 800,
+  },
+  founder: { '@id': `${SITE}/#person` },
+  sameAs: SAME_AS,
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: SITE,
+  name: 'Shadrak Bessanh — Writing on AI',
+  description:
+    'Daily AI research notes and personal essays by Shadrak Bessanh.',
+  inLanguage: ['en', 'fr'],
+  publisher: { '@id': `${SITE}/#organization` },
+  author: { '@id': `${SITE}/#person` },
+};
+
+let graph: any[] = [personSchema, organizationSchema, websiteSchema];
+
+if (type === 'article' && article) {
+  const articleSchema: any = {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    headline: title,
+    description,
+    image: absoluteImage,
+    datePublished: article.publishedTime,
+    dateModified: article.modifiedTime || article.publishedTime,
+    author: { '@id': `${SITE}/#person` },
+    publisher: { '@id': `${SITE}/#organization` },
+    url,
+    inLanguage: 'en',
+    keywords: article.tags?.join(', '),
+    articleSection: article.section,
+    isAccessibleForFree: true,
+    wordCount: article.wordCount,
+  };
+  if (article.sourceUrl) {
+    articleSchema.citation = {
+      '@type': 'ScholarlyArticle',
+      url: article.sourceUrl,
+    };
+  }
+  graph.push(articleSchema);
+
+  // Breadcrumb for article pages
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Writing', item: SITE },
+      { '@type': 'ListItem', position: 2, name: article.section || 'Article', item: url },
+    ],
+  });
+} else {
+  // Blog schema for the root listing
+  graph.push({
+    '@type': 'Blog',
+    '@id': `${SITE}/#blog`,
+    url: SITE,
+    name: 'Shadrak Bessanh — Writing on AI',
+    description,
+    inLanguage: ['en', 'fr'],
+    author: { '@id': `${SITE}/#person` },
+    publisher: { '@id': `${SITE}/#organization` },
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+// Hreflang alternates: ?lang=fr on same URL
+const frUrl = url.includes('?') ? `${url}&lang=fr` : `${url}?lang=fr`;
+const enUrl = url;
+---
+<!-- Primary meta -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={AUTHOR} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+<link rel="canonical" href={url} />
+
+<!-- Hreflang -->
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="fr" href={frUrl} />
+<link rel="alternate" hreflang="x-default" href={enUrl} />
+
+<!-- Feeds -->
+<link rel="alternate" type="application/rss+xml" title="Shadrak Bessanh — Writing on AI" href={`${SITE}/rss.xml`} />
+<link rel="sitemap" type="application/xml" href={`${SITE}/sitemap-index.xml`} />
+
+<!-- Open Graph -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Shadrak Bessanh — Writing on AI" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:image" content={absoluteImage} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+{type === 'article' && article && (
+  <>
+    <meta property="article:published_time" content={article.publishedTime} />
+    {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
+    <meta property="article:author" content={AUTHOR} />
+    {article.section && <meta property="article:section" content={article.section} />}
+    {article.tags?.map((t) => <meta property="article:tag" content={t} />)}
+  </>
+)}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<meta name="twitter:creator" content="@shadrakbessanh" />
+
+<!-- Structured data -->
+<script type="application/ld+json" set:html={jsonLd} />

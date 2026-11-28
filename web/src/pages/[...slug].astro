@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsletterCTA from '../components/NewsletterCTA.astro';
 import PostCard from '../components/PostCard.astro';
 import { coverFor } from '../lib/covers';
+import { relatedPosts, tagSlug, tagLabel, normalizeTag } from '../lib/tags';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -25,23 +26,49 @@ const dateStr = new Date(post.data.date).toLocaleDateString('en-US', {
   year: 'numeric',
 });
 
+const seoDescription = (
+  post.data.blog_excerpt ||
+  post.data.tldr ||
+  post.data.motivation ||
+  `An AI research note by Shadrak Bessanh on ${cover.label}.`
+).slice(0, 300);
+
+// Rough word count from the raw markdown body — used in JSON-LD BlogPosting.
+const bodyText = (post.body ?? '').replace(/[`*#>\-\[\]\(\)!]/g, ' ');
+const wordCount = bodyText.split(/\s+/).filter(Boolean).length;
+
+const articleData = {
+  publishedTime: post.data.date.toISOString(),
+  modifiedTime: post.data.date.toISOString(),
+  authors: post.data.authors ? [post.data.authors] : ['Shadrak Bessanh'],
+  tags: post.data.tags || [],
+  section: cover.label,
+  sourceUrl: post.data.pdf,
+  wordCount,
+};
+
+// Unique, normalized tag chips (displayed below the article body).
+const tagChips = [...new Set((post.data.tags ?? []).map((t) => normalizeTag(t)))]
+  .filter(Boolean)
+  .map((t) => ({ slug: tagSlug(t), label: tagLabel(t) }));
+
 // Pattern + rotation seeded from title (same formula as TypoCover)
 let seed = 0;
 for (const ch of titleEn) seed = (seed * 31 + ch.charCodeAt(0)) | 0;
 const patternIndex = Math.abs(seed) % 16;
 const rotation = (Math.abs(seed >> 3) % 7) * 15 - 45;
 
-// Related posts: 3 others from the same primary tag if possible, else newest
-const relatedPool = (allPosts as any[]).filter((p: any) => p.id !== post.id);
-const sameTag = relatedPool.filter((p: any) => {
-  const theirCover = coverFor(p.data.tags);
-  return theirCover.className === cover.className;
-});
-const related = (sameTag.length >= 3 ? sameTag : relatedPool)
-  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+// Related posts: scored by tag intersection + recency (see lib/tags).
+const related = relatedPosts(allPosts as any[], post as any, 3);
 ---
-<BaseLayout title={`${titleEn} - Shadrak Bessanh`} description={post.data.blog_excerpt || post.data.tldr}>
+<BaseLayout
+  title={`${titleEn} — Shadrak Bessanh`}
+  description={seoDescription}
+  path={`/${post.id}`}
+  type="article"
+  article={articleData}
+  imageAlt={titleEn}
+>
 
   <!-- HERO full-width -->
   <section class={`article-hero ${cover.className}`}>
@@ -267,6 +294,14 @@ const related = (sameTag.length >= 3 ? sameTag : relatedPool)
         <div class="article-body">
           <Content />
         </div>
+
+        {tagChips.length > 0 && (
+          <div class="article-tags">
+            {tagChips.map((t) => (
+              <a href={`/topics/${t.slug}`} class="article-tag-chip">{t.label}</a>
+            ))}
+          </div>
+        )}
 
         {post.data.authors && (
           <div class="article-authors">
@@ -563,6 +598,30 @@ const related = (sameTag.length >= 3 ? sameTag : relatedPool)
   .article-main {
     max-width: 760px;
     width: 100%;
+  }
+
+  .article-tags {
+    margin-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .article-tag-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all var(--t-fast);
+  }
+  .article-tag-chip:hover {
+    border-color: var(--indigo);
+    color: var(--indigo);
+    background: var(--indigo-soft);
   }
 
   .article-authors {

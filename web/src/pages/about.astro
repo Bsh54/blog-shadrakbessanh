@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterCTA from '../components/NewsletterCTA.astro';
+
+const title = 'About — Shadrak Bessanh, AI engineer from Benin';
+const description =
+  'Shadrak Bessanh is a self-taught AI engineer from Benin building retrieval systems, multilingual NLP and AI for the Global South. 2026 METI x timbuktoo cohort, USAII Social Impact Award winner, ID4Africa 2nd place.';
+---
+<BaseLayout title={title} description={description} path="/about">
+  <div class="container about-wrap">
+    <section class="about-hero">
+      <img class="about-avatar" src="/avatar.jpg" alt="Shadrak Bessanh" width="140" height="140" />
+      <div class="about-head">
+        <span class="about-eyebrow">About</span>
+        <h1 class="about-name">Shadrak Bessanh</h1>
+        <p class="about-role">AI engineer &middot; Cotonou, Benin</p>
+      </div>
+    </section>
+
+    <section class="about-body">
+      <p class="about-lede">
+        I'm a self-taught full-stack and AI engineer from Benin. I build retrieval systems, multilingual tooling for under-resourced African languages, and products that try to be useful outside of a demo.
+      </p>
+
+      <h2>What this blog is</h2>
+      <p>
+        Two things sit side by side here. <strong>Daily research notes</strong>: a selection of recent arXiv papers I read, summarized in English and French with the parts that matter most for retrieval, agents, LLM efficiency and safety. And <strong>personal essays</strong>: what I'm building, what I've learned on the ground in West Africa, and what I think about AI for the Global South.
+      </p>
+      <p>
+        Every daily note comes from a public pipeline that fetches the day's arXiv, re-ranks it under thirteen research intents, and rewrites the papers I care about into readable notes. Nothing is scraped from closed sources.
+      </p>
+
+      <h2>Recent recognition</h2>
+      <ul class="about-list">
+        <li><strong>METI x timbuktoo Pan-African AI Ventures Residency 2026</strong> — Cohort 1, Addis Ababa (50 innovators from 12 countries).</li>
+        <li><strong>USAII Global AI Hackathon 2026</strong> — Social Impact Award for NAWIRI (multilingual AI for West African family aid access), 808 teams, 90+ countries.</li>
+        <li><strong>ID4Africa 2026</strong> — 2nd place for CottonPay: digital identity for 200,000+ cotton farmers.</li>
+      </ul>
+
+      <h2>What I'm working on</h2>
+      <ul class="about-list">
+        <li><strong>Ife</strong> — an African-languages learning platform (Fon, Yoruba, more to come).</li>
+        <li><strong>NAWIRI</strong> — multilingual conversational AI for public-aid access in West Africa.</li>
+        <li><strong>CottonPay</strong> — verifiable digital credentials for unbanked farmers.</li>
+        <li><strong>This blog</strong> — a daily, auto-curated reading desk for AI research, grounded in what matters for the Global South.</li>
+      </ul>
+
+      <h2>Where to find me</h2>
+      <p>
+        Portfolio: <a href="https://shadrakbessanh.me" rel="me">shadrakbessanh.me</a><br>
+        GitHub: <a href="https://github.com/Bsh54" rel="me">github.com/Bsh54</a><br>
+        LinkedIn: <a href="https://www.linkedin.com/in/shadrak-bessanh" rel="me">linkedin.com/in/shadrak-bessanh</a>
+      </p>
+    </section>
+  </div>
+
+  <NewsletterCTA />
+</BaseLayout>
+
+<style>
+  .about-wrap { padding: 64px 0 56px; max-width: 760px; }
+  .about-hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .about-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--border);
+    background: var(--paper-100);
+    flex-shrink: 0;
+  }
+  .about-head { display: flex; flex-direction: column; gap: 6px; }
+  .about-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    font-weight: 600;
+  }
+  .about-name {
+    font-family: var(--font);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--ink-900);
+  }
+  .about-role {
+    color: var(--text-secondary);
+    font-size: 16px;
+  }
+  .about-body h2 {
+    font-family: var(--font);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 40px 0 16px;
+    color: var(--ink-900);
+  }
+  .about-lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .about-body p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .about-body a { color: var(--indigo); }
+  .about-body a:hover { text-decoration: underline; }
+  .about-list {
+    margin: 12px 0 8px;
+    padding-left: 22px;
+  }
+  .about-list li {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+</style>

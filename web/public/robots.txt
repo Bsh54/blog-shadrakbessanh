@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# AI crawlers — explicitly allowed (open knowledge)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://blog.shadrakbessanh.me/sitemap-index.xml

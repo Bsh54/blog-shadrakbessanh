@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import { collectTagStats, postsForTag, tagLabel } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const stats = collectTagStats(posts);
+  return stats.map((stat) => ({
+    params: { tag: stat.slug },
+    props: { stat, posts },
+  }));
+}
+
+const { stat, posts } = Astro.props;
+const matching = postsForTag(posts, stat.slug);
+const label = tagLabel(stat.rawKey);
+
+const seoTitle = `${label} — ${matching.length} article${matching.length > 1 ? 's' : ''} on Shadrak Bessanh's blog`;
+const seoDescription = `Daily AI research notes and essays tagged ${label.toLowerCase()} by Shadrak Bessanh, AI engineer from Benin. ${matching.length} article${matching.length > 1 ? 's' : ''} covering retrieval, agents, multilingual systems and more.`;
+---
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  path={`/topics/${stat.slug}`}
+>
+  <div class="container">
+    <section class="topic-hero">
+      <nav class="topic-breadcrumb">
+        <a href="/">Writing</a>
+        <span class="sep">/</span>
+        <a href="/topics">Topics</a>
+        <span class="sep">/</span>
+        <span>{label}</span>
+      </nav>
+      <h1 class="topic-title">{label}</h1>
+      <p class="topic-sub">
+        {matching.length} article{matching.length > 1 ? 's' : ''}
+        &middot; latest <time datetime={stat.latest.toISOString()}>
+          {stat.latest.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="grid">
+        {matching.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+  </div>
+
+  <NewsletterCTA />
+</BaseLayout>
+
+<style>
+  .topic-hero {
+    padding: 72px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .topic-breadcrumb {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .topic-breadcrumb a { color: var(--text-muted); }
+  .topic-breadcrumb a:hover { color: var(--indigo); text-decoration: underline; }
+  .topic-breadcrumb .sep { opacity: 0.4; }
+  .topic-title {
+    font-family: var(--font);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--ink-900);
+  }
+  .topic-sub {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-family: var(--mono);
+  }
+</style>

@@ -791,6 +791,31 @@ def main() -> None:
     else:
         print("[INFO] Step 7 skipped: scripts/sync_content.py not found.", flush=True)
 
+    # Step 8: notify search engines (IndexNow + sitemap ping). Non-fatal.
+    # Runs after the blog sync so the URL list reflects what Vercel will
+    # serve on the next rebuild. See scripts/seo_ping.py for the full flow.
+    seo_script = os.path.join(os.path.dirname(SRC_DIR), "scripts", "seo_ping.py")
+    if os.path.exists(seo_script):
+        status_reporter.report(step_code="step8", step_label="Step 8 - SEO ping", force=True)
+        try:
+            run_step("Step 8 - SEO ping (IndexNow + sitemap)", [python, seo_script])
+        except Exception as e:
+            print(f"[WARN] Step 8 SEO ping failed, continuing: {e}", flush=True)
+    else:
+        print("[INFO] Step 8 skipped: scripts/seo_ping.py not found.", flush=True)
+
+    # Step 9: cross-post the freshest article to Dev.to. Opt-in: no-op unless
+    # DEVTO_API_KEY is set. Non-fatal. See scripts/crosspost_devto.py.
+    crosspost_script = os.path.join(os.path.dirname(SRC_DIR), "scripts", "crosspost_devto.py")
+    if os.path.exists(crosspost_script):
+        status_reporter.report(step_code="step9", step_label="Step 9 - Dev.to crosspost", force=True)
+        try:
+            run_step("Step 9 - Dev.to crosspost", [python, crosspost_script])
+        except Exception as e:
+            print(f"[WARN] Step 9 Dev.to crosspost failed, continuing: {e}", flush=True)
+    else:
+        print("[INFO] Step 9 skipped: scripts/crosspost_devto.py not found.", flush=True)
+
 
 if __name__ == "__main__":
     main()
