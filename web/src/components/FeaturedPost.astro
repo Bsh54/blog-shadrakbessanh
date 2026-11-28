@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TypoCover from './TypoCover.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  kicker?: string;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const titleEn = data.blog_title || data.title;
+const titleFr = data.blog_title_fr || data.title_fr || data.title_zh || titleEn;
+const excerpt = data.blog_excerpt || data.tldr || '';
+const href = `/${post.id}`;
+
+const dateStr = new Date(data.date).toLocaleDateString('en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+<div class="featured">
+  <a href={href} class="featured-cover-link">
+    <TypoCover title={titleEn} tags={data.tags} variant="featured" />
+  </a>
+  <div class="featured-body">
+    <span class="featured-kicker" data-i18n-key="today_read">Today's read</span>
+    <h2 class="featured-title lang-en-only"><a href={href}>{titleEn}</a></h2>
+    {titleFr !== titleEn && (
+      <h2 class="featured-title lang-fr-only"><a href={href}>{titleFr}</a></h2>
+    )}
+    {excerpt && <p class="featured-excerpt lang-fr-only">{excerpt}</p>}
+    <div class="byline">
+      <img class="byline-avatar" src="/avatar.jpg" alt="Shadrak Bessanh" width="40" height="40" loading="lazy" />
+      <span class="byline-name">Shadrak Bessanh</span>
+      <span class="byline-dot">&middot;</span>
+      <time datetime={data.date.toISOString()}>{dateStr}</time>
+    </div>
+  </div>
+</div>
+
+<style>
+  .featured-cover-link {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(11, 11, 10, 0.1);
+    transition: transform 0.25s;
+  }
+  .featured:hover .featured-cover-link { transform: translateY(-2px); }
+</style>

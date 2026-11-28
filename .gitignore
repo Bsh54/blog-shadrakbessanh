@@ -1,40 +1,45 @@
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyc
 
-# 虚拟环境
+# Virtual envs
 venv/
 .venv/
 
-# 本地数据库文件
-app/chat.db
-app/chat.db-shm
-app/chat.db-wal
-chat.db
-chat.db-shm
-chat.db-wal
+# Local databases
+*.db
+*.db-shm
+*.db-wal
 
-# 日志文件
-app.log
+# Logs
 *.log
 .local-runs/
 
-# 本地环境配置
+# Local env (contains API keys)
 .env
+.env.local
 secret.private
 
-# 临时/测试文件
-test.pdf
+# Pipeline outputs (regenerable from pipeline + Supabase)
+archive/
+docs/202*
+!docs/assets/
 
-# Tencent Cloud EdgeOne
-.env
-.edgeone/*
-!.edgeone/project.json
-.tef_dist/*
-deploy_edgeone.sh
+# Astro / Node
+web/node_modules/
+web/dist/
+web/.astro/
+web/.vercel/
 
-# 忽略 Python 缓存
-__pycache__/
-*.pyc
+# Agent working dirs
 .agent/work/
 .agent/STATE.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / temp
+test.pdf

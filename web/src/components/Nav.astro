@@ -1,0 +1,15 @@
+---
+import LangSwitcher from './LangSwitcher.astro';
+---
+<header class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand">Shadrak Bessanh<span class="brand-dot">.</span></a>
+    <nav class="nav-right">
+      <a href="/" class="nav-link" data-i18n-key="writing">Writing</a>
+      <a href="/topics" class="nav-link" data-i18n-key="topics">Topics</a>
+      <a href="/about" class="nav-link" data-i18n-key="about">About</a>
+      <LangSwitcher />
+      <a href="#subscribe" class="nav-cta" data-i18n-key="subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,649 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterCTA from '../components/NewsletterCTA.astro';
+import PostCard from '../components/PostCard.astro';
+import { coverFor } from '../lib/covers';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content } = await render(post);
+const cover = coverFor(post.data.tags);
+const titleEn = post.data.blog_title || post.data.title;
+const titleFr = post.data.blog_title_fr || post.data.title_fr || post.data.title_zh || titleEn;
+
+const dateStr = new Date(post.data.date).toLocaleDateString('en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+// Pattern + rotation seeded from title (same formula as TypoCover)
+let seed = 0;
+for (const ch of titleEn) seed = (seed * 31 + ch.charCodeAt(0)) | 0;
+const patternIndex = Math.abs(seed) % 16;
+const rotation = (Math.abs(seed >> 3) % 7) * 15 - 45;
+
+// Related posts: 3 others from the same primary tag if possible, else newest
+const relatedPool = (allPosts as any[]).filter((p: any) => p.id !== post.id);
+const sameTag = relatedPool.filter((p: any) => {
+  const theirCover = coverFor(p.data.tags);
+  return theirCover.className === cover.className;
+});
+const related = (sameTag.length >= 3 ? sameTag : relatedPool)
+  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+<BaseLayout title={`${titleEn} - Shadrak Bessanh`} description={post.data.blog_excerpt || post.data.tldr}>
+
+  <!-- HERO full-width -->
+  <section class={`article-hero ${cover.className}`}>
+    <svg class="article-hero-pattern" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`transform: rotate(${rotation}deg)`}>
+      {patternIndex === 0 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="200" cy="200" r="150" />
+          <circle cx="200" cy="200" r="250" />
+          <circle cx="1000" cy="400" r="120" />
+          <circle cx="1000" cy="400" r="200" />
+          <circle cx="600" cy="300" r="50" fill="currentColor" stroke="none" />
+        </g>
+      )}
+      {patternIndex === 1 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M 0 200 Q 300 100 600 200 T 1200 200" />
+          <path d="M 0 300 Q 300 200 600 300 T 1200 300" />
+          <path d="M 0 400 Q 300 300 600 400 T 1200 400" />
+          <path d="M 0 500 Q 300 400 600 500 T 1200 500" />
+        </g>
+      )}
+      {patternIndex === 2 && (
+        <g fill="currentColor">
+          {Array.from({ length: 10 }, (_, r) =>
+            Array.from({ length: 20 }, (_, c) => (
+              <circle cx={30 + c * 60} cy={30 + r * 60} r="3" />
+            ))
+          )}
+        </g>
+      )}
+      {patternIndex === 3 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="600,80 920,240 920,440 600,600 280,440 280,240" />
+          <polygon points="600,200 760,290 760,430 600,520 440,430 440,290" />
+          <circle cx="600" cy="360" r="40" fill="currentColor" stroke="none" />
+        </g>
+      )}
+      {patternIndex === 4 && (
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          {Array.from({ length: 30 }, (_, i) => (
+            <line x1="0" y1={i * 20} x2="1200" y2={i * 20} />
+          ))}
+        </g>
+      )}
+      {patternIndex === 5 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="600" cy="300" r="80" />
+          <line x1="600" y1="300" x2="150" y2="100" />
+          <line x1="600" y1="300" x2="1050" y2="130" />
+          <line x1="600" y1="300" x2="120" y2="500" />
+          <line x1="600" y1="300" x2="1080" y2="520" />
+          <circle cx="150" cy="100" r="25" fill="currentColor" stroke="none" />
+          <circle cx="1050" cy="130" r="25" fill="currentColor" stroke="none" />
+          <circle cx="120" cy="500" r="25" fill="currentColor" stroke="none" />
+          <circle cx="1080" cy="520" r="25" fill="currentColor" stroke="none" />
+        </g>
+      )}
+      {patternIndex === 6 && (
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          {Array.from({ length: 30 }, (_, i) => (
+            <line x1={i * 60} y1="0" x2={i * 60 - 300} y2="600" />
+          ))}
+        </g>
+      )}
+      {patternIndex === 7 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="240,300 390,120 540,300 390,480" />
+          <polygon points="540,300 690,120 840,300 690,480" />
+          <polygon points="840,300 990,120 1140,300 990,480" />
+        </g>
+      )}
+      {patternIndex === 8 && (
+        <g fill="currentColor">
+          <rect x="60" y="60" width="140" height="140" rx="8" />
+          <rect x="280" y="120" width="120" height="120" rx="8" opacity="0.6" />
+          <rect x="480" y="60" width="180" height="180" rx="8" opacity="0.8" />
+          <rect x="120" y="360" width="120" height="120" rx="8" opacity="0.5" />
+          <rect x="340" y="340" width="160" height="160" rx="8" opacity="0.7" />
+          <rect x="600" y="380" width="120" height="120" rx="8" opacity="0.6" />
+          <rect x="800" y="140" width="140" height="140" rx="8" opacity="0.7" />
+          <rect x="980" y="340" width="160" height="160" rx="8" opacity="0.5" />
+        </g>
+      )}
+      {patternIndex === 9 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M 0 300 L 120 200 L 240 340 L 360 180 L 480 360 L 600 140 L 720 380 L 840 220 L 960 400 L 1080 180 L 1200 300" />
+          <path d="M 0 400 L 120 300 L 240 440 L 360 280 L 480 460 L 600 240 L 720 480 L 840 320 L 960 500 L 1080 280 L 1200 400" opacity="0.5" />
+        </g>
+      )}
+      {patternIndex === 10 && (
+        <g fill="currentColor">
+          <path d="M 600 100 L 760 180 L 760 340 L 600 420 L 440 340 L 440 180 Z" />
+          <path d="M 240 320 L 400 400 L 400 560 L 240 640 L 80 560 L 80 400 Z" opacity="0.6" />
+          <path d="M 960 320 L 1120 400 L 1120 560 L 960 640 L 800 560 L 800 400 Z" opacity="0.6" />
+        </g>
+      )}
+      {patternIndex === 11 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="240" cy="200" r="80" />
+          <circle cx="360" cy="280" r="80" />
+          <circle cx="240" cy="360" r="80" />
+          <circle cx="840" cy="200" r="80" />
+          <circle cx="720" cy="280" r="80" />
+          <circle cx="840" cy="360" r="80" />
+        </g>
+      )}
+      {patternIndex === 12 && (
+        <g fill="currentColor">
+          {Array.from({ length: 10 }, (_, i) =>
+            Array.from({ length: 12 }, (_, j) => (
+              <circle cx={90 + j * 90} cy={70 + i * 50 + (j % 2 === 0 ? 0 : 25)} r="5" />
+            ))
+          )}
+        </g>
+      )}
+      {patternIndex === 13 && (
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M 0 300 Q 300 100 600 300 T 1200 300" stroke-width="3" />
+          <path d="M 0 300 Q 300 200 600 300 T 1200 300" stroke-width="2" />
+          <path d="M 0 300 Q 300 300 600 300 T 1200 300" />
+          <path d="M 0 300 Q 300 400 600 300 T 1200 300" stroke-width="2" />
+          <path d="M 0 300 Q 300 500 600 300 T 1200 300" stroke-width="3" />
+        </g>
+      )}
+      {patternIndex === 14 && (
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="120" y="120" width="160" height="160" />
+          <rect x="160" y="160" width="160" height="160" opacity="0.7" />
+          <rect x="200" y="200" width="160" height="160" opacity="0.5" />
+          <rect x="700" y="280" width="160" height="160" />
+          <rect x="740" y="320" width="160" height="160" opacity="0.7" />
+          <rect x="780" y="360" width="160" height="160" opacity="0.5" />
+        </g>
+      )}
+      {patternIndex === 15 && (
+        <g fill="currentColor">
+          <polygon points="600,60 660,240 860,240 700,350 760,540 600,430 440,540 500,350 340,240 540,240" />
+          <polygon points="600,180 630,260 716,260 646,310 672,390 600,340 528,390 554,310 484,260 570,260" opacity="0.5" />
+        </g>
+      )}
+    </svg>
+
+    <div class="article-hero-content">
+      <nav class="article-hero-breadcrumb">
+        <a href="/">Writing</a>
+        <span class="sep">&middot;</span>
+        <span>{cover.label}</span>
+      </nav>
+
+      <h1 class="article-hero-title lang-en-only">{titleEn}</h1>
+      {titleFr !== titleEn && <h1 class="article-hero-title lang-fr-only">{titleFr}</h1>}
+      {titleFr !== titleEn && (
+        <>
+          <p class="article-hero-subtitle lang-en-only">{titleFr}</p>
+          <p class="article-hero-subtitle lang-fr-only">{titleEn}</p>
+        </>
+      )}
+
+      <div class="article-hero-meta">
+        <img class="article-hero-avatar" src="/avatar.jpg" alt="Shadrak Bessanh" width="48" height="48" loading="lazy" />
+        <div class="article-hero-meta-text">
+          <span class="article-hero-author">Shadrak Bessanh</span>
+          <span class="article-hero-byline">
+            <time datetime={post.data.date.toISOString()}>{dateStr}</time>
+            {post.data.pdf && (
+              <>
+                <span class="article-hero-byline-dot">&middot;</span>
+                <a href={post.data.pdf} rel="noopener noreferrer" target="_blank">Read the paper &rarr;</a>
+              </>
+            )}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY: 2-column layout, sidebar left sticky + body right -->
+  <section class="article-section">
+    <div class="article-layout">
+
+      <aside class="article-side">
+        <div class="article-side-inner">
+          <div class="side-block">
+            <span class="side-label" data-i18n-key="written_by">Written by</span>
+            <div class="side-author">
+              <img class="side-author-avatar" src="/avatar.jpg" alt="Shadrak Bessanh" width="44" height="44" loading="lazy" />
+              <div class="side-author-info">
+                <span class="side-author-name">Shadrak Bessanh</span>
+                <span class="side-author-sub" data-i18n-key="ai_engineer">AI engineer, Benin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <span class="side-label" data-i18n-key="published">Published</span>
+            <time class="side-value" datetime={post.data.date.toISOString()}>{dateStr}</time>
+          </div>
+
+          <div class="side-block">
+            <span class="side-label" data-i18n-key="topic">Topic</span>
+            <span class="side-tag">{cover.label}</span>
+          </div>
+
+          {post.data.pdf && (
+            <div class="side-block">
+              <span class="side-label" data-i18n-key="source_paper">Source paper</span>
+              <a class="side-link" href={post.data.pdf} rel="noopener noreferrer" target="_blank">arXiv &rarr;</a>
+            </div>
+          )}
+
+          <div class="side-block side-share">
+            <span class="side-label" data-i18n-key="share">Share</span>
+            <div class="side-share-row">
+              <a class="side-share-btn" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(titleEn)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+              <a class="side-share-btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://blog.shadrakbessanh.me/${post.id}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">In</a>
+              <a class="side-share-btn" href={`mailto:?subject=${encodeURIComponent(titleEn)}&body=${encodeURIComponent(`https://blog.shadrakbessanh.me/${post.id}`)}`} aria-label="Share by email">@</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <article class="article-main">
+        <div class="article-body">
+          <Content />
+        </div>
+
+        {post.data.authors && (
+          <div class="article-authors">
+            <span class="article-authors-label" data-i18n-key="paper_authors">Paper authors</span>
+            <p class="article-authors-list">{post.data.authors}</p>
+          </div>
+        )}
+
+        <footer class="article-footer">
+          <a href="/" class="btn btn-ghost"><span data-i18n-key="all_writing">All writing</span></a>
+          {post.data.pdf && (
+            <a href={post.data.pdf} rel="noopener noreferrer" target="_blank" class="btn btn-primary" data-i18n-key="read_paper">Read the original paper &rarr;</a>
+          )}
+        </footer>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  {related.length > 0 && (
+    <section class="related-wrap">
+      <div class="container">
+        <header class="section-head">
+          <h3 class="section-title">Read next</h3>
+          <span class="section-sub">More in {cover.label}</span>
+        </header>
+        <div class="grid">
+          {related.map((p: any) => <PostCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <NewsletterCTA />
+</BaseLayout>
+
+<style>
+  /* Hero full-bleed */
+  .article-hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    padding: 96px 20px 72px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--ink-900);
+  }
+  @media (min-width: 768px) {
+    .article-hero { padding: 120px 48px 96px; min-height: 560px; }
+  }
+
+  .article-hero-pattern {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .article-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .article-hero-breadcrumb {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .article-hero-breadcrumb a { opacity: 0.85; }
+  .article-hero-breadcrumb a:hover { opacity: 1; text-decoration: underline; }
+  .article-hero-breadcrumb .sep { opacity: 0.4; }
+
+  .article-hero-title {
+    font-family: var(--font);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    max-width: 20ch;
+  }
+
+  .article-hero-subtitle {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    opacity: 0.75;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 48ch;
+  }
+
+  .article-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .article-hero-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(251, 248, 243, 0.5);
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    background: var(--paper-100);
+  }
+  .article-hero-meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .article-hero-author {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: 15px;
+  }
+  .article-hero-byline {
+    opacity: 0.8;
+    font-size: 13.5px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .article-hero-byline a { text-decoration: underline; text-underline-offset: 2px; }
+  .article-hero-byline a:hover { opacity: 1; }
+  .article-hero-byline-dot { opacity: 0.4; }
+
+  /* Dark-variant hero: invert text */
+  .article-hero.cv-vision,
+  .article-hero.cv-safety,
+  .article-hero.cv-reason,
+  .article-hero.cv-code,
+  .article-hero.cv-default,
+  .article-hero.cv-afr {
+    color: var(--paper-50);
+  }
+
+  /* 2-column article layout */
+  .article-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 20px 48px;
+  }
+  @media (min-width: 768px) {
+    .article-section { padding: 96px 48px 72px; }
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  @media (min-width: 960px) {
+    .article-layout {
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .article-layout { grid-template-columns: 280px 1fr; gap: 120px; }
+  }
+
+  /* Sidebar */
+  .article-side { position: relative; }
+  .article-side-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  @media (min-width: 960px) {
+    .article-side-inner {
+      position: sticky;
+      top: 100px;
+    }
+  }
+
+  .side-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-block:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .side-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .side-value {
+    font-size: 14.5px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .side-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .side-link {
+    color: var(--indigo);
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  .side-link:hover { color: var(--indigo-hover); text-decoration: underline; }
+
+  .side-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .side-author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    background: var(--paper-100);
+    border: 1px solid var(--border);
+  }
+  .side-author-info { display: flex; flex-direction: column; gap: 2px; }
+  .side-author-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .side-author-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .side-share-row {
+    display: flex;
+    gap: 8px;
+  }
+  .side-share-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--t-fast);
+  }
+  .side-share-btn:hover {
+    border-color: var(--indigo);
+    color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+
+  /* Main body */
+  .article-main {
+    max-width: 760px;
+    width: 100%;
+  }
+
+  .article-authors {
+    margin-top: 64px;
+    padding: 28px 32px;
+    background: var(--paper-100);
+    border-left: 3px solid var(--indigo);
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .article-authors-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--indigo);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .article-authors-list {
+    color: var(--text);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    max-width: none;
+  }
+
+  .article-footer {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Editorial buttons (matches portfolio style) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 6px;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--ink-900);
+    color: var(--paper-50);
+    border-color: var(--ink-900);
+  }
+  .btn-primary:hover {
+    background: var(--ink-800);
+    border-color: var(--ink-800);
+    color: var(--paper-50);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--ink-300);
+  }
+  .btn-ghost:hover {
+    background: var(--paper-100);
+    color: var(--text);
+    border-color: var(--text-secondary);
+  }
+
+  /* Related */
+  .related-wrap {
+    padding: 56px 0 72px;
+    border-top: 1px solid var(--border);
+    background: var(--paper-100);
+  }
+</style>

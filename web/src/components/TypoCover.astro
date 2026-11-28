@@ -1,0 +1,278 @@
+---
+import { coverFor } from '../lib/covers';
+
+interface Props {
+  title: string;
+  tags: string[] | undefined;
+  variant?: 'card' | 'featured' | 'article';
+}
+
+const { title, tags, variant = 'card' } = Astro.props;
+const cover = coverFor(tags);
+
+// Deterministic seed from title: pick which SVG pattern to show and which
+// rotation. So every post keeps the same cover between renders.
+let seed = 0;
+for (const ch of title) seed = (seed * 31 + ch.charCodeAt(0)) | 0;
+const PATTERN_COUNT = 16;
+const patternIndex = Math.abs(seed) % PATTERN_COUNT;
+const rotation = (Math.abs(seed >> 3) % 7) * 15 - 45; // -45..+45 deg
+
+// Short title for overlay (first N words, to keep the typographic cover readable)
+const words = title.replace(/[:?,.!]/g, '').split(/\s+/).filter(Boolean);
+const maxWords = variant === 'featured' ? 6 : variant === 'article' ? 8 : 4;
+const shortTitle = words.slice(0, Math.min(words.length, maxWords)).join(' ');
+
+const titleSize = variant === 'featured' ? 'clamp(2rem, 4vw, 3.4rem)' : variant === 'article' ? 'clamp(2rem, 4vw, 3.4rem)' : '1.5rem';
+const patternOpacity = variant === 'featured' ? 0.2 : variant === 'article' ? 0.22 : 0.16;
+---
+<div class={`typo-cover ${cover.className}`} data-variant={variant}>
+  <svg class="typo-cover-pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`transform: rotate(${rotation}deg); opacity: ${patternOpacity}`}>
+    {patternIndex === 0 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="90" cy="90" r="60" />
+        <circle cx="90" cy="90" r="110" />
+        <circle cx="310" cy="240" r="45" />
+        <circle cx="310" cy="240" r="85" />
+        <circle cx="200" cy="150" r="20" fill="currentColor" stroke="none" />
+      </g>
+    )}
+    {patternIndex === 1 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M 0 100 Q 100 50 200 100 T 400 100" />
+        <path d="M 0 150 Q 100 100 200 150 T 400 150" />
+        <path d="M 0 200 Q 100 150 200 200 T 400 200" />
+        <path d="M 0 250 Q 100 200 200 250 T 400 250" />
+      </g>
+    )}
+    {patternIndex === 2 && (
+      <g fill="currentColor">
+        {Array.from({ length: 5 }, (_, r) =>
+          Array.from({ length: 6 }, (_, c) => (
+            <circle cx={30 + c * 60} cy={30 + r * 60} r="2.5" />
+          ))
+        )}
+      </g>
+    )}
+    {patternIndex === 3 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <polygon points="200,40 320,110 320,230 200,300 80,230 80,110" />
+        <polygon points="200,100 260,135 260,205 200,240 140,205 140,135" />
+        <circle cx="200" cy="170" r="20" fill="currentColor" stroke="none" />
+      </g>
+    )}
+    {patternIndex === 4 && (
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="0" y1="20" x2="400" y2="20" />
+        <line x1="0" y1="40" x2="400" y2="40" />
+        <line x1="0" y1="60" x2="400" y2="60" />
+        <line x1="0" y1="80" x2="400" y2="80" />
+        <line x1="0" y1="100" x2="400" y2="100" />
+        <line x1="0" y1="140" x2="400" y2="140" stroke-width="2.5" />
+        <line x1="0" y1="200" x2="400" y2="200" />
+        <line x1="0" y1="220" x2="400" y2="220" />
+        <line x1="0" y1="240" x2="400" y2="240" />
+        <line x1="0" y1="260" x2="400" y2="260" />
+        <line x1="0" y1="280" x2="400" y2="280" />
+      </g>
+    )}
+    {patternIndex === 5 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="200" cy="150" r="30" />
+        <line x1="200" y1="150" x2="80" y2="80" />
+        <line x1="200" y1="150" x2="340" y2="70" />
+        <line x1="200" y1="150" x2="90" y2="240" />
+        <line x1="200" y1="150" x2="320" y2="260" />
+        <circle cx="80" cy="80" r="12" fill="currentColor" stroke="none" />
+        <circle cx="340" cy="70" r="12" fill="currentColor" stroke="none" />
+        <circle cx="90" cy="240" r="12" fill="currentColor" stroke="none" />
+        <circle cx="320" cy="260" r="12" fill="currentColor" stroke="none" />
+      </g>
+    )}
+    {patternIndex === 6 && (
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        {Array.from({ length: 10 }, (_, i) => (
+          <line x1={i * 40} y1="0" x2={i * 40 - 100} y2="300" />
+        ))}
+      </g>
+    )}
+    {patternIndex === 7 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <polygon points="80,150 150,60 220,150 150,240" />
+        <polygon points="200,150 270,60 340,150 270,240" />
+        <polygon points="320,150 390,60 460,150 390,240" />
+      </g>
+    )}
+    {patternIndex === 8 && (
+      <g fill="currentColor">
+        <rect x="20" y="20" width="80" height="80" rx="4" />
+        <rect x="140" y="60" width="60" height="60" rx="4" opacity="0.6" />
+        <rect x="240" y="30" width="100" height="100" rx="4" opacity="0.8" />
+        <rect x="60" y="180" width="60" height="60" rx="4" opacity="0.5" />
+        <rect x="180" y="180" width="80" height="80" rx="4" opacity="0.7" />
+        <rect x="300" y="200" width="60" height="60" rx="4" opacity="0.6" />
+      </g>
+    )}
+    {patternIndex === 9 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M 0 150 L 50 100 L 100 170 L 150 90 L 200 180 L 250 70 L 300 190 L 350 110 L 400 150" />
+        <path d="M 0 200 L 50 150 L 100 220 L 150 140 L 200 230 L 250 120 L 300 240 L 350 160 L 400 200" opacity="0.5" />
+      </g>
+    )}
+    {patternIndex === 10 && (
+      <g fill="currentColor">
+        <path d="M 200 50 L 260 80 L 260 150 L 200 180 L 140 150 L 140 80 Z" />
+        <path d="M 100 150 L 160 180 L 160 250 L 100 280 L 40 250 L 40 180 Z" opacity="0.6" />
+        <path d="M 300 150 L 360 180 L 360 250 L 300 280 L 240 250 L 240 180 Z" opacity="0.6" />
+      </g>
+    )}
+    {patternIndex === 11 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="100" cy="100" r="40" />
+        <circle cx="150" cy="140" r="40" />
+        <circle cx="100" cy="180" r="40" />
+        <circle cx="300" cy="100" r="40" />
+        <circle cx="250" cy="140" r="40" />
+        <circle cx="300" cy="180" r="40" />
+      </g>
+    )}
+    {patternIndex === 12 && (
+      <g fill="currentColor">
+        <circle cx="60" cy="60" r="4" />
+        <circle cx="120" cy="60" r="4" />
+        <circle cx="180" cy="60" r="4" />
+        <circle cx="90" cy="110" r="4" />
+        <circle cx="150" cy="110" r="4" />
+        <circle cx="210" cy="110" r="4" />
+        <circle cx="120" cy="160" r="4" />
+        <circle cx="180" cy="160" r="4" />
+        <circle cx="240" cy="160" r="4" />
+        <circle cx="150" cy="210" r="4" />
+        <circle cx="210" cy="210" r="4" />
+        <circle cx="270" cy="210" r="4" />
+      </g>
+    )}
+    {patternIndex === 13 && (
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M 0 150 Q 100 50 200 150 T 400 150" stroke-width="2" />
+        <path d="M 0 150 Q 100 100 200 150 T 400 150" />
+        <path d="M 0 150 Q 100 150 200 150 T 400 150" />
+        <path d="M 0 150 Q 100 200 200 150 T 400 150" />
+        <path d="M 0 150 Q 100 250 200 150 T 400 150" stroke-width="2" />
+      </g>
+    )}
+    {patternIndex === 14 && (
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="40" y="40" width="80" height="80" />
+        <rect x="60" y="60" width="80" height="80" opacity="0.7" />
+        <rect x="80" y="80" width="80" height="80" opacity="0.5" />
+        <rect x="220" y="140" width="80" height="80" />
+        <rect x="240" y="160" width="80" height="80" opacity="0.7" />
+        <rect x="260" y="180" width="80" height="80" opacity="0.5" />
+      </g>
+    )}
+    {patternIndex === 15 && (
+      <g fill="currentColor">
+        <polygon points="200,30 240,120 340,120 260,175 290,270 200,215 110,270 140,175 60,120 160,120" />
+        <polygon points="200,90 215,130 258,130 223,155 236,195 200,170 164,195 177,155 142,130 185,130" opacity="0.5" />
+      </g>
+    )}
+  </svg>
+  <div class="typo-cover-content">
+    <span class="typo-cover-tag">{cover.label}</span>
+    <h3 class="typo-cover-title" style={`font-size: ${titleSize}`}>{shortTitle}</h3>
+  </div>
+</div>
+
+<style>
+  .typo-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: inherit;
+    color: var(--ink-900);
+  }
+  .typo-cover[data-variant="featured"] { aspect-ratio: 1.3 / 1; }
+  .typo-cover[data-variant="card"] { aspect-ratio: 1.5 / 1; }
+  .typo-cover[data-variant="article"] { aspect-ratio: 2 / 1; }
+
+  .typo-cover-pattern {
+    position: absolute;
+    inset: -20%;
+    width: 140%;
+    height: 140%;
+    pointer-events: none;
+  }
+
+  .typo-cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .typo-cover-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: rgba(251, 248, 243, 0.92);
+    color: var(--ink-900);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    align-self: flex-start;
+  }
+
+  .typo-cover-title {
+    font-family: var(--font);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--ink-900);
+    text-shadow: 0 1px 1px rgba(251, 248, 243, 0.3);
+    max-width: 90%;
+  }
+
+  /* Dark variants: invert text colors */
+  .typo-cover.cv-vision .typo-cover-title,
+  .typo-cover.cv-safety .typo-cover-title,
+  .typo-cover.cv-reason .typo-cover-title,
+  .typo-cover.cv-code .typo-cover-title,
+  .typo-cover.cv-default .typo-cover-title,
+  .typo-cover.cv-afr .typo-cover-title {
+    color: var(--paper-50);
+    text-shadow: 0 1px 2px rgba(11, 11, 10, 0.25);
+  }
+  .typo-cover.cv-vision,
+  .typo-cover.cv-safety,
+  .typo-cover.cv-reason,
+  .typo-cover.cv-code,
+  .typo-cover.cv-default,
+  .typo-cover.cv-afr {
+    color: var(--paper-50);
+  }
+  .typo-cover.cv-vision .typo-cover-tag,
+  .typo-cover.cv-safety .typo-cover-tag,
+  .typo-cover.cv-reason .typo-cover-tag,
+  .typo-cover.cv-code .typo-cover-tag,
+  .typo-cover.cv-default .typo-cover-tag,
+  .typo-cover.cv-afr .typo-cover-tag {
+    background: rgba(11, 11, 10, 0.78);
+    color: var(--paper-50);
+  }
+
+  @media (max-width: 600px) {
+    .typo-cover-content { padding: 18px 20px; gap: 10px; }
+  }
+</style>

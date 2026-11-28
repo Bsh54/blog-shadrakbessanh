@@ -759,7 +759,7 @@ def main() -> None:
     )
     if trace_ids:
         print_trace_recommend("RECOMMEND", recommend_path, trace_ids)
-    status_reporter.report(step_code="step6", step_label="Step 6 生成文档与图表", force=True)
+    status_reporter.report(step_code="step6", step_label="Step 6 - Generate docs", force=True)
     run_step(
         "Step 6 - Generate Docs",
         [
@@ -774,6 +774,22 @@ def main() -> None:
         ],
         env=resolve_summary_step_env(),
     )
+
+    # Step 7: sync the freshly generated markdown into the Astro content
+    # collection (web/src/content/posts/) and rewrite each file into the
+    # editorial flow the blog expects. Non-fatal: if the Astro project is
+    # not present (e.g. running the pipeline standalone), skip gracefully.
+    sync_script = os.path.join(os.path.dirname(SRC_DIR), "scripts", "sync_content.py")
+    if os.path.exists(sync_script):
+        status_reporter.report(step_code="step7", step_label="Step 7 - Sync to blog", force=True)
+        try:
+            run_step("Step 7 - Sync blog content", [python, sync_script])
+        except Exception as e:
+            # Keep the pipeline successful even if the blog sync fails; the
+            # generated markdown is already safe under docs/.
+            print(f"[WARN] Step 7 sync failed, continuing: {e}", flush=True)
+    else:
+        print("[INFO] Step 7 skipped: scripts/sync_content.py not found.", flush=True)
 
 
 if __name__ == "__main__":

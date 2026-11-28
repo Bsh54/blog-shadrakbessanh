@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'Shadrak Bessanh — Writing on AI',
+  description = 'An AI engineer from Benin writing about retrieval, agents, multilingual systems and what matters for the Global South.',
+  canonical,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {canonical && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#FBF8F3">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <Nav />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    const nav = document.querySelector('.nav');
+    const onScroll = () => {
+      if (!nav) return;
+      if (window.scrollY > 10) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Language switcher: EN (default) / FR. Persists in localStorage.
+    const I18N = {
+      en: {
+        writing: 'Writing',
+        topics: 'Topics',
+        about: 'About',
+        subscribe: 'Subscribe',
+        today_read: "Today's read",
+        all_writing: 'All writing',
+        read_paper: 'Read the original paper →',
+        paper_authors: 'Paper authors',
+        written_by: 'Written by',
+        published: 'Published',
+        topic: 'Topic',
+        source_paper: 'Source paper',
+        share: 'Share',
+        read_next: 'Read next',
+        also_this_week: 'Also this week',
+        ai_engineer: 'AI engineer, Benin',
+      },
+      fr: {
+        writing: 'Articles',
+        topics: 'Thèmes',
+        about: 'À propos',
+        subscribe: "S'abonner",
+        today_read: "Article du jour",
+        all_writing: 'Tous les articles',
+        read_paper: "Lire l'article original →",
+        paper_authors: 'Auteurs du papier',
+        written_by: 'Écrit par',
+        published: 'Publié',
+        topic: 'Thème',
+        source_paper: 'Source',
+        share: 'Partager',
+        read_next: 'À lire ensuite',
+        also_this_week: 'Cette semaine',
+        ai_engineer: 'Ingénieur IA, Bénin',
+      },
+    };
+
+    function getLang() {
+      const url = new URL(window.location.href);
+      const q = url.searchParams.get('lang');
+      if (q === 'fr' || q === 'en') return q;
+      try { return localStorage.getItem('blog.lang') || 'en'; } catch (_) { return 'en'; }
+    }
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute('data-lang', lang);
+      try { localStorage.setItem('blog.lang', lang); } catch (_) {}
+
+      // Translate labels
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n-key]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-key');
+        if (k && dict[k]) el.textContent = dict[k];
+      });
+
+      // Update switcher state
+      document.querySelectorAll('.lang-opt').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+      const btn = target.closest('.lang-opt');
+      if (!btn) return;
+      const lang = btn.getAttribute('data-lang');
+      if (lang === 'fr' || lang === 'en') applyLang(lang);
+    });
+
+    applyLang(getLang());
+  </script>
+</body>
+</html>

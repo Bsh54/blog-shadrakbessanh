@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TypoCover from './TypoCover.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const titleEn = data.blog_title || data.title;
+const titleFr = data.blog_title_fr || data.title_fr || data.title_zh || titleEn;
+const excerpt = data.blog_excerpt || data.tldr || '';
+const href = `/${post.id}`;
+
+const dateStr = new Date(data.date).toLocaleDateString('en-US', {
+  day: 'numeric',
+  month: 'short',
+});
+---
+<article class="card">
+  <a href={href} class="card-cover-link">
+    <TypoCover title={titleEn} tags={data.tags} variant="card" />
+  </a>
+  <h3 class="card-title lang-en-only"><a href={href}>{titleEn}</a></h3>
+  {titleFr !== titleEn && (
+    <h3 class="card-title lang-fr-only"><a href={href}>{titleFr}</a></h3>
+  )}
+  {excerpt && <p class="card-excerpt lang-fr-only">{excerpt}</p>}
+  <div class="card-meta"><span>{dateStr}</span></div>
+</article>
+
+<style>
+  .card-cover-link {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .card:hover .card-cover-link { transform: translateY(-3px); }
+</style>
