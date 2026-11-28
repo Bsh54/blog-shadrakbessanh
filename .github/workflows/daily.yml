@@ -1,0 +1,128 @@
+name: Daily blog pipeline
+
+# Cron: 18:30 UTC daily (= 19:30 Benin). Fetch new arXiv papers, score them,
+# write French summaries, sync to the Astro content collection, commit and
+# push. Vercel then rebuilds the blog automatically.
+
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      fetch_days:
+        description: "Days of arXiv to look back (1-30)"
+        required: false
+        default: "2"
+      fetch_mode:
+        description: "auto / standard / skims"
+        required: false
+        default: "auto"
+      profile_tag:
+        description: "Only run a given intent profile tag (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-blog
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DPR_MODELS_REMOTE_ONLY: "1"
+      DPR_EMBED_ALLOW_LOCAL_FALLBACK: "0"
+      PYTHONUNBUFFERED: "1"
+      MKL_THREADING_LAYER: GNU
+      # LLM (Fikra via DEEPSEEK_* vars for drop-in compatibility)
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      DEEPSEEK_BASE_URL: ${{ secrets.DEEPSEEK_BASE_URL }}
+      DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}
+      SUMMARY_API_KEY: ${{ secrets.SUMMARY_API_KEY }}
+      SUMMARY_BASE_URL: ${{ secrets.SUMMARY_BASE_URL }}
+      SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
+      LLM_PRIMARY_BASE_URL: ${{ secrets.LLM_PRIMARY_BASE_URL }}
+      DPR_LLM_MAX_OUTPUT_TOKENS: "8192"
+      # Embedding + rerank (public zwwen service, same as local)
+      DPR_EMBED_API_URL: ${{ secrets.DPR_EMBED_API_URL || 'https://zwwen.online/embed' }}
+      DPR_EMBED_API_KEY: ${{ secrets.DPR_EMBED_API_KEY }}
+      DPR_EMBED_API_TIMEOUT: "60"
+      RERANK_PROFILE: "public-zwwen-rerank"
+      RERANK_PROVIDER: "public_zwwen"
+      RERANK_API_BASE_URL: "https://zwwen.online/rerank"
+      PUBLIC_RERANK_API_BASE_URL: "https://zwwen.online/rerank"
+      DPR_RERANK_GLOBAL_POOL_LIMIT: "120"
+      DPR_RERANK_GUARANTEED_PER_LANE: "2"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Cache Python deps
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/uv
+          key: ${{ runner.os }}-blog-deps-v1-${{ hashFiles('requirements.txt') }}
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip uv
+          uv pip install --system -r requirements.txt python-dotenv
+
+      - name: Run pipeline (includes step 7 sync to web/src/content/posts)
+        timeout-minutes: 75
+        run: |
+          FETCH_DAYS="${{ github.event.inputs.fetch_days || '2' }}"
+          FETCH_MODE="${{ github.event.inputs.fetch_mode || 'auto' }}"
+          PROFILE_TAG="${{ github.event.inputs.profile_tag }}"
+          ARGS=(--embedding-device cpu --embedding-batch-size 8)
+          [ -n "$FETCH_DAYS" ] && ARGS+=(--fetch-days "$FETCH_DAYS")
+          [ -n "$FETCH_MODE" ] && ARGS+=(--fetch-mode "$FETCH_MODE")
+          [ -n "$PROFILE_TAG" ] && ARGS+=(--profile-tag "$PROFILE_TAG")
+          python src/main.py "${ARGS[@]}"
+
+      - name: Cleanup oversized archive intermediates
+        if: always()
+        run: |
+          if [ -d archive ]; then
+            find archive -mindepth 2 -maxdepth 2 -type d \( -name raw -o -name filtered -o -name rank \) -exec rm -rf {} +
+          fi
+
+      - name: Commit blog content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="${GITHUB_REF_NAME:-main}"
+
+          # Content to commit:
+          #  - docs/: raw markdown produced by the pipeline (source of truth)
+          #  - web/src/content/posts/: editorial markdown consumed by Astro
+          git add docs web/src/content/posts 2>/dev/null || true
+          if [ -f archive/arxiv_seen.json ]; then git add archive/arxiv_seen.json; fi
+          if [ -f archive/crawl_state.json ]; then git add archive/crawl_state.json; fi
+          if [ -f archive/carryover.json ]; then git add archive/carryover.json; fi
+
+          if git diff --cached --quiet; then
+            echo "No new content to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(daily): new papers for $(date -u +%Y-%m-%d)" \
+                     -m "Co-Authored-By: Shadrak Bessanh <shadrakbsh@gmail.com>"
+
+          git fetch origin "$branch"
+          git rebase -X theirs "origin/$branch" || true
+          git push origin HEAD:"$branch"
