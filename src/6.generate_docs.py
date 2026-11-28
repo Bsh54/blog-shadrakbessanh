@@ -317,16 +317,18 @@ def translate_title_and_abstract_to_zh(
         return "", ""
 
     system_prompt = (
-        "你是一名熟悉机器学习与自然科学论文的专业翻译，请将英文标题和摘要翻译为自然、准确的中文。"
-        "保持学术风格，尽量保留专有名词，不要额外添加评论。"
+        "You are a professional translator familiar with machine-learning and natural-science papers. "
+        "Translate the English title and abstract into natural, accurate French. "
+        "Keep the academic register, preserve proper nouns and technical terms whenever possible, "
+        "and do not add any extra commentary."
     )
     payload = {"title": title, "abstract": abstract}
     user_text = json.dumps(payload, ensure_ascii=False)
 
     user_prompt = (
-        "请将上面的 JSON 中的 title 与 abstract 翻译成中文，并严格输出 JSON：\n"
+        "Translate the JSON above (title and abstract) into French, then return strict JSON:\n"
         "{\"title_zh\": \"...\", \"abstract_zh\": \"...\"}\n"
-        "要求：只输出 JSON，不要输出任何其它说明文字。\n"
+        "Field names stay as title_zh and abstract_zh for backwards compatibility, but the content must be French.\n"
         "Output must be strict JSON only, no markdown, no fences, no extra text."
     )
     messages = [
@@ -389,8 +391,8 @@ def strip_auto_sections(md_text: str) -> str:
     if not md_text:
         return ""
     markers = [
-        "\n\n---\n\n## 论文详细总结（自动生成）",
-        "\n\n---\n\n## 速览摘要（自动生成）",
+        "\n\n---\n\n## Detailed summary (auto-generated)",
+        "\n\n---\n\n## Glance summary (auto-generated)",
     ]
     cut_points = [md_text.find(m) for m in markers if md_text.find(m) != -1]
     if not cut_points:
@@ -452,7 +454,7 @@ def normalize_glance_block_format(md_text: str) -> Tuple[str, bool]:
 
     for line in lines:
         stripped = line.strip()
-        if stripped == "## 速览":
+        if stripped == "## Glance":
             in_glance = True
             out.append(line)
             continue
@@ -533,7 +535,7 @@ def upsert_glance_block_in_text(md_text: str, glance: str) -> str:
         return md_text
 
     txt = md_text or ""
-    key = "## 速览"
+    key = "## Glance"
     if key in txt:
         # 替换现有速览块
         pattern = re.compile(r"(^## 速览\\s*\\n)(.*?)(?=\\n---\\n|\\n##\\s|\\Z)", re.S | re.M)
@@ -569,31 +571,33 @@ def generate_deep_summary(
             paper_txt_content = f.read()
 
     system_prompt = (
-        "你是一名资深学术论文分析助手，请使用中文、以 Markdown 形式，"
-        "对给定论文做结构化、深入、客观的总结。"
+        "You are a senior academic paper analyst. Write a thorough, structured, objective Markdown summary "
+        "of the given paper. The ENTIRE summary must be written in French. Keep technical terms in English "
+        "when they are the accepted scientific convention (RAG, transformer, attention, embedding, etc.)."
     )
     user_prompt = (
-        "请基于下面提供的论文内容，生成一段详细的中文总结，要求按照如下要点依次展开：\n"
-        "1. 论文的核心问题与整体含义（研究动机和背景）。\n"
-        "2. 论文提出的方法论：核心思想、关键技术细节、公式或算法流程（用文字说明即可）。\n"
-        "3. 实验设计：使用了哪些数据集 / 场景，它的 benchmark 是什么，对比了哪些方法。\n"
-        "4. 资源与算力：如果文中有提到，请总结使用了多少算力（GPU 型号、数量、训练时长等）。若未明确说明，也请指出这一点。\n"
-        "5. 实验数量与充分性：大概做了多少组实验（如不同数据集、消融实验等），这些实验是否充分、是否客观、公平。\n"
-        "6. 论文的主要结论与发现。\n"
-        "7. 优点：方法或实验设计上有哪些亮点。\n"
-        "8. 不足与局限：包括实验覆盖、偏差风险、应用限制等。\n\n"
-        "请用分层标题和项目符号（Markdown 格式）组织上述内容，语言尽量简洁但信息要尽量完整。\n"
-        "要求：最后单独输出一行“（完）”作为结束标记。"
+        "Based on the paper content below, produce a detailed FRENCH summary. Structure it as follows, in order:\n"
+        "1. Core problem and overall significance (motivation and background).\n"
+        "2. Proposed methodology: core idea, key technical details, formulas or algorithm flow (describe in text).\n"
+        "3. Experimental design: datasets or scenarios used, benchmark, baseline methods compared.\n"
+        "4. Resources and compute: if mentioned, summarize GPU type, count, training hours. If absent, say so.\n"
+        "5. Experiment count and sufficiency: how many experiments (datasets, ablations), are they thorough, fair, unbiased.\n"
+        "6. Main conclusions and findings.\n"
+        "7. Strengths: highlights in method or experimental design.\n"
+        "8. Limitations and risks: coverage gaps, bias risk, applicability constraints.\n\n"
+        "Use hierarchical Markdown headings and bullet lists to organize the content. Keep the writing tight "
+        "but information dense. The summary must be in French, except for established English technical terms.\n"
+        "Requirement: end the summary with a single final line '(fin)' on its own as an end-of-output marker."
     )
 
     messages = [{"role": "system", "content": system_prompt}]
     if paper_txt_content:
-        messages.append({"role": "user", "content": f"### 论文 PDF 提取文本 ###\n{paper_txt_content}"})
-    messages.append({"role": "user", "content": f"### 论文 Markdown 元数据 ###\n{paper_md_content}"})
+        messages.append({"role": "user", "content": f"### PDF text extracted from the paper ###\n{paper_txt_content}"})
+    messages.append({"role": "user", "content": f"### Paper Markdown metadata ###\n{paper_md_content}"})
     messages.append({"role": "user", "content": user_prompt})
 
     def _has_end_marker(text: str) -> bool:
-        return "（完）" in text or "(完)" in text
+        return "(fin)" in text or "（fin）" in text or "（完）" in text or "(完)" in text
 
     last = ""
     for attempt in range(1, max_retries + 1):
@@ -607,11 +611,11 @@ def generate_deep_summary(
                 log(f"[DEBUG][STEP6] deep_summary attempt={attempt} len={len(summary)} tail={summary[-20:]!r}")
             if _has_end_marker(summary):
                 return summary
-            # 续写一次：避免输出被截断
+            # Continuation: avoid truncated output
             cont_messages = [
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": "你上一次的总结可能被截断了，请从中断处继续补全，不要重复已输出内容。"},
-                {"role": "user", "content": f"上一次输出如下：\n\n{summary}\n\n请继续补全，最后以一行“（完）”结束。"},
+                {"role": "user", "content": "Your previous summary may have been truncated. Continue from where you stopped, in French, without repeating what was already written."},
+                {"role": "user", "content": f"Previous output:\n\n{summary}\n\nContinue the French summary, and end with a single final line '(fin)'."},
             ]
             cont = call_llm_text(active_client, cont_messages, temperature=0.3, max_tokens=3072)
             cont = (cont or "").strip()
@@ -643,16 +647,23 @@ def generate_glance_overview(
         log("[WARN] 未配置 LLM_CLIENT，跳过速览生成。")
         return None
 
-    system_prompt = "你是论文速览助手，请用中文生成信息密度高、但不冗长的论文速览。"
+    system_prompt = (
+        "You are a research-paper glance assistant. Produce an information-dense but concise glance summary "
+        "of the paper, written in French. Technical English terms (transformer, RAG, embedding, benchmark) "
+        "may be kept in English when standard."
+    )
     payload = {"title": title, "abstract": abstract}
     user_text = json.dumps(payload, ensure_ascii=False)
     user_prompt = (
-        "请基于上面的 JSON 中的 title 和 abstract，输出一个中文速览摘要，严格返回 JSON（不要输出任何其它文字）：\n"
+        "From the JSON above (title and abstract), produce a FRENCH glance summary. Return strict JSON only, "
+        "no extra text:\n"
         "{\"tldr\":\"...\",\"motivation\":\"...\",\"method\":\"...\",\"result\":\"...\",\"conclusion\":\"...\"}\n"
-        "要求：\n"
-        "- tldr：150-220个中文字符，不是一句话口号；通常写成3-4个短句，按“问题背景→核心方法→关键结果→贡献意义”的顺序组织\n"
-        "- motivation/method/result/conclusion：每个字段30-70个中文字符，通常一句话；对标论文页速览卡片，简洁但必须包含具体信息\n"
-        "- 不要把英文句子放进中文字段；可保留必要英文术语或模型名\n"
+        "Requirements:\n"
+        "- tldr: 150-280 French characters, not a one-line slogan; 2-3 short French sentences organized as "
+        "problem/context -> core method -> key result -> contribution.\n"
+        "- motivation/method/result/conclusion: each 40-90 French characters, usually one sentence. Mirror "
+        "the style of a paper-page glance card: concise but with concrete content.\n"
+        "- Do not mix full English sentences into the French fields; keep only established English technical terms.\n"
         "Output must be strict JSON only, no markdown, no fences, no extra text."
     )
 
@@ -672,8 +683,9 @@ def generate_glance_overview(
         payload['topics'] = sidebar_context
         user_text = json.dumps(payload, ensure_ascii=False)
         user_prompt += (
-            '\n同时输出 evidence 字段：参照日常论文列表，用15–40字的中文短语概括论文内容与专题的联系，'
-            '不写“标题摘要表明”“所以给几分”等评审过程，不重新评分；邻近或待复核论文不得说成直接解决专题。'
+            '\nAlso output an evidence field: a 20-60 character French phrase that links the paper to the topic. '
+            'Do not re-score, do not describe the review process ("the abstract shows..."), and do not claim an adjacent '
+            'or under-review paper directly solves the topic.'
         )
         schema['properties']['evidence'] = {'type': 'string'}
         schema['required'].append('evidence')
@@ -1024,22 +1036,23 @@ def build_daily_brief_summary(
         return fallback
 
     system_prompt = (
-        "你是日报编辑，请输出 3 句以内、吸引人、简洁但具体的中文总结。"
-        "内容必须基于给定的推荐数据，不要编造论文信息。"
+        "You are a daily-brief editor for an AI research blog. Output a 3-sentence-max, engaging, concise but "
+        "specific French brief. The brief must be grounded in the given recommendation data; do not invent any "
+        "paper details."
     )
     user_prompt = (
-        f"日报日期：{date_label}\n"
-        f"状态：{run_status}\n"
-        f"总数：{total_count} 篇\n"
-        f"精读：{len(deep_entries)} 篇\n"
-        f"速读：{len(quick_entries)} 篇\n"
-        f"精读列表（含分数）：{json.dumps(deep_preview, ensure_ascii=False)}\n"
-        f"速读列表（含分数）：{json.dumps(quick_preview, ensure_ascii=False)}\n\n"
-        "请按以下格式输出：\n"
-        "1) 一句概括今天做了什么，适合标题感官。\n"
-        "2) 一句给出最值得看的 1~2 个方向/结论。\n"
-        "3) 一句给出下步建议（面向普通读者）。\n"
-        "直接输出 1-3 行文本，不要 Markdown 标题，也不要 JSON。"
+        f"Report date: {date_label}\n"
+        f"Status: {run_status}\n"
+        f"Total papers: {total_count}\n"
+        f"Deep read: {len(deep_entries)}\n"
+        f"Quick skim: {len(quick_entries)}\n"
+        f"Deep list with scores: {json.dumps(deep_preview, ensure_ascii=False)}\n"
+        f"Quick list with scores: {json.dumps(quick_preview, ensure_ascii=False)}\n\n"
+        "Write the brief in French, using this structure:\n"
+        "1) One sentence recapping what was published today, with headline energy.\n"
+        "2) One sentence pointing to the 1-2 most worthwhile directions or findings.\n"
+        "3) One sentence suggesting a next step for the reader (general audience).\n"
+        "Output 1-3 plain French lines. No Markdown headings, no JSON wrapper."
     )
     try:
         content = call_llm_text(
@@ -1769,7 +1782,7 @@ def build_markdown_content(
 
     # 正文部分：摘要
     if zh_abstract:
-        lines.append("## 摘要")
+        lines.append("## Resume (FR)")
         lines.append(zh_abstract)
         lines.append("")
 
@@ -1855,17 +1868,17 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
         nonlocal text
         text, _ = upsert_front_matter_field(text, key, yaml_escape_value(str(value)))
 
-    if not meta.get('title_zh') or '## 摘要' not in text:
+    if not meta.get('title_zh') or '## Resume (FR)' not in text:
         pre_title_zh = str(paper.get('llm_title_zh') or paper.get('title_zh') or '').strip()
         if pre_title_zh and not meta.get('title_zh'):
             field('title_zh', pre_title_zh)
             persist()
-        if not meta.get('title_zh') or '## 摘要' not in text:
+        if not meta.get('title_zh') or '## Resume (FR)' not in text:
             title_zh, abstract_zh = translate_title_and_abstract_to_zh(
                 paper.get('title', ''), paper.get('abstract', ''), client=client)
             if title_zh and not meta.get('title_zh'):
                 field('title_zh', title_zh)
-            if abstract_zh and '## 摘要' not in text:
+            if abstract_zh and '## Resume (FR)' not in text:
                 position = text.find('## Abstract')
                 block = f'## 摘要\n{abstract_zh}\n\n'
                 text = text[:position] + block + text[position:] if position >= 0 else text.rstrip() + '\n\n' + block
@@ -1891,7 +1904,7 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
             field('reading_content_version', '1')
         persist()
     missing = [key for key in ('title_zh',) + keys if not meta.get(key)]
-    if '## 摘要' not in text:
+    if '## Resume (FR)' not in text:
         missing.append('abstract_zh')
     if needs_evidence and not meta.get('reading_content_version'):
         missing.append('sidebar_evidence')
@@ -1900,7 +1913,7 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
 
     pdf_url = str(paper.get('pdf_url') or paper.get('link') or meta.get('pdf') or '').strip()
     effective_section = section
-    if effective_section == 'deep' and not extract_section_tail(text, '论文详细总结（自动生成）'):
+    if effective_section == 'deep' and not extract_section_tail(text, 'Detailed summary (auto-generated)'):
         fulltext_ok = False
         try:
             ensure_text_content(pdf_url, txt_path)
@@ -1916,7 +1929,7 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
                 if require_complete:
                     raise RuntimeError('论文精读总结未完整生成')
             if summary:
-                upsert_auto_block(md_path, '论文详细总结（自动生成）', summary)
+                upsert_auto_block(md_path, 'Detailed summary (auto-generated)', summary)
                 with open(md_path, encoding='utf-8') as handle:
                     text = handle.read()
     elif pdf_url and not os.path.exists(txt_path):
@@ -2031,7 +2044,7 @@ def process_paper(
                         break
 
                 has_zh_title = h1_count >= 2
-                has_zh_abstract = "## 摘要" in existing
+                has_zh_abstract = "## Resume (FR)" in existing
                 need_zh = (not has_zh_title) or (not has_zh_abstract)
 
                 if need_zh:
@@ -2077,7 +2090,7 @@ def process_paper(
                 pass
 
         # 已存在速览则默认不重复生成（避免重复 LLM 调用），除非 force_glance=true
-        has_glance = "## 速览" in existing
+        has_glance = "## Glance" in existing
         if force_glance or not has_glance:
             glance = generate_glance_overview(title, abstract_en, client=paper_llm_client) or build_glance_fallback(paper)
             if glance:
@@ -2118,7 +2131,7 @@ def process_paper(
             existing = updated
 
         # 插入/替换速览内容
-        if glance and (force_glance or "## 速览" not in existing):
+        if glance and (force_glance or "## Glance" not in existing):
             updated = upsert_glance_block_in_text(existing, glance)
             if updated != existing:
                 with open(md_path, "w", encoding="utf-8") as f:
@@ -2131,7 +2144,7 @@ def process_paper(
 
         if section == "deep":
             # 精读区：检查是否已有详细总结
-            tail = extract_section_tail(existing, "论文详细总结（自动生成）")
+            tail = extract_section_tail(existing, "Detailed summary (auto-generated)")
             if tail:
                 return paper_id, title
 
@@ -2140,7 +2153,7 @@ def process_paper(
             ensure_text_content(pdf_url, txt_path)
             summary = generate_deep_summary(md_path, txt_path, client=paper_llm_client)
             if summary:
-                upsert_auto_block(md_path, "论文详细总结（自动生成）", summary)
+                upsert_auto_block(md_path, "Detailed summary (auto-generated)", summary)
             return paper_id, title
         else:
             # 速读区：不生成详细总结，只保留速览和摘要
@@ -2215,7 +2228,7 @@ def process_paper(
     if effective_section == "deep":
         summary = generate_deep_summary(md_path, txt_path, client=paper_llm_client)
         if summary:
-            upsert_auto_block(md_path, "论文详细总结（自动生成）", summary)
+            upsert_auto_block(md_path, "Detailed summary (auto-generated)", summary)
     # 速读区：不生成额外的总结，只保留速览和摘要
 
     return paper_id, title
@@ -2451,46 +2464,46 @@ def build_day_report_markdown(
         )
 
     lines: List[str] = []
-    lines.append(f"# 日报 · {effective_label}")
+    lines.append(f"# Daily brief - {effective_label}")
     lines.append("")
-    lines.append(f"- 最近生成时间：{effective_generated_at}")
-    lines.append(f"- 今日累计更新：{run_count} 次")
-    lines.append(f"- 今日累计推荐总数：{total}")
-    lines.append(f"- 精读区：{len(deep_entries)}")
-    lines.append(f"- 速读区：{len(quick_entries)}")
+    lines.append(f"- Latest run: {effective_generated_at}")
+    lines.append(f"- Runs today: {run_count}")
+    lines.append(f"- Total recommendations today: {total}")
+    lines.append(f"- Deep read: {len(deep_entries)}")
+    lines.append(f"- Quick skim: {len(quick_entries)}")
     if summary:
         lines.append("")
-        lines.append("## 今日简报（AI）")
+        lines.append("## Today's brief (AI)")
         lines.append(summary)
     lines.append("")
 
     if not recommend_exists:
-        lines.append("> 本次未找到 recommend 结果文件。")
+        lines.append("> No recommend result file was found for this run.")
         lines.append("")
     elif total == 0:
-        lines.append("> 本次触发没有产出可推荐论文。")
+        lines.append("> No paper was recommended during this run.")
         lines.append("")
 
-    lines.append("## 精读区")
+    lines.append("## Deep read")
     if deep_entries:
         for idx, (paper_id, title, _tags) in enumerate(deep_entries, start=1):
             safe_title = (title or "").strip() or paper_id
             score = _entry_score_text(_tags)
-            suffix = f"（{score}）" if score else ""
+            suffix = f"({score})" if score else ""
             lines.append(f"{idx}. [{safe_title}]({build_docsify_id_href(paper_id)}) {suffix}")
     else:
-        lines.append("- 本次无精读推荐。")
+        lines.append("- No deep-read recommendation for this run.")
     lines.append("")
 
-    lines.append("## 速读区")
+    lines.append("## Quick skim")
     if quick_entries:
         for idx, (paper_id, title, _tags) in enumerate(quick_entries, start=1):
             safe_title = (title or "").strip() or paper_id
             score = _entry_score_text(_tags)
-            suffix = f"（{score}）" if score else ""
+            suffix = f"({score})" if score else ""
             lines.append(f"{idx}. [{safe_title}]({build_docsify_id_href(paper_id)}) {suffix}")
     else:
-        lines.append("- 本次无速读推荐。")
+        lines.append("- No quick-skim recommendation for this run.")
     lines.append("")
 
     lines.append("---")

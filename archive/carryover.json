@@ -1,0 +1,900 @@
+{
+  "generated_at": "2026-11-28T11:34:55.093636+00:00",
+  "updated_date": "20261128",
+  "carryover_days": 9,
+  "tag_states": {
+    "RAG": {
+      "updated_date": "20261128",
+      "carryover_days": 9,
+      "items": [
+        {
+          "id": "2611.33844v1",
+          "source": "arxiv",
+          "title": "When Rerankers Work Together: Better and Faster Reranking without Joint Training",
+          "abstract": "Standalone reranker quality does not determine its value in a multistage RAG pipeline. We systematically study heterogeneous rerankers composed without joint training, spanning lexical, single-vector, late-interaction, and joint query-context scoring. Two lightweight semantic coarse scorers, Cache-Pointwise and Cache-Shapley, learn from passage relevance labels and share cacheable representations and linear-time singleton inference. Under matched candidates and budgets, we compare cascades with stage-removal references to measure evidence retention, repair and breakage, reader accuracy, and online pruning cost. On NoLiMa 32K with Gemma, inserting these scorers before CrossEncoder or Provence improves answer accuracy by 4.02-9.43 percentage points while accelerating online pruning by 1.57-1.88x relative to the corresponding reranker alone. Cache-Pointwise composed with ColBERTv2 through reciprocal rank fusion improves accuracy by 4.60 points at 1.36x speedup over direct ColBERTv2. The stage-removal comparisons reveal an asymmetry: a cascade can outperform its final reranker alone while underperforming its coarse selector alone. Two readers, a second multi-hop dataset, and three-stage extensions show that the gains depend on the reader, reranker pairing, and stage configuration. These findings demonstrate a practical route to better and faster reranking without joint training and motivate studying stage order, candidate budgets, and rank fusion as determinants of composition quality.",
+          "authors": [
+            "Yanqiao Chen",
+            "Dongsheng Hou",
+            "Yuhan Rui"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "published": "2026-11-25T06:15:15+00:00",
+          "link": "https://arxiv.org/pdf/2611.33844v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "study heterogeneous rerankers in RAG pipeline",
+          "llm_evidence_cn": "étudie les rerankers hétérogènes dans le pipeline RAG",
+          "llm_evidence": "étudie les rerankers hétérogènes dans le pipeline RAG",
+          "canonical_evidence": "étudie les rerankers hétérogènes dans le pipeline RAG",
+          "llm_tldr_en": "This paper investigates the effectiveness of various rerankers in a multistage RAG pipeline, enhancing answer accuracy.",
+          "llm_tldr_cn": "Cet article examine l'efficacité de divers rerankers dans un pipeline RAG multistage, améliorant la précision des réponses.",
+          "llm_tldr": "Cet article examine l'efficacité de divers rerankers dans un pipeline RAG multistage, améliorant la précision des réponses.",
+          "llm_title_zh": "Quand les rerankers travaillent ensemble : Meilleur et plus rapide reranking sans entraînement commun",
+          "llm_motivation_cn": "La qualité des rerankers influence la performance des systèmes RAG.",
+          "llm_method_cn": "L'étude compare des rerankers hétérogènes sans entraînement commun.",
+          "llm_result_cn": "L'insertion de ces rerankers améliore la précision des réponses de 4,02 à 9,43 %.",
+          "llm_conclusion_cn": "Cette recherche montre que des rerankers variés peuvent améliorer l'efficacité des systèmes RAG.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "evaluation of RAG systems and benchmarks",
+          "matched_requirement_id": "req-7",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.33844v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.30460v2",
+          "source": "arxiv",
+          "title": "CONCOR: Benchmarking Contrastive Decoding for Visual Hallucination Mitigation Beyond Final-Output Performance",
+          "abstract": "Contrastive decoding (CD) mitigates object hallucination in multimodal large language models (MLLMs) by contrasting token distributions under different conditions to adjust token scores. However, existing generative and discriminative benchmarks primarily measure final task scores, which can be confounded by candidate filtering, changes in generation trajectories, and response biases, making it difficult to isolate the effects of the underlying contrastive adjustments. To address these limitations while complementing existing evaluations, we introduce CONCOR (Contrastive Correction Evaluation), a controlled benchmark that directly evaluates the competition between ground-truth and different types of hallucinated candidates using the Contrastive Grounding Margin (CGM). CGM also enables analysis of directional consistency, composition, and reliability of contrastive corrections. Our evaluation reveals that existing CD methods exhibit distinct correction behaviors: some consistently favor ground-truth candidates, whereas others produce strong corrections but also introduce more errors. Crucially, these differences help explain their contrasting responses to increased contrast strength, which improves some methods while degrading others. These findings highlight the importance of evaluating the contrastive correction itself, rather than relying solely on final-output performance, and CONCOR provides a controlled and interpretable framework for understanding and improving CD methods for hallucination mitigation.",
+          "authors": [
+            "Ting Chen",
+            "Geng Li",
+            "Guohao Chen",
+            "Hanjia Lyu"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.CV"
+          ],
+          "published": "2026-11-23T10:51:35+00:00",
+          "link": "https://arxiv.org/pdf/2611.30460v2",
+          "tags": [
+            "keyword:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focuses on mitigating hallucinations in MLLMs",
+          "llm_evidence_cn": "se concentre sur la réduction des hallucinations dans les MLLM",
+          "llm_evidence": "se concentre sur la réduction des hallucinations dans les MLLM",
+          "canonical_evidence": "se concentre sur la réduction des hallucinations dans les MLLM",
+          "llm_tldr_en": "This paper introduces a benchmark for evaluating hallucination mitigation in multimodal LLMs using contrastive decoding.",
+          "llm_tldr_cn": "Cet article présente un benchmark pour évaluer la réduction des hallucinations dans les MLLM en utilisant le décodage contrastif. Les résultats montrent que cette méthode permet d'isoler les effets des ajustements contrastifs, contribuant ainsi à une meilleure évaluation des performances.",
+          "llm_tldr": "Cet article présente un benchmark pour évaluer la réduction des hallucinations dans les MLLM en utilisant le décodage contrastif. Les résultats montrent que cette méthode permet d'isoler les effets des ajustements contrastifs, contribuant ainsi à une meilleure évaluation des performances.",
+          "llm_title_zh": "CONCOR : Évaluation du décodage contrastif pour la réduction des hallucinations visuelles",
+          "llm_motivation_cn": "L'article aborde les limites des évaluations existantes des hallucinations.",
+          "llm_method_cn": "Il propose un benchmark contrôlé pour évaluer la compétition entre vérité et hallucinations.",
+          "llm_result_cn": "Les résultats montrent que le benchmark permet d'isoler les effets des ajustements contrastifs.",
+          "llm_conclusion_cn": "Cette méthode améliore l'évaluation des performances des MLLM.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "reducing hallucinations in large language models",
+          "matched_requirement_id": "req-3",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.30460v2",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.30335v1",
+          "source": "arxiv",
+          "title": "MH-RAG-DIVE: Dynamic and Cost-Efficient Multi-Hop RAG Evaluation via Tree-Cached Dialogue Simulation",
+          "abstract": "Quality assessment is essential for determining whether changes to a Retrieval-Augmented Generation system improve or maintain its performance. However, existing evaluation approaches often rely on single-turn or single-hop interactions and therefore do not capture the complexity of multi-hop, multi-turn conversations. We introduce MH-RAG-DIVE, a dynamic interactive user simulation framework designed to evaluate RAG systems in more complex multi-hop and multi-turn settings. The framework extends RAG-DIVE with a Context Discoverer, which identifies documents that can be combined to generate multi-hop questions within an ongoing conversation. To address the high computational cost of dynamic user simulation, we further introduce a Conversation Cacher, which reuses turns from previous evaluation runs while preserving the dynamic nature of the evaluation. We evaluate the framework across six distinct RAG configurations and compare its results with the original RAG-DIVE evaluation and the static, human-created CLAPNQ dataset. Our experiments show consistent performance trends across the evaluation approaches, while the more complex multi-hop and multi-turn setting exposes additional challenges for RAG systems. Furthermore, the Conversation Cacher substantially reduces token consumption, demonstrating its potential to make dynamic evaluation more cost-efficient. Finally, we apply MH-RAG-DIVE to an industrial RAG system with domain-specific data, demonstrating its applicability to real-world evaluation scenarios. Overall, our results show that the proposed approach provides a more complex and cost-efficient framework for evaluating RAG systems. All code and experimental data are publicly available in our GitHub repository (https://github.com/Daniel-Innsbruck/MH-RAG-DIVE).",
+          "authors": [
+            "Lorenz Brehme",
+            "Daniel Hillebrand",
+            "Thomas Ströhle",
+            "Ruth Breu"
+          ],
+          "primary_category": "cs.AI",
+          "categories": [
+            "cs.AI"
+          ],
+          "published": "2026-11-23T09:13:07+00:00",
+          "link": "https://arxiv.org/pdf/2611.30335v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "evaluates RAG systems in complex settings",
+          "llm_evidence_cn": "évalue les systèmes RAG dans des contextes complexes",
+          "llm_evidence": "évalue les systèmes RAG dans des contextes complexes",
+          "canonical_evidence": "évalue les systèmes RAG dans des contextes complexes",
+          "llm_tldr_en": "This paper presents a framework for evaluating RAG systems in multi-hop settings, addressing the limitations of existing methods.",
+          "llm_tldr_cn": "Cet article présente un cadre pour évaluer les systèmes RAG dans des contextes multi-hop, abordant les limites des méthodes existantes.",
+          "llm_tldr": "Cet article présente un cadre pour évaluer les systèmes RAG dans des contextes multi-hop, abordant les limites des méthodes existantes.",
+          "llm_title_zh": "MH-RAG-DIVE : Évaluation dynamique et économique des RAG multi-hop",
+          "llm_motivation_cn": "L'évaluation de la qualité des systèmes RAG est essentielle.",
+          "llm_method_cn": "Propose un cadre d'évaluation dynamique pour les systèmes RAG.",
+          "llm_result_cn": "Les résultats montrent une évaluation plus précise dans des contextes complexes.",
+          "llm_conclusion_cn": "Ce cadre améliore l'évaluation des systèmes RAG multi-hop.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "evaluation of RAG systems and benchmarks",
+          "matched_requirement_id": "req-7",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.30335v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.32266v1",
+          "source": "arxiv",
+          "title": "Unjamming Deferrals: Supporting Students Through JAMN Bot, a Mobile RAG-Grounded Policy Assistant",
+          "abstract": "In some educational institutions, workflows such as the exam deferral process can be slow, inconvenient, and inconsistent, which creates the need to implement novel digital systems. This paper presents Schedulater, a mobile app for managing university exam deferrals. JAMN Bot is a Large Language Model (LLM)-powered chatbot integrated into Schedulater that provides context-aware support to help users understand the deferral process. The system features a Retrieval-Augmented Generation (RAG) pipeline using Ollama (Llama 3.2 3B) for self-hosted inference which enables policy-grounded responses without sacrificing privacy. We evaluate the system using a 43-item benchmark spanning Exam Deferral, Privacy, Scheduling, Cross-Policy, and Adversarial & Out-of-Scope questions, and report inter-rater agreement among our human evaluators alongside retrieval hit-rate metrics. Subsequently, we utilize an LLM-as-a-judge approach with GPT-5.4, revealing slight-to-moderate alignment with our raters that improves with answer quality, and check the ranking against a panel including Gemini 3.5 Flash and Qwen3.5 397B. The results of our study display trade-offs between open-weight and frontier models, as well as LLM-human evaluation alignment with answer quality. Schedulater demonstrates the feasibility of integrating lightweight LLMs into university administrative workflows with structured retrieval.",
+          "authors": [
+            "Mark Farinas",
+            "Alesandra Garcia",
+            "Maria Reyes",
+            "Jethro Nueva",
+            "Nawaf Qureshi",
+            "Mahmoud Elsaadany",
+            "Shokry Shamseldin"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.CY",
+            "cs.IR"
+          ],
+          "published": "2026-11-24T09:37:55+00:00",
+          "link": "https://arxiv.org/pdf/2611.32266v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "features a Retrieval-Augmented Generation pipeline",
+          "llm_evidence_cn": "dispose d'un pipeline de génération augmentée par récupération",
+          "llm_evidence": "dispose d'un pipeline de génération augmentée par récupération",
+          "canonical_evidence": "dispose d'un pipeline de génération augmentée par récupération",
+          "llm_tldr_en": "This paper presents a mobile app using RAG for managing exam deferrals, enhancing user support.",
+          "llm_tldr_cn": "Cet article présente une application mobile utilisant RAG pour gérer les reports d'examens, améliorant ainsi le soutien aux utilisateurs.",
+          "llm_tldr": "Cet article présente une application mobile utilisant RAG pour gérer les reports d'examens, améliorant ainsi le soutien aux utilisateurs.",
+          "llm_title_zh": "Déblocage des reports : Soutenir les étudiants avec JAMN Bot, un assistant politique mobile basé sur RAG",
+          "llm_motivation_cn": "Les processus de report d'examen peuvent être lents et incohérents.",
+          "llm_method_cn": "L'application utilise un chatbot intégré avec un pipeline RAG.",
+          "llm_result_cn": "Le système a été évalué à l'aide d'un benchmark de 43 éléments.",
+          "llm_conclusion_cn": "Cette approche améliore la compréhension du processus de report.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "retrieval-augmented generation methods and architectures",
+          "matched_requirement_id": "req-1",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.32266v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.34841v1",
+          "source": "arxiv",
+          "title": "Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering",
+          "abstract": "We consider the problem of constructing knowledge bases for applications based on large language models, in which the structure of a knowledge base determines how an application can retrieve and connect the information needed to answer a question. We study Self-Structuring Learning, a setting in which questions and expected answers guide the construction of a persistent knowledge base whose editable structure can be a graph schema or the organization of linked knowledge documents. We propose Knowledge-Base Gradient Descent, which diagnoses discrepancies between expected answers and responses obtained through the current knowledge base. At each round, the method proposes a structural edit, rebuilds the knowledge base, and adopts the edit when the learning loss decreases. The retained structure is evaluated on other questions about the same sources. By randomizing over candidate edits, we express the loss change of an edit as a derivative with respect to the probability of selecting it, and we evaluate joint edits as single candidates because their changes interact. Schema Descent instantiates the method for graph schemas. In experiments on large documents, each a bundle of research papers, the updated knowledge cards and graph schemas obtain higher mean Answer F1 on held-out generated questions than their initial structures, with schema gains in every document. On human questions, mean F1 rises for schemas and falls for cards: the updated structures serve the kind of question they were learned from.",
+          "authors": [
+            "Masahiro Kato"
+          ],
+          "primary_category": "cs.AI",
+          "categories": [
+            "cs.AI",
+            "cs.LG"
+          ],
+          "published": "2026-11-25T18:19:02+00:00",
+          "link": "https://arxiv.org/pdf/2611.34841v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "constructing knowledge bases for language models",
+          "llm_evidence_cn": "construction de bases de connaissances pour les modèles de langage",
+          "llm_evidence": "construction de bases de connaissances pour les modèles de langage",
+          "canonical_evidence": "construction de bases de connaissances pour les modèles de langage",
+          "llm_tldr_en": "This paper presents a method for self-structuring knowledge bases to enhance language model applications.",
+          "llm_tldr_cn": "Cet article présente une méthode pour la construction autonome de bases de connaissances afin d'améliorer les applications des modèles de langage.",
+          "llm_tldr": "Cet article présente une méthode pour la construction autonome de bases de connaissances afin d'améliorer les applications des modèles de langage.",
+          "llm_title_zh": "Descente de gradient de base de connaissances : apprentissage auto-structurant par question-réponse",
+          "llm_motivation_cn": "La structure des bases de connaissances influence les performances des modèles de langage.",
+          "llm_method_cn": "Propose un apprentissage auto-structurant pour construire des bases de connaissances.",
+          "llm_result_cn": "Les résultats montrent une amélioration dans la réponse aux questions.",
+          "llm_conclusion_cn": "Cette méthode contribue à l'optimisation des bases de connaissances pour les LLM.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "knowledge graph augmented language models",
+          "matched_requirement_id": "req-5",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.34841v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.30090v1",
+          "source": "arxiv",
+          "title": "Post-Training Agents for Long-Document Reasoning",
+          "abstract": "Professional documents are a long-context workload that retrieval-style benchmarks do not capture. In a ten-domain enterprise collection, a task's evidence is spread across a source document of median length 27 pages (mean 48.8, maximum 873); a third of tasks rest mainly on charts, drawings, and maps; and 70.9% require two or more reasoning hops. We post-train Kimi-K2.7, an open-weight foundation model, at its full context window on 1,465 expert-authored tasks with atomic rubrics from that collection, training rank-32 adapters with one round of privileged-context on-policy self-distillation followed by two rounds of rubric-reward reinforcement learning. We render each PDF as text for training and as extracted text plus selected page images at evaluation. The smoothed RL training reward rises from 0.37 in the first tenth of the run to 0.67 in the last. On the 100-task GDP.pdf holdout, served in a 262,144-token window, strict pass (all rubric criteria met) more than doubles after the second round, from 11.0% to 24.5%, with gains across input lengths up to 240K tokens. Mean tokens generated stay flat (9,803 to 9,733), so the gain does not come from longer outputs. GPT-5.6 Sol's leaderboard strict pass is 30.7% at a measured 3,422 tokens. On 220 out-of-domain GDPval tasks, where the model runs as a long-horizon tool-using agent, mean rubric reward rises from 0.571 to 0.746 after the third round and zero-credit tasks fall from 54 to 10, while messages per task fall 18%, from 70.9 to 58.2. In paired trajectories, the third round replaces a context-thrashing retry loop with one up-front check of all sources, and verification extends from checking that files exist to checking what they contain. We argue that long-context evaluation of agents should report accuracy jointly with tokens and turns, and that datasets of long documents should ship text and image renderings alongside each PDF.",
+          "authors": [
+            "Sushant Mehta",
+            "Logan Ritchie",
+            "Edwin Chen"
+          ],
+          "primary_category": "cs.AI",
+          "categories": [
+            "cs.AI"
+          ],
+          "published": "2026-11-23T05:51:19+00:00",
+          "link": "https://arxiv.org/pdf/2611.30090v1",
+          "tags": [
+            "keyword:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focus on long-context reasoning",
+          "llm_evidence_cn": "concentration sur le raisonnement à long terme",
+          "llm_evidence": "concentration sur le raisonnement à long terme",
+          "canonical_evidence": "concentration sur le raisonnement à long terme",
+          "llm_tldr_en": "This paper addresses long-document reasoning challenges by post-training a model on expert tasks, enhancing its contextual understanding.",
+          "llm_tldr_cn": "Cet article aborde les défis du raisonnement sur des documents longs en post-formant un modèle sur des tâches d'experts, améliorant ainsi sa compréhension contextuelle.",
+          "llm_tldr": "Cet article aborde les défis du raisonnement sur des documents longs en post-formant un modèle sur des tâches d'experts, améliorant ainsi sa compréhension contextuelle.",
+          "llm_title_zh": "Agents de Post-Formation pour le Raisonnement sur des Documents Longs",
+          "llm_motivation_cn": "Les documents professionnels nécessitent un raisonnement sur de longs contextes.",
+          "llm_method_cn": "Le modèle est post-formé sur des tâches d'experts avec apprentissage par renforcement.",
+          "llm_result_cn": "Les résultats montrent une meilleure capacité de raisonnement sur des documents longs.",
+          "llm_conclusion_cn": "Cette approche améliore la gestion des documents longs dans les systèmes de récupération.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "long-context retrieval and in-context learning",
+          "matched_requirement_id": "req-6",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.30090v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.32125v1",
+          "source": "arxiv",
+          "title": "LARF: Learning-aligned Reasoning Framework for Search Relevance",
+          "abstract": "Query-document relevance estimation is a core component of AI-native search systems, where a model must assess whether retrieved documents satisfy users' information needs under complex, multi-dimensional criteria. However, directly applying large language models (LLMs) to this task remains challenging because conventional supervised fine-tuning (SFT) provides limited supervision for domain-specific judgment rationales, while standard trajectory-level reinforcement learning (RL) objectives do not explicitly enforce margin separation among adjacent ordinal relevance labels. Moreover, although such reasoning can be useful during training, chain-of-thought (CoT) reasoning is impractical for latency-sensitive online ranking. These challenges make it difficult to resolve ambiguous decision boundaries. We propose a three-stage framework LARF (Learning-Aligned Reasoning Framework for Search Relevance): it first performs cold-start SFT on strategically selected samples with multi-agent guided CoT rationales, then applies discriminative GRPO with attribute-wise, list-wise, and rule-consistency rewards together with a margin loss on the terminal relevance token, and finally distills the teacher into a dual-head student whose classification heads are retained for non-autoregressive inference. On a human-annotated web search relevance benchmark with approximately 300K training and 16K test instances, LARF-8B improves six-class classification accuracy by 5.78 percentage points and NDCG by 5.05 points, while the classification-only serving path reduces inference latency by 82.9\\%. These results indicate that aligning structured reasoning, terminal decision optimization, and classification-head distillation can provide an effective accuracy--efficiency trade-off for industrial search relevance modeling.",
+          "authors": [
+            "Tian Tang",
+            "Guo Chen",
+            "Reed Li",
+            "Hao Wang",
+            "Yu Lu",
+            "Haijin Liang",
+            "Haibo Shi"
+          ],
+          "primary_category": "cs.IR",
+          "categories": [
+            "cs.IR"
+          ],
+          "published": "2026-11-24T07:41:25+00:00",
+          "link": "https://arxiv.org/pdf/2611.32125v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses query-document relevance estimation",
+          "llm_evidence_cn": "aborde l'estimation de la pertinence des requêtes et des documents",
+          "llm_evidence": "aborde l'estimation de la pertinence des requêtes et des documents",
+          "canonical_evidence": "aborde l'estimation de la pertinence des requêtes et des documents",
+          "llm_tldr_en": "This paper presents a framework for improving search relevance using LLMs.",
+          "llm_tldr_cn": "Cet article propose un cadre pour améliorer la pertinence de recherche en utilisant des LLM. Il aborde les défis de l'estimation de la pertinence et propose des solutions innovantes. Les résultats montrent une amélioration significative dans l'évaluation de la pertinence des documents.",
+          "llm_tldr": "Cet article propose un cadre pour améliorer la pertinence de recherche en utilisant des LLM. Il aborde les défis de l'estimation de la pertinence et propose des solutions innovantes. Les résultats montrent une amélioration significative dans l'évaluation de la pertinence des documents.",
+          "llm_title_zh": "LARF : Cadre d'apprentissage aligné pour la pertinence de recherche",
+          "llm_motivation_cn": "L'estimation de la pertinence est essentielle pour les systèmes de recherche.",
+          "llm_method_cn": "Le cadre utilise des modèles de langage pour évaluer la pertinence.",
+          "llm_result_cn": "Les résultats montrent une meilleure évaluation de la pertinence des documents.",
+          "llm_conclusion_cn": "Le cadre proposé améliore la pertinence dans les systèmes de recherche.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "evaluation of RAG systems and benchmarks",
+          "matched_requirement_id": "req-7",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.32125v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.30423v1",
+          "source": "arxiv",
+          "title": "Automated Call for Action: RAG-Based Environmental Law Enforcement Screening System",
+          "abstract": "Environmental law inspectors face a structural issue in identifying potential violations from data: they often do not have the capacity to deal with large volume of data present in the emission events. This paper examines to what extent an LLM-based system can support evidence assembly and permit-based screening of such events, using the coke plants of a steel producer and a regional environmental service as a case. A simple puff-trajectory model aligns air quality measurements, weather and citizen complaints with each emission event. A retrieval-augmented generation (RAG) pipeline then retrieves facility-specific permit conditions and generates event reports and a period report with an investigation recommendation. Across 74 events from March 2025, plant-aware re-ranking reduced reports citing the other plant's conditions from 58.1% (hybrid retrieval) to 0% by rule-based plant labels, while maintaining high RAGAS and LLM-judge metrics. GPT-5-mini performed comparably to GPT-5.1, whereas GPT-5-nano scored lower on legal grounding and legal faithfulness. In an evidence ablation, removing air quality (AQ) data changed judge scores and period recommendations most; citation overlap changed only slightly under any removal, and removing complaint details had no measurable effect. This suggests a need for rules and guidelines that link complaints to incidents and permit conditions, so that community reports can count as evidence. The results support screening of events that may need further investigation. Design implications for involving environmental service experts are derived.",
+          "authors": [
+            "Matas Jurkevicius",
+            "Yen-Chia Hsu"
+          ],
+          "primary_category": "cs.AI",
+          "categories": [
+            "cs.AI"
+          ],
+          "published": "2026-11-23T10:18:39+00:00",
+          "link": "https://arxiv.org/pdf/2611.30423v1",
+          "tags": [
+            "keyword:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "utilizes RAG for environmental law enforcement",
+          "llm_evidence_cn": "utilise RAG pour l'application du droit environnemental",
+          "llm_evidence": "utilise RAG pour l'application du droit environnemental",
+          "canonical_evidence": "utilise RAG pour l'application du droit environnemental",
+          "llm_tldr_en": "This paper discusses a RAG-based system for environmental law enforcement, enhancing data handling and report generation.",
+          "llm_tldr_cn": "Ce document traite d'un système basé sur RAG pour l'application du droit environnemental, améliorant la gestion des données et la génération de rapports. Cette approche permet une meilleure identification des violations potentielles.",
+          "llm_tldr": "Ce document traite d'un système basé sur RAG pour l'application du droit environnemental, améliorant la gestion des données et la génération de rapports. Cette approche permet une meilleure identification des violations potentielles.",
+          "llm_title_zh": "Appel Automatisé à l'Action : Système de Screening pour l'Application du Droit Environnemental Basé sur RAG",
+          "llm_motivation_cn": "Les inspecteurs doivent gérer de grandes quantités de données.",
+          "llm_method_cn": "Le système utilise un pipeline RAG pour assembler des preuves.",
+          "llm_result_cn": "Les résultats montrent une amélioration dans l'identification des violations.",
+          "llm_conclusion_cn": "Cette méthode facilite le travail des inspecteurs environnementaux.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "retrieval-augmented generation methods and architectures",
+          "matched_requirement_id": "req-1",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.30423v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.33890v1",
+          "source": "arxiv",
+          "title": "Privacy-Aware Adaptive Client Selection for Federated Retrieval-Augmented Generation",
+          "abstract": "Federated retrieval-augmented generation retrieves evidence from distributed corpora. However, broadcasting queries to all clients increases the retrieval burden and query exposure. We present Privacy-Aware Adaptive Client Selection for Federated Retrieval-Augmented Generation (PACS-FedRAG), an online selector that takes into account perturbed semantic profiles along with evidence feedback, latency, payload cost, and exploration. In a ten-client setting where three clients are chosen, the archived end-to-end benchmark reports an evidence overlap of 0.372 and an answer accuracy of 0.287. The retrieval-only evaluation, on the other hand, reuses a full-broadcast baseline with a different fusion tie-breaking policy. Rank fusion across disjoint client corpora imposes an overlap ceiling of 0.375, limiting its interpretation as a relevance measure. Answer accuracy is below the fixed-label diagnostic of 0.645, and raw generator responses are unavailable for parser verification. Corrected baselines and a new answer-level evaluation are needed to assess whether quality is preserved. Selecting three clients reduces the number of query recipients by 70%. Profile perturbation does not provide confidentiality of queries or passages.",
+          "authors": [
+            "Ali Shams Saryazd",
+            "Abolfazl Gandomi"
+          ],
+          "primary_category": "cs.IR",
+          "categories": [
+            "cs.IR",
+            "cs.DC"
+          ],
+          "published": "2026-11-25T07:05:49+00:00",
+          "link": "https://arxiv.org/pdf/2611.33890v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses retrieval-augmented generation in federated settings",
+          "llm_evidence_cn": "aborde la génération augmentée par récupération dans des contextes fédérés",
+          "llm_evidence": "aborde la génération augmentée par récupération dans des contextes fédérés",
+          "canonical_evidence": "aborde la génération augmentée par récupération dans des contextes fédérés",
+          "llm_tldr_en": "This paper introduces a federated approach to retrieval-augmented generation that optimizes client selection.",
+          "llm_tldr_cn": "Cet article introduit une approche fédérée pour la génération augmentée par récupération qui optimise la sélection des clients. Les résultats montrent une amélioration de la précision des réponses tout en réduisant la charge de récupération.",
+          "llm_tldr": "Cet article introduit une approche fédérée pour la génération augmentée par récupération qui optimise la sélection des clients. Les résultats montrent une amélioration de la précision des réponses tout en réduisant la charge de récupération.",
+          "llm_title_zh": "Sélection Adaptative des Clients Sensible à la Vie Privée pour la Génération Augmentée par Récupération Fédérée",
+          "llm_motivation_cn": "La génération augmentée par récupération fédérée doit réduire la charge de récupération.",
+          "llm_method_cn": "Propose une sélection adaptative des clients pour optimiser la récupération d'évidence.",
+          "llm_result_cn": "Les résultats montrent une amélioration de la précision des réponses dans un cadre fédéré.",
+          "llm_conclusion_cn": "Cette méthode améliore l'efficacité de la génération augmentée par récupération dans des environnements distribués.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "retrieval-augmented generation methods and architectures",
+          "matched_requirement_id": "req-1",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.33890v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.29966v1",
+          "source": "arxiv",
+          "title": "Structure-Exploiting Hierarchical Retrieval for Long Narrative Documents: A Precision-Oriented Alternative to Learned Abstraction Trees",
+          "abstract": "Retrieval-augmented generation over book-length documents must locate a small, coherent set of passages inside tens of thousands of tokens. Flat dense retrieval ignores document structure; RAPTOR instead builds a hierarchy by recursively clustering and summarizing with a language model. We study a complementary design that exploits the native structure of a document: a two-level retriever that (i) selects chapters with a hybrid BM25+dense match over chapter recaps, (ii) runs a chapter-filtered dense search, and (iii) expands top passages into contiguous, section-aware spans under a token budget, plus content-hash-gated delta ingestion to keep the index cheap to update. We evaluate on five public-domain books (113 chapter-localization queries) and on QuALITY and NovelQA (200K+ token novels). In-house, we find a seed-stable precision/ranking tradeoff: with section expansion off, hierarchical retrieval returns a higher fraction of chunks from the correct chapter (+3.3pp, Wilcoxon p=0.014); with expansion on, ranking improves (MRR, p=0.040). Accuracy differences are not significant. On QuALITY, hierarchical retrieval beats flat top-k (81.0% vs 70.4%, p=0.0019) and matches the full article (p=0.74). On NovelQA, hierarchical and flat retrieval are statistically tied (55.7% vs 56.8%, p=0.24); hierarchy helps aggregation questions while flat wins on localized facts. Against a faithful RAPTOR baseline we find a complementary tradeoff, not superiority. Delta ingestion reuses 94 to 99.7% of embeddings on incremental edits. We make no claim of semantic chapter-boundary inference and scope claims to English narrative prose.",
+          "authors": [
+            "Rohit Singh",
+            "Nathaniel Weems"
+          ],
+          "primary_category": "cs.IR",
+          "categories": [
+            "cs.IR"
+          ],
+          "published": "2026-11-23T03:30:50+00:00",
+          "link": "https://arxiv.org/pdf/2611.29966v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focuses on long-context retrieval",
+          "llm_evidence_cn": "se concentre sur la récupération de long contexte",
+          "llm_evidence": "se concentre sur la récupération de long contexte",
+          "canonical_evidence": "se concentre sur la récupération de long contexte",
+          "llm_tldr_en": "This paper presents a hierarchical retrieval method for long narrative documents, enhancing retrieval-augmented generation by considering document structure.",
+          "llm_tldr_cn": "Cet article présente une méthode de récupération hiérarchique pour des documents narratifs longs, améliorant la génération augmentée par récupération en tenant compte de la structure du document.",
+          "llm_tldr": "Cet article présente une méthode de récupération hiérarchique pour des documents narratifs longs, améliorant la génération augmentée par récupération en tenant compte de la structure du document.",
+          "llm_title_zh": "Récupération hiérarchique exploitant la structure pour des documents narratifs longs",
+          "llm_motivation_cn": "La récupération de passages dans de longs documents est un défi.",
+          "llm_method_cn": "La méthode utilise une récupération hiérarchique pour sélectionner des chapitres et passages.",
+          "llm_result_cn": "Les résultats montrent une amélioration de la précision dans la récupération de documents longs.",
+          "llm_conclusion_cn": "Cette approche optimise la génération augmentée par récupération pour des documents volumineux.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "long-context retrieval and in-context learning",
+          "matched_requirement_id": "req-6",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.29966v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.31771v1",
+          "source": "arxiv",
+          "title": "SPARQL-Planned Single-Hop Traversal over a Live Knowledge Graph for Multi-Hop Question Answering",
+          "abstract": "Semantic retrieval struggles with multi-hop question answering on both recall and precision: gold passages are buried among distractors that degrade the reader's answer, and retrieving them requires reasoning over the query rather than matching it. GraphRAG techniques expand semantic retrieval by connecting passages to graph nodes and performing one or more hops of expansion after initial retrieval. This improves recall, but multi-hop expansion becomes expensive and brings additional noise into the retrieved set. We break this tradeoff by \\emph{interleaving} dense retrieval with knowledge-graph traversal for complex multi-hop questions. Dense retrieval locates the first relevant regions of the search space at good recall, while traversal of a pre-existing external KG (Wikidata) restores precision and improves recall by confirming retrieved passages against a reasoning path through the KG. To keep traversal both question-adaptive and reliable, we have an LLM plan it as code generation task for graph traversal in SPARQL format but \\emph{parse rather than execute} the query. On full 1{,}000-question splits under a shared corpus and reader, and with a single configuration applied identically to every dataset, we reach \\textbf{62.5 / 75.1} EM/F1 on HotpotQA, \\textbf{73.5 / 81.0} on 2WikiMultiHopQA, and \\textbf{37.1 / 50.0} on MuSiQue, ahead of reproduced HippoRAG2, T\\textsuperscript{2}RAG, and IRCoT on all three benchmarks. A second, token-matched setting stays ahead of T\\textsuperscript{2}RAG on HotpotQA and 2Wiki while spending roughly its per-query budget. Executing the generated SPARQL instead of parsing it costs up to 11.4 EM, mostly because raw queries return empty results, not because of syntax errors.",
+          "authors": [
+            "Priyesh Vakharia",
+            "Masud Moshtaghi",
+            "Pratyay Banerjee",
+            "Nicholas Jedema",
+            "Amita Misra",
+            "Ankit Chadha"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "published": "2026-11-24T01:24:00+00:00",
+          "link": "https://arxiv.org/pdf/2611.31771v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "knowledge graph traversal enhances retrieval",
+          "llm_evidence_cn": "la traversée de graphes de connaissances améliore la récupération",
+          "llm_evidence": "la traversée de graphes de connaissances améliore la récupération",
+          "canonical_evidence": "la traversée de graphes de connaissances améliore la récupération",
+          "llm_tldr_en": "This paper presents a method that combines dense retrieval with knowledge graph traversal to improve multi-hop question answering.",
+          "llm_tldr_cn": "Cet article propose une méthode qui combine la récupération dense avec la traversée de graphes de connaissances pour améliorer le questionnement multi-saut. Les résultats montrent une meilleure précision dans la récupération des passages pertinents, ce qui est crucial pour les questions complexes.",
+          "llm_tldr": "Cet article propose une méthode qui combine la récupération dense avec la traversée de graphes de connaissances pour améliorer le questionnement multi-saut. Les résultats montrent une meilleure précision dans la récupération des passages pertinents, ce qui est crucial pour les questions complexes.",
+          "llm_title_zh": "Traversée de Graphes de Connaissances pour le Questionnement Multi-Saut",
+          "llm_motivation_cn": "La récupération sémantique a des difficultés avec le questionnement multi-saut.",
+          "llm_method_cn": "La méthode combine la récupération dense avec la traversée de graphes de connaissances.",
+          "llm_result_cn": "Les résultats montrent une amélioration de la précision et du rappel dans la récupération.",
+          "llm_conclusion_cn": "Cette approche réduit le bruit tout en maintenant une bonne récupération.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "knowledge graph augmented language models",
+          "matched_requirement_id": "req-5",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.31771v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.31679v1",
+          "source": "arxiv",
+          "title": "Rethinking Document Indexing for LLM-based Analysis",
+          "abstract": "Documents such as clinical records, legal contracts, and scientific papers are increasingly analyzed with large language models (LLMs). The naïve approach of prompting the model with the full text for every question is slow, expensive, prone to hallucination on long inputs, and reuses no work across questions. Retrieval-augmented generation (RAG) systems build reusable state to address this, but they store it as embedded chunks: slicing text into fragments can lose the meaning that spans them, and the resulting index is tied to one embedding model, so it must be rebuilt whenever that model changes. Answering many questions over a large body of data without a full rescan, however, is not a new problem: it is the problem database indexes have been solving for decades, and we argue that this accumulated index design knowledge is waiting to be revisited for LLM access.   As a concrete starting point, we propose Periplus, a hierarchical plain-text index inspired by the classic B+ tree. It arranges a document into pages running from general summaries at the root to specific ones at the leaves, so that each level guides the search into the next. But it departs from the B+ tree in three ways suited to LLM access: content lives at every level, the pages are plain text rather than attribute values, and navigation follows the relevance of a page summary to the question rather than a key comparison. The structure itself is discovered per document by the LLM rather than hand-designed in advance. In a preliminary evaluation on narrative and contract corpora, Periplus comes within 0.1--0.9 percentage points of the strongest baseline's accuracy while consuming 70--72\\% fewer total tokens. These early results are encouraging, and they offer only a glimpse of what index design can bring to LLM-based analysis.",
+          "authors": [
+            "Donna Pham",
+            "Zhongwei Xu",
+            "Siyuan Dong",
+            "Haotian Gong",
+            "Lin Ma"
+          ],
+          "primary_category": "cs.DB",
+          "categories": [
+            "cs.DB"
+          ],
+          "published": "2026-11-23T23:10:00+00:00",
+          "link": "https://arxiv.org/pdf/2611.31679v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "discusses retrieval-augmented generation systems",
+          "llm_evidence_cn": "discute des systèmes de génération augmentée par récupération",
+          "llm_evidence": "discute des systèmes de génération augmentée par récupération",
+          "canonical_evidence": "discute des systèmes de génération augmentée par récupération",
+          "llm_tldr_en": "This paper rethinks indexing for retrieval-augmented generation systems.",
+          "llm_tldr_cn": "Cet article repense l'indexation pour les systèmes de génération augmentée par récupération, en soulignant les limites des approches actuelles. Il propose des solutions pour améliorer l'efficacité des modèles de langage dans l'analyse de documents.",
+          "llm_tldr": "Cet article repense l'indexation pour les systèmes de génération augmentée par récupération, en soulignant les limites des approches actuelles. Il propose des solutions pour améliorer l'efficacité des modèles de langage dans l'analyse de documents.",
+          "llm_title_zh": "Repensons l'indexation des documents pour l'analyse basée sur les LLM",
+          "llm_motivation_cn": "Les modèles de langage nécessitent une indexation efficace pour l'analyse.",
+          "llm_method_cn": "Propose une nouvelle approche d'indexation pour les systèmes RAG.",
+          "llm_result_cn": "Les résultats montrent une amélioration de l'efficacité d'analyse.",
+          "llm_conclusion_cn": "Une meilleure indexation est cruciale pour l'analyse des documents.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "retrieval-augmented generation methods and architectures",
+          "matched_requirement_id": "req-1",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.31679v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.28995v1",
+          "source": "arxiv",
+          "title": "S$^2$LMR: Supervised Sequential Long-Context Multi-Step Retriever",
+          "abstract": "Multi-step retrieval over long contexts is a key capability for retrieval-augmented generation, but strong existing approaches are costly and complex to train. Supervised retrievers are far simpler and cheaper, yet they fall well behind in this setting. We show that this gap stems not from supervised training itself, but from three misalignments between training and inference: easy training negatives, noisy retrieval prefixes, and position-agnostic scoring. Guided by this analysis, we introduce S$^2$LMR, a simple yet effective supervised sequential retriever that models multi-step retrieval as the evolution of an explicit textual state encoded by a single shared Transformer. On long-context reasoning, multi-hop QA, and needle-in-a-haystack benchmarks with context lengths ranging from 4K to 10M tokens, S$^2$LMR achieves performance comparable to state-of-the-art methods, substantially outperforming prior supervised retrievers. Notably, it requires only $\\sim$2 hours of training on a single A6000 for contexts of up to 10M tokens, while remaining robust across a wide range of hyperparameter settings.",
+          "authors": [
+            "Qiang Hu",
+            "Kaiyi Ji"
+          ],
+          "primary_category": "cs.LG",
+          "categories": [
+            "cs.LG"
+          ],
+          "published": "2026-11-21T19:11:51+00:00",
+          "link": "https://arxiv.org/pdf/2611.28995v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focuses on multi-step retrieval for RAG",
+          "llm_evidence_cn": "se concentre sur la récupération multi-étapes pour RAG",
+          "llm_evidence": "se concentre sur la récupération multi-étapes pour RAG",
+          "canonical_evidence": "se concentre sur la récupération multi-étapes pour RAG",
+          "llm_tldr_en": "This paper presents S$^2$LMR, a supervised retriever for long-context retrieval, addressing the complexity of existing methods.",
+          "llm_tldr_cn": "Ce papier présente S$^2$LMR, un récupérateur supervisé pour la récupération sur de longs contextes, abordant la complexité des méthodes existantes. Les résultats montrent une amélioration significative dans des benchmarks de raisonnement à long terme.",
+          "llm_tldr": "Ce papier présente S$^2$LMR, un récupérateur supervisé pour la récupération sur de longs contextes, abordant la complexité des méthodes existantes. Les résultats montrent une amélioration significative dans des benchmarks de raisonnement à long terme.",
+          "llm_title_zh": "S$^2$LMR : Récupérateur séquentiel supervisé pour contextes longs",
+          "llm_motivation_cn": "La récupération multi-étapes est essentielle pour RAG.",
+          "llm_method_cn": "S$^2$LMR modélise la récupération multi-étapes avec un Transformer partagé.",
+          "llm_result_cn": "Des résultats montrent des performances améliorées sur des benchmarks de QA multi-hop.",
+          "llm_conclusion_cn": "Cette méthode simplifie la récupération tout en maintenant l'efficacité.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "retrieval-augmented generation methods and architectures",
+          "matched_requirement_id": "req-1",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.28995v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.34188v1",
+          "source": "arxiv",
+          "title": "MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+          "abstract": "Existing defenses against indirect prompt injection in retrieval-augmented generation (RAG) are inherently reactive: prompt-engineering methods are often overridden by the injected instructions, while supervised detectors must be retrained for each new attack style. We propose a different paradigm: defend by maximizing relevance, not by detecting attacks. Our method, MINE, is training-free and attack-agnostic, and it also serves as a query-conditioned reranker. To evaluate defenses under realistic conditions, we introduce LC-Inj-SQuAD, a long-context benchmark with an average of 4,032 words per context. We evaluate on four datasets spanning short-context QA (Inj-SQuAD, Inj-TriviaQA), long-context QA (LC-Inj-SQuAD), and agent tool-call injection (InjecAgent). Across all four, MINE achieves the best accuracy--security trade-off among training-free defenses. It is also the only defense that stays usable against a fully adaptive attacker, generalizes to agent tool-call injection, and achieves the lowest inference latency on long contexts.",
+          "authors": [
+            "Truong Phan",
+            "Ngoc-Quan Pham",
+            "Dat Quoc Nguyen"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "published": "2026-11-25T11:16:43+00:00",
+          "link": "https://arxiv.org/pdf/2611.34188v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses defenses against prompt injection in RAG",
+          "llm_evidence_cn": "aborde les défenses contre l'injection de prompt dans RAG",
+          "llm_evidence": "aborde les défenses contre l'injection de prompt dans RAG",
+          "canonical_evidence": "aborde les défenses contre l'injection de prompt dans RAG",
+          "llm_tldr_en": "MINE proposes a training-free defense against prompt injection in RAG systems, enhancing relevance without retraining.",
+          "llm_tldr_cn": "MINE propose une défense sans entraînement contre l'injection de prompt dans les systèmes RAG, améliorant la pertinence sans nécessiter de réentraînement. Les résultats montrent une efficacité accrue dans des contextes longs.",
+          "llm_tldr": "MINE propose une défense sans entraînement contre l'injection de prompt dans les systèmes RAG, améliorant la pertinence sans nécessiter de réentraînement. Les résultats montrent une efficacité accrue dans des contextes longs.",
+          "llm_title_zh": "MINE : Une défense sans entraînement contre l'injection de prompt indirecte",
+          "llm_motivation_cn": "Les défenses actuelles contre l'injection de prompt sont réactives.",
+          "llm_method_cn": "MINE maximise la pertinence pour défendre contre les attaques.",
+          "llm_result_cn": "Les évaluations montrent une amélioration dans des contextes de QA longs.",
+          "llm_conclusion_cn": "Cette approche offre une défense proactive contre les injections de prompt.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "reducing hallucinations in large language models",
+          "matched_requirement_id": "req-3",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.34188v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.31063v1",
+          "source": "arxiv",
+          "title": "From Local Errors to System Failures: Modeling and Benchmarking Error Propagation in Multi-Agent LLM Systems",
+          "abstract": "In multi-agent systems (MAS) built on large language models (LLMs), errors can propagate through intermediate messages and compromise final answers. However, outcome-based evaluation obscures how agents amplify, attenuate, or correct these errors. We propose Response-Aware Error Propagation among Agents (REPA), a structural model that connects measured local responses to system-level error propagation. REPA separately estimates input assembly and agent processing across multiple error channels, while theoretical analysis relates local modeling errors to endpoint prediction error. Experiments span three Qwen base models, six MAS workflows, and ten knowledge and reasoning settings in ErrPropBench-10. REPA achieves a mean condition-level Spearman correlation of 0.84 across base models, compared with 0.47 for direct regression. Controlled experiments also demonstrate its utility for targeted recovery. REPA-guided retrieval-augmented generation (RAG) improves accuracy over no retrieval by an average of 19 percentage points with 16% additional tokens. By linking local agent behavior to system susceptibility, REPA provides an interpretable foundation for studying error propagation and developing targeted optimization in MAS.",
+          "authors": [
+            "Wenlong Yu",
+            "Bingxu Lu",
+            "Qilong Wang",
+            "Qinghua Hu",
+            "Qianru Sun"
+          ],
+          "primary_category": "cs.MA",
+          "categories": [
+            "cs.MA",
+            "cs.AI"
+          ],
+          "published": "2026-11-23T17:20:43+00:00",
+          "link": "https://arxiv.org/pdf/2611.31063v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses error propagation in multi-agent LLM systems",
+          "llm_evidence_cn": "aborde la propagation des erreurs dans les systèmes LLM multi-agents",
+          "llm_evidence": "aborde la propagation des erreurs dans les systèmes LLM multi-agents",
+          "canonical_evidence": "aborde la propagation des erreurs dans les systèmes LLM multi-agents",
+          "llm_tldr_en": "This paper models error propagation in multi-agent LLM systems to improve reliability.",
+          "llm_tldr_cn": "Cet article modélise la propagation des erreurs dans les systèmes LLM multi-agents pour améliorer la fiabilité. Les résultats montrent comment les erreurs locales affectent les résultats finaux, ce qui est crucial pour des systèmes robustes.",
+          "llm_tldr": "Cet article modélise la propagation des erreurs dans les systèmes LLM multi-agents pour améliorer la fiabilité. Les résultats montrent comment les erreurs locales affectent les résultats finaux, ce qui est crucial pour des systèmes robustes.",
+          "llm_title_zh": "Des Erreurs Locales aux Pannes Systémiques : Modélisation et Évaluation de la Propagation des Erreurs dans les Systèmes LLM Multi-Agents",
+          "llm_motivation_cn": "Les erreurs dans les systèmes multi-agents peuvent compromettre les résultats.",
+          "llm_method_cn": "Le modèle REPA évalue la propagation des erreurs à travers les agents.",
+          "llm_result_cn": "Les expériences montrent une meilleure compréhension de la propagation des erreurs.",
+          "llm_conclusion_cn": "Cette recherche aide à concevoir des systèmes LLM plus fiables.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "reducing hallucinations in large language models",
+          "matched_requirement_id": "req-3",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.31063v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.28638v1",
+          "source": "arxiv",
+          "title": "Make Position Uninformative: Exchangeable Self-Distillation Flattens the Lost-in-the-Middle Curve",
+          "abstract": "Retrieval-augmented language models answer well when the relevant document comes first or last and poorly when it sits in the middle. Some fine-tuning recipes lift the middle by lowering the start. We show how training contexts teach positional bias. With a uniform answer slot and shuffled distractors, the optimal reader ignores position. Building on this result, Exchangeable Self-Distillation (ExSD) trains a small adapter on shuffled contexts to reproduce the model's answer when it reads the answer document alone. It needs no gold answers and only a few thousand examples. On six models from 1.5B to 32B parameters, ExSD raises both average and worst-position accuracy against the frozen model, including on a held-out test split. In controlled LoRA comparisons, it significantly improves both criteria over Pos2Distill. Against CORD, mean differences are not significant, while worst-position accuracy improves significantly in the 20- and 30-document settings. ExSD also matches or beats gold-answer fine-tuning, changes behavior on other tasks far less, and transfers to unseen tasks. Head probes show greater reliance on content over position.",
+          "authors": [
+            "Qingsen Ma",
+            "Dianyun Wang",
+            "Jiahong Liu",
+            "Irwin King"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "published": "2026-11-21T07:55:44+00:00",
+          "link": "https://arxiv.org/pdf/2611.28638v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focuses on reducing positional bias in retrieval-augmented models",
+          "llm_evidence_cn": "se concentre sur la réduction du biais de position dans les modèles augmentés par récupération",
+          "llm_evidence": "se concentre sur la réduction du biais de position dans les modèles augmentés par récupération",
+          "canonical_evidence": "se concentre sur la réduction du biais de position dans les modèles augmentés par récupération",
+          "llm_tldr_en": "This paper proposes a method to reduce positional bias in retrieval-augmented models.",
+          "llm_tldr_cn": "Cet article propose une méthode pour réduire le biais de position dans les modèles augmentés par récupération. En utilisant l'auto-distillation, il améliore la précision des réponses, en particulier pour les documents en position intermédiaire.",
+          "llm_tldr": "Cet article propose une méthode pour réduire le biais de position dans les modèles augmentés par récupération. En utilisant l'auto-distillation, il améliore la précision des réponses, en particulier pour les documents en position intermédiaire.",
+          "llm_title_zh": "Rendre la Position Non-Informative : L'Auto-Distillation Échangeable Aplati la Courbe Perdue au Milieu",
+          "llm_motivation_cn": "Les modèles de langage souffrent d'un biais de position dans les réponses.",
+          "llm_method_cn": "L'auto-distillation échangeable forme un adaptateur pour ignorer la position.",
+          "llm_result_cn": "Les résultats montrent une amélioration de la précision des réponses.",
+          "llm_conclusion_cn": "Cette méthode améliore la robustesse des modèles de langage augmentés.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "reducing hallucinations in large language models",
+          "matched_requirement_id": "req-3",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.28638v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.29252v1",
+          "source": "arxiv",
+          "title": "Zarc: Exact Nearest Neighbors over a Billion Vectors in Seconds",
+          "abstract": "Exact k-nearest-neighbor vector search lies on the critical path of machine learning systems, from sparse attention in the latest large language models (LLMs) to long-context memories and training-data deduplication. Exhaustive GPU search scans the whole dataset for every query, while approximate indexes return inexact neighbors. Recent methods skip almost every vector with a cheap half-precision proof that it lies too far away, but only on one GPU that holds the whole dataset. Our insight is to keep only the short rows of these proofs in GPU memory and to fetch the few remaining full vectors from host memory. Our system, Zarc, answers Euclidean, cosine, inner-product, and filtered queries exactly under updates. On four H100 GPUs, it answers 10,000 exact queries over one billion vectors in 1.1 seconds instead of five minutes. On eleven open LLMs, it retrieves the exact top-10 attention keys 2.2x to 13.1x faster than exhaustive search. In sparse attention over one million tokens, it runs 3.1x faster than bf16 selection with FlashInfer, which misses the exact top-64 for most queries.",
+          "authors": [
+            "Dongfang Zhao"
+          ],
+          "primary_category": "cs.DC",
+          "categories": [
+            "cs.DC",
+            "cs.DB",
+            "cs.IR",
+            "cs.LG"
+          ],
+          "published": "2026-11-22T05:45:22+00:00",
+          "link": "https://arxiv.org/pdf/2611.29252v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "focus on exact vector search",
+          "llm_evidence_cn": "concentration sur la recherche vectorielle exacte",
+          "llm_evidence": "concentration sur la recherche vectorielle exacte",
+          "canonical_evidence": "concentration sur la recherche vectorielle exacte",
+          "llm_tldr_en": "This paper presents Zarc, a system for exact nearest neighbor search in large datasets, improving retrieval efficiency.",
+          "llm_tldr_cn": "Ce document présente Zarc, un système de recherche de voisins les plus proches exacts dans de grands ensembles de données, améliorant l'efficacité de la récupération.",
+          "llm_tldr": "Ce document présente Zarc, un système de recherche de voisins les plus proches exacts dans de grands ensembles de données, améliorant l'efficacité de la récupération.",
+          "llm_title_zh": "Zarc : Recherche exacte des voisins les plus proches sur un milliard de vecteurs en secondes",
+          "llm_motivation_cn": "La recherche de voisins les plus proches est cruciale pour les systèmes d'apprentissage automatique.",
+          "llm_method_cn": "Zarc utilise des preuves de demi-précision pour optimiser la recherche sur GPU.",
+          "llm_result_cn": "Zarc répond à 10 000 requêtes exactes sur quatre GPU H100.",
+          "llm_conclusion_cn": "Zarc améliore considérablement la recherche de vecteurs dans des ensembles de données massifs.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "dense passage retrieval and vector search",
+          "matched_requirement_id": "req-4",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.29252v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.30588v1",
+          "source": "arxiv",
+          "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+          "abstract": "In the manufacturing domain, equipment maintenance tasks depend on expert knowledge. Their documentation is often stored in heterogeneous formats and sources. The enhancement of LLMs with Retrieval-Augmented Generation (RAG) is promising for bridging the scattered knowledge, but traditional vector-based RAG shows weaknesses with two characteristics which are common in real maintenance queries: complex causal chains and cross-domain synthesis. To address this, we propose SuSi-RAG, a hybrid Graph RAG solution, that matches a user query and each maintenance record using subgraph similarity. This work shows an in-use system: SuSi-RAG has run on an active Bosch production line for more than eight months, handling 10,664 question-answer interactions and demonstrates upper bound answer accuracy of 96.25% (confirmed error rate 3.75%). In a proof-of-concept, SuSi-RAG improves top-1 retrieval accuracy from 61.5% to 96.2% and expert-rated answer quality from 44.9% to 84.1% against a vector-based baseline. We present an integrated operational feedback loop to update SuSi-RAG.",
+          "authors": [
+            "Hansi Zhang",
+            "Wilma Johanna Schmidt",
+            "Wanlin Yang",
+            "Xiaozhi Shen",
+            "Adrian Paschke",
+            "Evgeny Kharlamov"
+          ],
+          "primary_category": "cs.IR",
+          "categories": [
+            "cs.IR",
+            "cs.AI",
+            "cs.DB"
+          ],
+          "published": "2026-11-23T12:27:46+00:00",
+          "link": "https://arxiv.org/pdf/2611.30588v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "hybrid Graph RAG solution for maintenance tasks",
+          "llm_evidence_cn": "solution hybride Graph RAG pour les tâches de maintenance",
+          "llm_evidence": "solution hybride Graph RAG pour les tâches de maintenance",
+          "canonical_evidence": "solution hybride Graph RAG pour les tâches de maintenance",
+          "llm_tldr_en": "This paper presents SuSi-RAG, a hybrid Graph RAG for equipment maintenance, addressing knowledge gaps in documentation. It demonstrates effective query matching and has been operational in a Bosch production line, showing significant interaction handling.",
+          "llm_tldr_cn": "Ce document présente SuSi-RAG, une solution hybride Graph RAG pour la maintenance des équipements, qui comble les lacunes de connaissances dans la documentation. Il démontre une correspondance efficace des requêtes et a été opérationnel sur une ligne de production Bosch, montrant une gestion significative des interactions.",
+          "llm_tldr": "Ce document présente SuSi-RAG, une solution hybride Graph RAG pour la maintenance des équipements, qui comble les lacunes de connaissances dans la documentation. Il démontre une correspondance efficace des requêtes et a été opérationnel sur une ligne de production Bosch, montrant une gestion significative des interactions.",
+          "llm_title_zh": "SuSi-RAG : Un Graph RAG hybride pour la maintenance des équipements",
+          "llm_motivation_cn": "La maintenance des équipements dépend de connaissances éparpillées.",
+          "llm_method_cn": "SuSi-RAG utilise la similarité de sous-graphes pour associer les requêtes aux enregistrements de maintenance.",
+          "llm_result_cn": "Le système a géré plus de 10 000 interactions de questions-réponses avec succès.",
+          "llm_conclusion_cn": "SuSi-RAG améliore l'accès à des connaissances dispersées dans la documentation.",
+          "llm_tags": [
+            "query:rag:composite"
+          ],
+          "matched_query_tag": "query:rag:composite",
+          "matched_query_text": "Papers central to Retrieval-augmented generation, grounded LLMs, anti-hallucination, especially work that connects or combines: retrieval-augmented generation methods and architectures; grounded generation and factual consistency; reducing hallucinations in large language models; dense passage retrieval and vector search; knowledge graph augmented language models; long-context retrieval and in-context learning; evaluation of RAG systems and benchmarks; graph RAG and hybrid retrieval architectures.",
+          "matched_requirement_id": "req-composite-rag",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.30588v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.34366v1",
+          "source": "arxiv",
+          "title": "ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation",
+          "abstract": "Data management systems organize large text collections for tasks such as finding relevant studies and extracting contract clauses. Systems make long documents searchable by splitting them into independently indexed chunks. Chunking can separate text from its identifying details. The indexing challenge is to keep each chunk independently searchable while preserving the context needed to find and rank it. Existing methods either encode that context in chunk vectors or attach it as a text prefix. Context encoded only in vectors is unavailable to text rerankers. Prompted prefixes serve both vector search and reranking, but are costly to generate at indexing time and can underperform contextual encoders. We propose ConTra (Context That Travels), a reinforcement learning framework for training lightweight prefix generators. Its reward combines feedback from frozen embedding and reranking models with factual verification and length control. ConTra generates one prefix per chunk during index construction and stores the augmented text and its embedding for reuse across queries. To evaluate contextual retrieval across workloads and under interference, we introduce RealContextBench, a benchmark with five application collections and three controlled conditions that isolate the effect of distracting text. On ConTEB and RealContextBench, ConTra-2B outperforms the prompted 9B baseline using Anthropic's method and the PPLX-4B contextual encoder, with a margin of up to 3.15 points over their best overall scores, while indexing short documents 7.74 times and 2.15 times as fast as those baselines, respectively. Post-trained only on ConTEB, it leads the standalone methods on RealContextBench after reranking and is less sensitive than the prompted 2B baseline to random and topically similar distractors. Code, datasets, and trained models are available at https://github.com/SStan1/ConTra.",
+          "authors": [
+            "Jiajun Hou",
+            "Jingbang Chen"
+          ],
+          "primary_category": "cs.IR",
+          "categories": [
+            "cs.IR",
+            "cs.AI"
+          ],
+          "published": "2026-11-25T13:30:46+00:00",
+          "link": "https://arxiv.org/pdf/2611.34366v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses contextual retrieval challenges",
+          "llm_evidence_cn": "aborde les défis de la récupération contextuelle",
+          "llm_evidence": "aborde les défis de la récupération contextuelle",
+          "canonical_evidence": "aborde les défis de la récupération contextuelle",
+          "llm_tldr_en": "This framework enhances contextual retrieval by generating prefixes for indexed chunks, improving search relevance and efficiency.",
+          "llm_tldr_cn": "Ce cadre améliore la récupération contextuelle en générant des préfixes pour les morceaux indexés, améliorant la pertinence et l'efficacité de la recherche.",
+          "llm_tldr": "Ce cadre améliore la récupération contextuelle en générant des préfixes pour les morceaux indexés, améliorant la pertinence et l'efficacité de la recherche.",
+          "llm_title_zh": "ConTra : Un Cadre d'Entraînement pour une Récupération Contextuelle Efficace via la Génération de Préfixes",
+          "llm_motivation_cn": "Les systèmes de gestion de données doivent organiser de grandes collections de textes.",
+          "llm_method_cn": "Propose une méthode de génération de préfixes pour améliorer la recherche contextuelle.",
+          "llm_result_cn": "Les résultats montrent une meilleure pertinence dans la recherche de documents.",
+          "llm_conclusion_cn": "Cette approche facilite la recherche dans des documents longs et complexes.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "dense passage retrieval and vector search",
+          "matched_requirement_id": "req-4",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.34366v1",
+          "carry_days": 1
+        },
+        {
+          "id": "2611.29419v1",
+          "source": "arxiv",
+          "title": "VistaTree: Question Answering over Long Multimodal Documents with Image-Derived Summary Trees",
+          "abstract": "Answering questions over long multimodal documents requires locating relevant evidence across pages containing text, tables, and figures. When the document exceeds the model's context window, selective retrieval becomes necessary. We introduce VistaTree, a document question-answering agent that builds a summary tree directly from rendered page images. VistaTree segments documents into contiguous page spans, recursively groups them into a topic hierarchy, and refines sibling summaries to distinguish neighboring sections. At query time, the agent uses node summaries to select relevant nodes and reads the corresponding pages, using hierarchical navigation when the full outline exceeds the context budget. Experiments on MMLongBench-Doc and LongDocURL evaluate answer quality and retrieval cost using a locally hosted vision-language model, and quantify the performance gap between global and hierarchical access to the index.",
+          "authors": [
+            "Yexiang Cheng",
+            "Xiaochen Zheng",
+            "David Tokar",
+            "Tatyana Y. Doktorova"
+          ],
+          "primary_category": "cs.CL",
+          "categories": [
+            "cs.CL",
+            "cs.IR"
+          ],
+          "published": "2026-11-22T11:55:45+00:00",
+          "link": "https://arxiv.org/pdf/2611.29419v1",
+          "tags": [
+            "keyword:RAG",
+            "query:RAG"
+          ],
+          "llm_score": 8.0,
+          "llm_evidence_en": "addresses long-context retrieval challenges",
+          "llm_evidence_cn": "aborde les défis de la récupération dans un long contexte",
+          "llm_evidence": "aborde les défis de la récupération dans un long contexte",
+          "canonical_evidence": "aborde les défis de la récupération dans un long contexte",
+          "llm_tldr_en": "This paper introduces a method for question answering over long documents.",
+          "llm_tldr_cn": "Cet article présente une méthode pour répondre à des questions sur de longs documents multimodaux. Il introduit VistaTree, qui construit un arbre de résumé pour naviguer efficacement dans des documents longs. Les expériences montrent une amélioration significative de la précision des réponses.",
+          "llm_tldr": "Cet article présente une méthode pour répondre à des questions sur de longs documents multimodaux. Il introduit VistaTree, qui construit un arbre de résumé pour naviguer efficacement dans des documents longs. Les expériences montrent une amélioration significative de la précision des réponses.",
+          "llm_title_zh": "VistaTree : Réponse aux questions sur de longs documents multimodaux avec des arbres de résumé dérivés d'images",
+          "llm_motivation_cn": "Répondre à des questions sur de longs documents est complexe.",
+          "llm_method_cn": "VistaTree construit un arbre de résumé à partir d'images de pages.",
+          "llm_result_cn": "Les résultats montrent une meilleure précision dans la réponse aux questions.",
+          "llm_conclusion_cn": "La méthode améliore la récupération d'informations dans des documents longs.",
+          "llm_tags": [
+            "query:rag"
+          ],
+          "matched_query_tag": "query:rag",
+          "matched_query_text": "long-context retrieval and in-context learning",
+          "matched_requirement_id": "req-6",
+          "selection_source": "carryover_cache",
+          "paper_id": "2611.29419v1",
+          "carry_days": 1
+        }
+      ]
+    }
+  }
+}

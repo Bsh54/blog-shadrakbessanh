@@ -1,0 +1,505 @@
+{
+  "date": "20261128",
+  "date_label": "2026-11-28",
+  "generated_at": "2026-11-28 11:36:55 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.28233v1",
+      "route": "202611/28/2611.28233v1-dm-lab-at-trec-2026-rag-multi-query-retrieval-ensemble-judging-and-claim-pack-generation",
+      "title": "DM-Lab at TREC 2026 RAG: Multi-Query Retrieval, Ensemble Judging, and Claim-Pack Generation",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "se concentre sur la génération augmentée par la récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.28519v1",
+      "route": "202611/28/2611.28519v1-supportchain-trace-calibrated-aggregation-of-quote-grounded-reasoning-chains-for-multi-hop-rag-with-small-readers",
+      "title": "SupportChain: Trace-Calibrated Aggregation of Quote-Grounded Reasoning Chains for Multi-Hop RAG with Small Readers",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "questionnement augmentée par récupération multi-saut",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.28638v1-make-position-uninformative-exchangeable-self-distillation-flattens-the-lost-in-the-middle-curve",
+      "route": "202611/28/2611.28638v1-make-position-uninformative-exchangeable-self-distillation-flattens-the-lost-in-the-middle-curve",
+      "title": "Make Position Uninformative: Exchangeable Self-Distillation Flattens the Lost-in-the-Middle Curve",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "解决了检索增强模型中的幻觉问题",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.29393v1",
+      "route": "202611/28/2611.29393v1-can-speech-llms-recognize-when-audio-evidence-is-insufficient-a-diagnostic-study-and-a-pre-generation-probing-mitigation",
+      "title": "Can Speech LLMs Recognize When Audio Evidence Is Insufficient? A Diagnostic Study and a Pre-Generation Probing Mitigation",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "aborde l'hallucination dans les LLMs",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.30181v1",
+      "route": "202611/28/2611.30181v1-retrieval-augmented-generation-in-the-agentic-era-tradition-present-and-prospect",
+      "title": "Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "associe des modèles de langage à des connaissances externes",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.30588v1-susi-rag-a-hybrid-graph-rag-for-equipment-maintenance",
+      "route": "202611/28/2611.30588v1-susi-rag-a-hybrid-graph-rag-for-equipment-maintenance",
+      "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "混合图RAG解决方案",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.31063v1-from-local-errors-to-system-failures-modeling-and-benchmarking-error-propagation-in-multi-agent-llm-systems",
+      "route": "202611/28/2611.31063v1-from-local-errors-to-system-failures-modeling-and-benchmarking-error-propagation-in-multi-agent-llm-systems",
+      "title": "From Local Errors to System Failures: Modeling and Benchmarking Error Propagation in Multi-Agent LLM Systems",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "解决多智能体系统中的幻觉问题",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.31442v1-small-learned-projections-for-semantic-reversal-aware-retrieval-with-spectral-acceleration-a-four-domain-empirical-study",
+      "route": "202611/28/2611.31442v1-small-learned-projections-for-semantic-reversal-aware-retrieval-with-spectral-acceleration-a-four-domain-empirical-study",
+      "title": "Small Learned Projections for Semantic-Reversal-Aware Retrieval with Spectral Acceleration: A Four-Domain Empirical Study",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "解决密集嵌入检索中的幻觉问题",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.31656v1",
+      "route": "202611/28/2611.31656v1-brag-bayesian-retrieval-augmented-generation",
+      "title": "BRAG: Bayesian Retrieval Augmented Generation",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "introduit un modèle génératif pour la génération augmentée par récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.32055v1-more-powerful-less-verifiable-mitigating-hard-to-verify-hallucinations-in-mllms-reinforcement-learning",
+      "route": "202611/28/2611.32055v1-more-powerful-less-verifiable-mitigating-hard-to-verify-hallucinations-in-mllms-reinforcement-learning",
+      "title": "More Powerful, Less Verifiable? Mitigating Hard-to-Verify Hallucinations in MLLM's Reinforcement Learning",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "专注于减少MLLM中的幻觉",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.32917v1",
+      "route": "202611/28/2611.32917v1-soars-system-one-assisted-reranking-for-agentic-search",
+      "title": "SOARS: System One Assisted Reranking for Agentic Search",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "améliore l'efficacité de la récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.33497v1",
+      "route": "202611/28/2611.33497v1-ca-rag-constraint-aligned-retrieval-for-structurally-faithful-long-form-generation",
+      "title": "CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful Long-Form Generation",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "propose un cadre de génération augmentée par récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.34188v1-mine-a-training-free-defense-against-indirect-prompt-injection-via-mutual-information-and-embedding-variance",
+      "route": "202611/28/2611.34188v1-mine-a-training-free-defense-against-indirect-prompt-injection-via-mutual-information-and-embedding-variance",
+      "title": "MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "解决RAG系统中的幻觉问题",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.34427v1",
+      "route": "202611/28/2611.34427v1-mitigating-hallucinations-in-medical-question-answering-on-esc-cardiology-guidelines-evaluation-and-retrieval-optimization",
+      "title": "Mitigating Hallucinations in Medical Question Answering on ESC Cardiology Guidelines: Evaluation and Retrieval Optimization",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "aborde les hallucinations dans le QA médical",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.34598v1",
+      "route": "202611/28/2611.34598v1-seam-a-self-evolving-and-adaptive-probing-framework-for-automatic-mllm-hallucination-evaluation",
+      "title": "SEAM: A Self-Evolving and Adaptive Probing Framework for Automatic MLLM Hallucination Evaluation",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "se concentre sur l'évaluation des hallucinations dans les grands modèles de langage",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.25898v1-verifiable-logic-in-medical-llms-a-critical-review-of-agentic-clinical-reasoning-optimization-and-neuro-symbolic-grounding",
+      "route": "202611/28/2611.25898v1-verifiable-logic-in-medical-llms-a-critical-review-of-agentic-clinical-reasoning-optimization-and-neuro-symbolic-grounding",
+      "title": "Verifiable Logic in Medical LLMs: A Critical Review of Agentic Clinical Reasoning Optimization and Neuro-Symbolic Grounding",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "讨论临床LLM中的幻觉问题",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.26062v1",
+      "route": "202611/28/2611.26062v1-gensparql-a-generative-extension-of-sparql-for-incomplete-knowledge-graphs",
+      "title": "GenSPARQL: A Generative Extension of SPARQL for Incomplete Knowledge Graphs",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "se concentre sur les graphes de connaissances et les LLMs",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27010v1",
+      "route": "202611/28/2611.27010v1-rethinking-anns-on-commodity-pim-pim-native-vector-search-with-cooperative-filtering",
+      "title": "Rethinking ANNS on Commodity PIM: PIM-Native Vector Search with Cooperative Filtering",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "se concentre sur la recherche de voisins approximatifs",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27233v1",
+      "route": "202611/28/2611.27233v1-longcat-recall-sparse-attention-co-designing-key-organization-and-retrieval-for-long-context-inference",
+      "title": "LongCat Recall Sparse Attention: Co-Designing Key Organization and Retrieval for Long-Context Inference",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "aborde la récupération de contexte long",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27350v1",
+      "route": "202611/28/2611.27350v1-grace-controlled-evidence-interventions-for-diagnosing-and-improving-knowledge-integration-in-graphrag",
+      "title": "GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "se concentre sur les preuves graphiques dans les systèmes RAG",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27542v1",
+      "route": "202611/28/2611.27542v1-when-visually-rich-documents-meet-multi-vector-retrieval-for-region-level-retrieval-augmented-generation",
+      "title": "When Visually Rich Documents Meet Multi-Vector Retrieval for Region-level Retrieval-Augmented Generation",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "cadre Vision-RAG au niveau des régions",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27835v1-auditable-financial-knowledge-graphs-schema-driven-construction-and-intrinsic-quality-evaluation",
+      "route": "202611/28/2611.27835v1-auditable-financial-knowledge-graphs-schema-driven-construction-and-intrinsic-quality-evaluation",
+      "title": "Auditable Financial Knowledge Graphs: Schema-Driven Construction and Intrinsic Quality Evaluation",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "关注金融文档的知识图谱",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.26096v1",
+      "route": "202611/28/2611.26096v1-from-sessions-to-serving-integrating-llm-based-embeddings-into-retrieval-for-production-content-recommendation",
+      "title": "From Sessions to Serving: Integrating LLM-Based Embeddings into Retrieval for Production Content Recommendation",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "se concentre sur les méthodes de récupération pour la recommandation de contenu",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.26809v2",
+      "route": "202611/28/2611.26809v2-search-from-the-start-search-native-pretraining-for-language-models",
+      "title": "Search From the Start: Search-Native Pretraining for Language Models",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "introduit un pré-entraînement natif de recherche pour les modèles de langage",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.26919v1-era-embed-route-adapt-for-cold-start-cross-model-latent-retrieval",
+      "route": "202611/28/2611.26919v1-era-embed-route-adapt-for-cold-start-cross-model-latent-retrieval",
+      "title": "ERA: Embed, Route, Adapt for Cold-Start Cross-Model Latent Retrieval",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "解决冷启动检索挑战",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27167v1",
+      "route": "202611/28/2611.27167v1-busemannformer-horospherical-self-attention-for-hyperbolic-graph-transformers",
+      "title": "BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "concentration sur les transformateurs de graphes hyperboliques",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27460v1-poisoning-attacks-and-collaborative-defense-framework-for-lightrag-based-construction-regulation-knowledge",
+      "route": "202611/28/2611.27460v1-poisoning-attacks-and-collaborative-defense-framework-for-lightrag-based-construction-regulation-knowledge",
+      "title": "Poisoning Attacks and Collaborative Defense Framework for LightRAG-Based Construction Regulation Knowledge",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "评估建筑领域的检索增强生成",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.28995v1-s2lmr-supervised-sequential-long-context-multi-step-retriever",
+      "route": "202611/28/2611.28995v1-s2lmr-supervised-sequential-long-context-multi-step-retriever",
+      "title": "S$^2$LMR: Supervised Sequential Long-Context Multi-Step Retriever",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "提出了一种用于长上下文检索的监督序列检索器",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.27174v1",
+      "route": "202611/28/2611.27174v1-more-than-you-expect-leakage-abuse-attacks-on-encrypted-vector-search",
+      "title": "\"More Than You Expect!\": Leakage-Abuse Attacks on Encrypted Vector Search",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "soutient la recherche sémantique et la génération augmentée par récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.29709v1-cache-the-knowledge-not-just-the-prompt-dynamic-datalog-as-the-action-language-for-llm-agents",
+      "route": "202611/28/2611.29709v1-cache-the-knowledge-not-just-the-prompt-dynamic-datalog-as-the-action-language-for-llm-agents",
+      "title": "Cache the Knowledge, Not Just the Prompt: Dynamic Datalog as the Action Language for LLM Agents",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "知识图谱交互",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    },
+    {
+      "paper_id": "2611.32203v1",
+      "route": "202611/28/2611.32203v1-omnievie-evidence-vector-informed-embedding-for-multi-modal-retrieval",
+      "title": "OmniEVIE: Evidence-Vector-Informed Embedding for Multi-modal Retrieval",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "rag"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "modèle d'embedding multi-vecteur pour la récupération",
+      "first_seen_at": "2026-11-28 11:36:55 UTC",
+      "updated_at": "2026-11-28 11:36:55 UTC"
+    }
+  ]
+}
