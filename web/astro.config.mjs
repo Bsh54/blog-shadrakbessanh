@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://blog.shadrakbessanh.me',
   trailingSlash: 'never',
+  // Output to a dist/ at the repo root so Vercel (which resolves the output
+  // directory from the repo root) finds it. Relative to this config in web/.
+  outDir: '../dist',
   build: {
     assets: 'assets',
   },

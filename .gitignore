@@ -46,3 +46,4 @@ test.pdf
 
 # Root Node shim (Vercel)
 /node_modules/
+/dist/
