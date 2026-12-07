@@ -663,6 +663,10 @@ def recover_filter_results(
 def _make_filter_client(api_key: str, model: str, max_output_tokens: int) -> DeepSeekClient:
     client = DeepSeekClient(api_key=api_key, model=model, base_url=DEFAULT_DEEPSEEK_BASE_URL)
     client.kwargs.update({"temperature": 0.1, "max_tokens": max_output_tokens})
+    # Step 4 是严格 JSON 的批量分类任务，不需要思维链；显式关闭思考，
+    # 避免 reasoning_tokens 吃光 max_tokens 预算导致 finish_reason=length（JSON 被截断）。
+    # 与 Step 6 (6.generate_docs.py) 和 topic_research.py 保持一致的关闭方式。
+    client.kwargs["thinking"] = {"type": "disabled"}
     return client
 
 
