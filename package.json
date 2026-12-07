@@ -1,0 +1,10 @@
+{
+  "name": "blog-shadrakbessanh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Root build shim for Vercel: anchors the Node project at the repo root and delegates the Astro build to web/.",
+  "scripts": {
+    "install:web": "npm --prefix web install",
+    "build": "npm --prefix web install && npm --prefix web run build"
+  }
+}

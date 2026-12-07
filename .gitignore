@@ -43,3 +43,6 @@ Thumbs.db
 
 # Test / temp
 test.pdf
+
+# Root Node shim (Vercel)
+/node_modules/
