@@ -53,6 +53,25 @@ def _looks_like_truncation_error(exc: Exception) -> bool:
     return False
 
 
+def _is_fatal_llm_error(exc: Exception) -> bool:
+    """True for errors that will repeat for every remaining document."""
+    text = str(exc or "").lower()
+    for token in (
+        "402 client error",
+        "payment required",
+        "insufficient_quota",
+        "free_model_code_only",
+        "401 client error",
+        "403 client error",
+        "404 client error",
+        "authentication fails",
+        "invalid api key",
+    ):
+        if token in text:
+            return True
+    return False
+
+
 def log(message: str) -> None:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] {message}", flush=True)
@@ -1047,6 +1066,12 @@ def process_file(
                 )
             except Exception as exc:
                 log(f"[WARN] single-doc recovery failed for {doc_id}: {exc}")
+                # A hard API error (402 quota, 401 auth, 404 model) will fail
+                # every remaining doc the same way: stop instead of burning
+                # minutes on 295 identical requests.
+                if _is_fatal_llm_error(exc):
+                    log("[WARN] fatal LLM error during recovery: stopping single-doc recovery")
+                    break
                 continue
             for item in recovered_results:
                 merge_filter_result(merged, item, requirement_by_index)

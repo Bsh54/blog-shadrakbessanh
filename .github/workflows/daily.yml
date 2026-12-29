@@ -105,9 +105,11 @@ jobs:
           #  - docs/: raw markdown produced by the pipeline (source of truth)
           #  - web/src/content/posts/: editorial markdown consumed by Astro
           git add docs web/src/content/posts 2>/dev/null || true
-          if [ -f archive/arxiv_seen.json ]; then git add archive/arxiv_seen.json; fi
-          if [ -f archive/crawl_state.json ]; then git add archive/crawl_state.json; fi
-          if [ -f archive/carryover.json ]; then git add archive/carryover.json; fi
+          # archive/ is gitignored: force-add the small state files only, so
+          # `git add` never exits 1 on an ignored path and kills the step.
+          for f in archive/arxiv_seen.json archive/crawl_state.json archive/carryover.json; do
+            if [ -f "$f" ]; then git add -f "$f"; fi
+          done
 
           if git diff --cached --quiet; then
             echo "No new content to commit."
