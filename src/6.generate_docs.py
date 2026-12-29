@@ -918,18 +918,30 @@ def prepare_home_module_paths(
     docs_dir: str,
     home_template_dir: str | None = None,
 ) -> Tuple[str, str]:
+    """Prefer the blog's own notice/promo files in docs/.
+
+    ``docs_init/`` is the upstream template (Chinese placeholder text). When a
+    file already exists in ``docs/`` it is the blog's own copy and must win;
+    the template is only a fallback for a fresh checkout.
+    """
     template_dir = home_template_dir or HOME_TEMPLATE_DIR
     template_notice = os.path.join(template_dir, "_home_notice.md")
     template_promo = os.path.join(template_dir, "_home_promo.md")
+    docs_notice = os.path.join(docs_dir, "_home_notice.md")
+    docs_promo = os.path.join(docs_dir, "_home_promo.md")
     notice_path = (
-        template_notice
+        docs_notice
+        if os.path.exists(docs_notice)
+        else template_notice
         if os.path.exists(template_notice)
-        else os.path.join(docs_dir, "_home_notice.md")
+        else docs_notice
     )
     promo_path = (
-        template_promo
+        docs_promo
+        if os.path.exists(docs_promo)
+        else template_promo
         if os.path.exists(template_promo)
-        else os.path.join(docs_dir, "_home_promo.md")
+        else docs_promo
     )
     return notice_path, promo_path
 

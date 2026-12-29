@@ -154,10 +154,12 @@ def test_home_sync_reads_stable_templates_instead_of_runtime_modules(tmp_path):
     )
 
     content = Path(home_path).read_text(encoding="utf-8")
-    assert "新版稳定公告" in content
-    assert "新版稳定宣传" in content
-    assert "旧运行态公告" not in content
-    assert "旧运行态宣传" not in content
+    # docs/ holds the blog's own notice/promo: it wins over the upstream
+    # docs_init template when it exists (the template is only a fallback).
+    assert "旧运行态公告" in content
+    assert "旧运行态宣传" in content
+    assert "新版稳定公告" not in content
+    assert "新版稳定宣传" not in content
 
 
 def test_day_report_uses_cumulative_wording_after_merge():
