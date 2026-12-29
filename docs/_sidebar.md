@@ -1,4 +1,4 @@
-* [首页](/)
+* [Accueil](/)
 * Daily Papers
   * 2026-12-29 <!--dpr-date:20261229-->
     * Lecture approfondie

@@ -2369,8 +2369,8 @@ def update_sidebar(
             daily_idx = i
             break
     if daily_idx == -1:
-        if not any("[首页]" in line for line in lines):
-            lines.append("* [首页](/)\n")
+        if not any("[Accueil]" in line or "[首页]" in line for line in lines):
+            lines.append("* [Accueil](/)\n")
         lines.append("* Daily Papers\n")
         daily_idx = len(lines) - 1
 
