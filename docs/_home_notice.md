@@ -1,4 +1,4 @@
 ────────────────────────────────────────
-（公告占位）欢迎使用 Daily Paper Reader。
-（公告占位）可在此放置本周更新、维护通知等。
+Veille IA quotidienne : chaque jour, les nouveaux papiers arXiv sont triés,
+résumés en français et publiés ici. Rédaction : Shadrak Bessanh.
 ────────────────────────────────────────

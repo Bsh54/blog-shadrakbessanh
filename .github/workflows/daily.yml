@@ -46,7 +46,7 @@ jobs:
       SUMMARY_BASE_URL: ${{ secrets.SUMMARY_BASE_URL }}
       SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
       LLM_PRIMARY_BASE_URL: ${{ secrets.LLM_PRIMARY_BASE_URL }}
-      DPR_LLM_MAX_OUTPUT_TOKENS: "8192"
+      DPR_LLM_MAX_OUTPUT_TOKENS: "32768"
       # Embedding + rerank (public zwwen service, same as local)
       DPR_EMBED_API_URL: ${{ secrets.DPR_EMBED_API_URL || 'https://zwwen.online/embed' }}
       DPR_EMBED_API_KEY: ${{ secrets.DPR_EMBED_API_KEY }}
@@ -94,14 +94,8 @@ jobs:
           [ -n "$PROFILE_TAG" ] && ARGS+=(--profile-tag "$PROFILE_TAG")
           python src/main.py "${ARGS[@]}"
 
-      - name: Cleanup oversized archive intermediates
-        if: always()
-        run: |
-          if [ -d archive ]; then
-            find archive -mindepth 2 -maxdepth 2 -type d \( -name raw -o -name filtered -o -name rank \) -exec rm -rf {} +
-          fi
-
       - name: Commit blog content
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -126,3 +120,10 @@ jobs:
           git fetch origin "$branch"
           git rebase -X theirs "origin/$branch" || true
           git push origin HEAD:"$branch"
+
+      - name: Cleanup oversized archive intermediates
+        if: always()
+        run: |
+          if [ -d archive ]; then
+            find archive -mindepth 2 -maxdepth 2 -type d \( -name raw -o -name filtered -o -name rank \) -exec rm -rf {} +
+          fi

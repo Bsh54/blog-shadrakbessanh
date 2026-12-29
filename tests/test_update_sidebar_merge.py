@@ -157,7 +157,8 @@ class UpdateSidebarMergeTest(unittest.TestCase):
             )
             text1 = sidebar.read_text(encoding="utf-8")
             self.assertNotIn("精读区", text1)
-            self.assertIn("速读区", text1)
+            self.assertNotIn("Lecture approfondie", text1)
+            self.assertIn("Lecture rapide", text1)
 
             # Second run: adds a deep paper, quick section should remain merged
             self._run_update(
@@ -167,8 +168,8 @@ class UpdateSidebarMergeTest(unittest.TestCase):
                 quick=[],
             )
             text2 = sidebar.read_text(encoding="utf-8")
-            self.assertIn("精读区", text2)
-            self.assertIn("速读区", text2)
+            self.assertIn("Lecture approfondie", text2)
+            self.assertIn("Lecture rapide", text2)
             self.assertIn("#/papers/D1", text2)
             self.assertIn("#/papers/Q1", text2)
 

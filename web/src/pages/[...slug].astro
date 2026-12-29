@@ -25,6 +25,11 @@ const dateStr = new Date(post.data.date).toLocaleDateString('en-US', {
   month: 'long',
   year: 'numeric',
 });
+const dateStrFr = new Date(post.data.date).toLocaleDateString('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
 
 const seoDescription = (
   post.data.blog_excerpt ||
@@ -232,11 +237,12 @@ const related = relatedPosts(allPosts as any[], post as any, 3);
         <div class="article-hero-meta-text">
           <span class="article-hero-author">Shadrak Bessanh</span>
           <span class="article-hero-byline">
-            <time datetime={post.data.date.toISOString()}>{dateStr}</time>
+            <time datetime={post.data.date.toISOString()} class="lang-en-only">{dateStr}</time>
+            <time datetime={post.data.date.toISOString()} class="lang-fr-only">{dateStrFr}</time>
             {post.data.pdf && (
               <>
                 <span class="article-hero-byline-dot">&middot;</span>
-                <a href={post.data.pdf} rel="noopener noreferrer" target="_blank">Read the paper &rarr;</a>
+                <a href={post.data.pdf} rel="noopener noreferrer" target="_blank" data-i18n-key="read_paper_short">Read the paper &rarr;</a>
               </>
             )}
           </span>
@@ -264,7 +270,8 @@ const related = relatedPosts(allPosts as any[], post as any, 3);
 
           <div class="side-block">
             <span class="side-label" data-i18n-key="published">Published</span>
-            <time class="side-value" datetime={post.data.date.toISOString()}>{dateStr}</time>
+            <time class="side-value lang-en-only" datetime={post.data.date.toISOString()}>{dateStr}</time>
+            <time class="side-value lang-fr-only" datetime={post.data.date.toISOString()}>{dateStrFr}</time>
           </div>
 
           <div class="side-block">

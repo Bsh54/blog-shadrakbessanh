@@ -26,7 +26,7 @@ const dateStr = new Date(data.date).toLocaleDateString('en-US', {
   {titleFr !== titleEn && (
     <h3 class="card-title lang-fr-only"><a href={href}>{titleFr}</a></h3>
   )}
-  {excerpt && <p class="card-excerpt lang-fr-only">{excerpt}</p>}
+  {excerpt && <p class="card-excerpt">{excerpt}</p>}
   <div class="card-meta"><span>{dateStr}</span></div>
 </article>
 

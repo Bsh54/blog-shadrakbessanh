@@ -76,11 +76,11 @@ def test_home_latest_report_renders_one_two_by_two_dashboard():
     assert "dpr-home-brief-card" in html
     assert "dpr-home-deep-card" in html
     assert "dpr-home-skim-card" in html
-    assert "今日汇总" in html
-    assert "累计更新" in html and "2 次" in html
-    assert "共 3 篇" in html
-    assert "精读推荐" in html and "2 篇" in html
-    assert "速读推荐" in html and "1 篇" in html
+    assert "Résumé du jour" in html
+    assert "Mises à jour cumulées" in html and "2 fois" in html
+    assert "3 articles" in html
+    assert "Recommandations lecture approfondie" in html and "2 articles" in html
+    assert "Recommandations lecture rapide" in html and "1 articles" in html
     assert "Paper &lt;A&gt;" in html
     assert "Paper <A>" not in html
     assert '<span class="dpr-home-dashboard-paper-title"' in html
@@ -120,8 +120,8 @@ def test_same_day_home_sync_replaces_the_dashboard_instead_of_appending(tmp_path
     content = Path(home_path).read_text(encoding="utf-8")
     assert content.count('class="dpr-home-dashboard-grid"') == 1
     assert content.count('class="dpr-home-dashboard-card ') == 4
-    assert "累计更新</dt><dd>2 次" in content
-    assert "共 3 篇" in content
+    assert "Mises à jour cumulées</dt><dd>2 fois" in content
+    assert "3 articles" in content
     assert "合并后重新生成。" in content
     assert "第一次生成。" not in content
     dashboard = content.split('<div class="dpr-home-dashboard-grid">', 1)[1].split(
@@ -174,11 +174,11 @@ def test_day_report_uses_cumulative_wording_after_merge():
         generated_at="2026-07-20 11:00:00 UTC",
     )
 
-    assert "今日累计更新：3 次" in report
-    assert "今日累计推荐总数：3" in report
+    assert "Exécutions du jour : 3" in report
+    assert "Recommandations du jour : 3" in report
     assert "当次推荐总数" not in report
-    assert "精读区：2" in report
-    assert "速读区：1" in report
+    assert "Lecture approfondie : 2" in report
+    assert "Lecture rapide : 1" in report
 
 
 def test_build_daily_run_papers_keeps_source_id_separate_from_route(tmp_path):

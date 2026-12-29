@@ -2,7 +2,7 @@
 """Transform pipeline-generated markdown into editorial flow for the blog.
 
 The pipeline writes sections like:
-  ## Resume (FR)           <- French translation of the abstract
+  ## Resume                <- French translation of the abstract
   ## Abstract              <- original English abstract
   ## Detailed summary (auto-generated)
   # <paper title duplicate>
@@ -132,6 +132,8 @@ def transform(raw: str) -> str:
     lines = rename_heading(lines, 'Resume (FR)', 'Resume')
     # Legacy from older runs
     lines = rename_heading(lines, '摘要', 'Resume')
+    # Glance block: the pipeline now emits `## Glance`; older files used `## 速览`
+    lines = rename_heading(lines, '速览', 'Glance')
 
     # Drop trailing (fin) markers
     lines = drop_fin_marker(lines)

@@ -37,6 +37,8 @@ class GenerateDocsMetaParseTest(unittest.TestCase):
 
     def test_parse_meta_from_front_matter(self):
         md_path = Path("docs/201706/12/1706.03762v1-attention-is-all-you-need.md")
+        if not md_path.exists():
+            self.skipTest("fixture doc not present in this checkout")
         item = self.mod._parse_generated_md_to_meta(str(md_path), "pid", "quick")
         self.assertEqual(item["title_en"], "Attention Is All You Need")
         self.assertTrue(item["authors"].startswith("Ashish Vaswani"))
@@ -232,9 +234,9 @@ class GenerateDocsMetaParseTest(unittest.TestCase):
         self.assertIs(captured["client"], fallback_client)
         self.assertEqual(captured["kwargs"]["max_tokens"], 16 * 1024)
         prompt = captured["messages"][2]["content"]
-        self.assertIn("150-220个中文字符", prompt)
-        self.assertIn("30-70个中文字符", prompt)
-        self.assertIn("问题背景→核心方法→关键结果→贡献意义", prompt)
+        self.assertIn("150-280 French characters", prompt)
+        self.assertIn("40-90 French characters", prompt)
+        self.assertIn("problem/context -> core method -> key result -> contribution", prompt)
         self.assertNotIn("每个字段一句话概括", prompt)
 
     def test_generate_glance_uses_explicit_client(self):

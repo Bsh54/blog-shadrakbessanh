@@ -1,4 +1,5 @@
 ════════════════════════════════════════
-（宣传占位）欢迎 Star / Fork 本项目。
-（宣传占位）欢迎提交 Issue 与 PR。
+Blog : https://blog.shadrakbessanh.me
+Portfolio : https://shadrakbessanh.me
+GitHub : https://github.com/Bsh54
 ════════════════════════════════════════

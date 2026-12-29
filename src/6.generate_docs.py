@@ -454,7 +454,7 @@ def normalize_glance_block_format(md_text: str) -> Tuple[str, bool]:
 
     for line in lines:
         stripped = line.strip()
-        if stripped == "## Glance":
+        if stripped in ("## Glance", "## 速览"):
             in_glance = True
             out.append(line)
             continue
@@ -538,15 +538,15 @@ def upsert_glance_block_in_text(md_text: str, glance: str) -> str:
     key = "## Glance"
     if key in txt:
         # 替换现有速览块
-        pattern = re.compile(r"(^## 速览\\s*\\n)(.*?)(?=\\n---\\n|\\n##\\s|\\Z)", re.S | re.M)
+        pattern = re.compile(r"(^## (?:Glance|速览)\\s*\\n)(.*?)(?=\\n---\\n|\\n##\\s|\\Z)", re.S | re.M)
         return pattern.sub(rf"\\1{glance}\n", txt, count=1)
 
     abstract_idx = txt.find("## Abstract")
     if abstract_idx != -1:
         before = txt[:abstract_idx].rstrip()
         after = txt[abstract_idx:]
-        return f"{before}\n\n## 速览\n{glance}\n\n---\n\n{after}"
-    return (txt.rstrip() + f"\n\n## 速览\n{glance}\n").rstrip() + "\n"
+        return f"{before}\n\n## Glance\n{glance}\n\n---\n\n{after}"
+    return (txt.rstrip() + f"\n\n## Glance\n{glance}\n").rstrip() + "\n"
 
 
 def generate_deep_summary(
@@ -767,10 +767,10 @@ def build_glance_fallback(paper: Dict[str, Any]) -> str:
         tldr = first_sentence(abstract)
     if not tldr and evidence:
         tldr = evidence
-    tldr = ensure_single_sentence_end(tldr or "基于摘要生成的速览信息。")
+    tldr = ensure_single_sentence_end(tldr or "Résumé généré à partir de l'abstract.")
 
     motivation = ensure_single_sentence_end(
-        first_sentence(evidence) or "本文关注一个具有代表性的研究问题，并尝试提升现有方法的效果或可解释性。"
+        first_sentence(evidence) or "Ce travail aborde une question de recherche représentative et cherche à améliorer les méthodes existantes."
     )
 
     method_hint = ""
@@ -778,16 +778,16 @@ def build_glance_fallback(paper: Dict[str, Any]) -> str:
         m = re.search(r"(we (?:propose|present|introduce|develop)[^\\.]{0,200})\\.", abstract, re.I)
         if m:
             method_hint = m.group(1).strip()
-    method = ensure_single_sentence_end(method_hint or "方法与实现细节请参考摘要与正文。")
+    method = ensure_single_sentence_end(method_hint or "Détails de la méthode dans l'abstract et l'article complet.")
 
     result_hint = ""
     if abstract:
         m = re.search(r"(experiments? (?:show|demonstrate)[^\\.]{0,200})\\.", abstract, re.I)
         if m:
             result_hint = m.group(1).strip()
-    result = ensure_single_sentence_end(result_hint or "结果与对比结论请参考摘要与正文。")
+    result = ensure_single_sentence_end(result_hint or "Résultats et comparaisons dans l'abstract et l'article complet.")
 
-    conclusion = ensure_single_sentence_end("总体而言，该工作在所述任务上展示了有效性，并提供了可复用的思路或工具。")
+    conclusion = ensure_single_sentence_end("Globalement, ce travail montre son efficacité sur la tâche visée et propose des idées ou des outils réutilisables.")
 
     return "\n".join(
         [
@@ -942,14 +942,14 @@ def ensure_home_module_files(
     if not os.path.exists(notice_path):
         with open(notice_path, "w", encoding="utf-8") as f:
             f.write("────────────────────────────────────────\n")
-            f.write("（公告占位）欢迎使用 Daily Paper Reader。\n")
-            f.write("（公告占位）可在此放置本周更新、维护通知等。\n")
+            f.write("Veille IA quotidienne : chaque jour, les nouveaux papiers arXiv sont triés,\n")
+            f.write("résumés en français et publiés ici. Rédaction : Shadrak Bessanh.\n")
             f.write("────────────────────────────────────────\n")
     if not os.path.exists(promo_path):
         with open(promo_path, "w", encoding="utf-8") as f:
             f.write("════════════════════════════════════════\n")
-            f.write("（宣传占位）欢迎 Star / Fork 本项目。\n")
-            f.write("（宣传占位）欢迎提交 Issue 与 PR。\n")
+            f.write("Blog : https://blog.shadrakbessanh.me\n")
+            f.write("Portfolio : https://shadrakbessanh.me\n")
             f.write("════════════════════════════════════════\n")
     return notice_path, promo_path
 
@@ -972,9 +972,9 @@ def _format_entry_tags(tags: List[Tuple[str, str]]) -> str:
         if k == "score":
             try:
                 score_num = float(v)
-                labels.append(f"评分：{score_num:.1f}/10")
+                labels.append(f"Note : {score_num:.1f}/10")
             except Exception:
-                labels.append(f"评分：{v}")
+                labels.append(f"Note : {v}")
             continue
         if not v:
             continue
@@ -982,7 +982,7 @@ def _format_entry_tags(tags: List[Tuple[str, str]]) -> str:
             labels.append(f"{k}:{v}")
         else:
             labels.append(v)
-    return "、".join(labels) if labels else "无标签"
+    return " · ".join(labels) if labels else "Sans tag"
 
 
 def _entry_score_text(tags: List[Tuple[str, str]]) -> str:
@@ -1006,30 +1006,30 @@ def build_daily_brief_summary(
     run_status: str,
 ) -> str:
     if total_count == 0:
-        return "> 今日无新推荐，系统未产出可展示论文。"
+        return "> Aucune nouvelle recommandation aujourd'hui : le système n'a pas produit de papier à afficher."
 
     def _format_preview_item(paper_id: str, title: str, tags: List[Tuple[str, str]]) -> str:
         name = ((title or "").strip() or paper_id)
         score = _entry_score_text(tags)
-        return f"《{name}》（{score}）" if score else f"《{name}》"
+        return f"« {name} » ({score})" if score else f"« {name} »"
 
     deep_preview = [_format_preview_item(paper_id, title, tags) for paper_id, title, tags in deep_entries[:2] if (title or paper_id)]
     quick_preview = [_format_preview_item(paper_id, title, tags) for paper_id, title, tags in quick_entries[:3] if (title or paper_id)]
     highlight = []
     if deep_preview:
-        highlight.append(f"- 精读：{', '.join(deep_preview)}")
+        highlight.append(f"- Lecture approfondie : {', '.join(deep_preview)}")
     if quick_preview:
-        highlight.append(f"- 速读：{', '.join(quick_preview)}")
+        highlight.append(f"- Lecture rapide : {', '.join(quick_preview)}")
     if not highlight:
         return (
-            f"- 状态：{run_status}。\n"
-            f"- 已完成今日生成，共收录 {total_count} 篇（精读 {len(deep_entries)} 篇，速读 {len(quick_entries)} 篇）。"
+            f"- Statut : {run_status}.\n"
+            f"- Génération du jour terminée : {total_count} articles retenus (lecture approfondie {len(deep_entries)}, lecture rapide {len(quick_entries)})."
         )
 
     fallback = (
-        f"- 今日共生成 {total_count} 篇推荐（精读 {len(deep_entries)} 篇，速读 {len(quick_entries)} 篇）\n"
+        f"- {total_count} recommandations générées aujourd'hui (lecture approfondie {len(deep_entries)}, lecture rapide {len(quick_entries)})\n"
         + "\n".join(highlight)
-        + "\n- 这些结果覆盖了当下较热的方向，建议先看精读区论文的关键问题与方法。"
+        + "\n- Ces résultats couvrent les directions les plus actives du moment ; commencez par la question centrale et la méthode des papiers en lecture approfondie."
     )
 
     if LLM_CLIENT is None:
@@ -1097,7 +1097,7 @@ def _home_summary_html(summary: str) -> str:
         if line:
             paragraphs.append(f"<p>{html.escape(line)}</p>")
     if not paragraphs:
-        return '<p class="dpr-home-dashboard-empty">今日暂无可展示简报。</p>'
+        return '<p class="dpr-home-dashboard-empty">Aucun brief à afficher pour aujourd\'hui.</p>'
     return "\n".join(paragraphs)
 
 
@@ -1154,7 +1154,7 @@ def build_latest_report_section(
     summary: str | None = None,
 ) -> str:
     effective_label = (date_label or "").strip() or format_date_str(date_str)
-    run_status = "成功" if recommend_exists else "未产出 recommend 文件（视为无结果）"
+    run_status = "réussi" if recommend_exists else "aucun fichier recommend produit (considéré comme vide)"
     total = len(deep_entries) + len(quick_entries)
     if summary is None:
         summary = build_daily_brief_summary(
@@ -1177,22 +1177,22 @@ def build_latest_report_section(
             '  <div class="dpr-home-dashboard-header">',
             "    <div>",
             f'      <span class="dpr-home-dashboard-kicker">{safe_label}</span>',
-            '      <h3 class="dpr-home-dashboard-title">今日汇总</h3>',
+            '      <h3 class="dpr-home-dashboard-title">Résumé du jour</h3>',
             "    </div>",
-            f'    <strong class="dpr-home-dashboard-count">共 {total} 篇</strong>',
+            f'    <strong class="dpr-home-dashboard-count">{total} articles</strong>',
             "  </div>",
             '  <dl class="dpr-home-dashboard-stats">',
-            f'    <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>{run_count} 次</dd></div>',
-            f'    <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>{len(deep_entries)}</dd></div>',
-            f'    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>{len(quick_entries)}</dd></div>',
+            f'    <div class="dpr-home-dashboard-stat"><dt>Mises à jour cumulées</dt><dd>{run_count} fois</dd></div>',
+            f'    <div class="dpr-home-dashboard-stat"><dt>Lecture approfondie</dt><dd>{len(deep_entries)}</dd></div>',
+            f'    <div class="dpr-home-dashboard-stat"><dt>Lecture rapide</dt><dd>{len(quick_entries)}</dd></div>',
             "  </dl>",
-            f'  <p class="dpr-home-dashboard-body">最近更新：{safe_generated_at}<br>状态：{safe_status}</p>',
+            f'  <p class="dpr-home-dashboard-body">Dernière mise à jour : {safe_generated_at}<br>Statut : {safe_status}</p>',
             "</section>",
             '<section class="dpr-home-dashboard-card dpr-home-brief-card">',
             '  <div class="dpr-home-dashboard-header">',
             "    <div>",
-            '      <span class="dpr-home-dashboard-kicker">合并后生成</span>',
-            '      <h3 class="dpr-home-dashboard-title">今日简报</h3>',
+            '      <span class="dpr-home-dashboard-kicker">Généré après fusion</span>',
+            '      <h3 class="dpr-home-dashboard-title">Brief du jour</h3>',
             "    </div>",
             '    <strong class="dpr-home-dashboard-count">AI</strong>',
             "  </div>",
@@ -1204,21 +1204,21 @@ def build_latest_report_section(
     )
 
     for section_class, title, entries in (
-        ("dpr-home-deep-card", "精读推荐", deep_entries),
-        ("dpr-home-skim-card", "速读推荐", quick_entries),
+        ("dpr-home-deep-card", "Recommandations lecture approfondie", deep_entries),
+        ("dpr-home-skim-card", "Recommandations lecture rapide", quick_entries),
     ):
         tags_html = _home_dashboard_tags(entries)
         papers_html = _home_dashboard_papers(entries)
-        body_html = papers_html or '<p class="dpr-home-dashboard-empty">今日暂无推荐。</p>'
+        body_html = papers_html or '<p class="dpr-home-dashboard-empty">Aucune recommandation aujourd\'hui.</p>'
         lines.extend(
             [
                 f'<section class="dpr-home-dashboard-card {section_class}">',
                 '  <div class="dpr-home-dashboard-header">',
                 "    <div>",
-                '      <span class="dpr-home-dashboard-kicker">今日累计</span>',
+                '      <span class="dpr-home-dashboard-kicker">Cumul du jour</span>',
                 f'      <h3 class="dpr-home-dashboard-title">{title}</h3>',
                 "    </div>",
-                f'    <strong class="dpr-home-dashboard-count">{len(entries)} 篇</strong>',
+                f'    <strong class="dpr-home-dashboard-count">{len(entries)} articles</strong>',
                 "  </div>",
                 '  <div class="dpr-home-dashboard-body">',
                 body_html,
@@ -1295,9 +1295,9 @@ def build_sidebar_stars_html(score: Any) -> str:
         score_str = ""
 
     if score_str:
-        title = f"评分：{score_str}/10（{rating:.1f}/5）"
+        title = f"Note : {score_str}/10 ({rating:.1f}/5)"
     else:
-        title = "评分：无"
+        title = "Note : aucune"
 
     pct = max(0.0, min(100.0, (rating / 5.0) * 100.0))
     pct_str = f"{pct:.0f}%"
@@ -1782,7 +1782,7 @@ def build_markdown_content(
 
     # 正文部分：摘要
     if zh_abstract:
-        lines.append("## Resume (FR)")
+        lines.append("## Resume")
         lines.append(zh_abstract)
         lines.append("")
 
@@ -1827,7 +1827,7 @@ def _build_glance_from_llm_fields(paper: Dict[str, Any]) -> str:
     fields = (tldr, motivation, method, result, conclusion)
     if not all(fields):
         return ""
-    if any(value in {"不相关", "not relevant"} for value in fields):
+    if any(value in {"不相关", "non pertinent", "not relevant"} for value in fields):
         return ""
     return (
         f"**TLDR**：{tldr} \\\n"
@@ -1868,19 +1868,19 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
         nonlocal text
         text, _ = upsert_front_matter_field(text, key, yaml_escape_value(str(value)))
 
-    if not meta.get('title_zh') or '## Resume (FR)' not in text:
+    if not meta.get('title_zh') or ('## Resume (FR)' not in text and '\n## Resume\n' not in text):
         pre_title_zh = str(paper.get('llm_title_zh') or paper.get('title_zh') or '').strip()
         if pre_title_zh and not meta.get('title_zh'):
             field('title_zh', pre_title_zh)
             persist()
-        if not meta.get('title_zh') or '## Resume (FR)' not in text:
+        if not meta.get('title_zh') or ('## Resume (FR)' not in text and '\n## Resume\n' not in text):
             title_zh, abstract_zh = translate_title_and_abstract_to_zh(
                 paper.get('title', ''), paper.get('abstract', ''), client=client)
             if title_zh and not meta.get('title_zh'):
                 field('title_zh', title_zh)
-            if abstract_zh and '## Resume (FR)' not in text:
+            if abstract_zh and '## Resume (FR)' not in text and '\n## Resume\n' not in text:
                 position = text.find('## Abstract')
-                block = f'## 摘要\n{abstract_zh}\n\n'
+                block = f'## Resume\n{abstract_zh}\n\n'
                 text = text[:position] + block + text[position:] if position >= 0 else text.rstrip() + '\n\n' + block
             persist()
 
@@ -1904,7 +1904,7 @@ def ensure_reading_content(paper, section, md_path, txt_path, client, *, require
             field('reading_content_version', '1')
         persist()
     missing = [key for key in ('title_zh',) + keys if not meta.get(key)]
-    if '## Resume (FR)' not in text:
+    if '## Resume (FR)' not in text and '\n## Resume\n' not in text:
         missing.append('abstract_zh')
     if needs_evidence and not meta.get('reading_content_version'):
         missing.append('sidebar_evidence')
@@ -2044,7 +2044,7 @@ def process_paper(
                         break
 
                 has_zh_title = h1_count >= 2
-                has_zh_abstract = "## Resume (FR)" in existing
+                has_zh_abstract = "## Resume (FR)" in existing or "\n## Resume\n" in existing
                 need_zh = (not has_zh_title) or (not has_zh_abstract)
 
                 if need_zh:
@@ -2070,13 +2070,13 @@ def process_paper(
                         if "## Abstract" in updated:
                             updated = updated.replace(
                                 "## Abstract",
-                                "## 摘要\n" + zh_abstract.strip() + "\n\n## Abstract",
+                                "## Resume\n" + zh_abstract.strip() + "\n\n## Abstract",
                                 1,
                             )
                         else:
                             updated = (
                                 updated.rstrip()
-                                + "\n\n## 摘要\n"
+                                + "\n\n## Resume\n"
                                 + zh_abstract.strip()
                                 + "\n"
                             )
@@ -2239,6 +2239,19 @@ def _extract_paper_href(line: str) -> str | None:
     return m.group(1) if m else None
 
 
+def _extract_paper_route(line: str) -> str | None:
+    """Return the paper route (``#/<route>``) for a sidebar line.
+
+    Sidebar entries carry ``href="#/<route>"``; older ones also carry a
+    ``data-sidebar-item`` JSON blob. We normalise to the route so a line can be
+    matched against the freshly generated entries regardless of the href shape.
+    """
+    href = _extract_paper_href(line)
+    if href and href.startswith("#/"):
+        return href[2:]
+    return None
+
+
 def _extract_day_block_papers(block_lines: List[str]) -> Tuple[List[str], List[str]]:
     """Extract paper link lines from a sidebar day block, grouped by section.
 
@@ -2248,10 +2261,10 @@ def _extract_day_block_papers(block_lines: List[str]) -> Tuple[List[str], List[s
     quick_lines: List[str] = []
     current = "deep"
     for line in block_lines:
-        if "精读区" in line:
+        if "精读区" in line or "Lecture approfondie" in line:
             current = "deep"
             continue
-        if "速读区" in line:
+        if "速读区" in line or "Lecture rapide" in line:
             current = "quick"
             continue
         if 'href="#/' in line and line.strip().startswith("*"):
@@ -2394,7 +2407,7 @@ def update_sidebar(
 
     block: List[str] = [day_heading]
     if deep_entries or extra_deep:
-        block.append("    * 精读区\n")
+        block.append("    * Lecture approfondie\n")
         for paper_id, title, tags in deep_entries:
             safe_title = html.escape((title or "").strip() or paper_id)
             href = f"#/{paper_id}"
@@ -2406,7 +2419,7 @@ def update_sidebar(
             )
         block.extend(extra_deep)
     if quick_entries or extra_quick:
-        block.append("    * 速读区\n")
+        block.append("    * Lecture rapide\n")
         for paper_id, title, tags in quick_entries:
             safe_title = html.escape((title or "").strip() or paper_id)
             href = f"#/{paper_id}"
@@ -2453,7 +2466,7 @@ def build_day_report_markdown(
     )
     run_count = max(1, int(run_count or 1))
     total = len(deep_entries) + len(quick_entries)
-    run_status = "成功" if recommend_exists else "未产出 recommend 文件（视为无结果）"
+    run_status = "réussi" if recommend_exists else "aucun fichier recommend produit (considéré comme vide)"
     if summary is None:
         summary = build_daily_brief_summary(
             date_label=effective_label,
@@ -2466,11 +2479,11 @@ def build_day_report_markdown(
     lines: List[str] = []
     lines.append(f"# Daily brief - {effective_label}")
     lines.append("")
-    lines.append(f"- Latest run: {effective_generated_at}")
-    lines.append(f"- Runs today: {run_count}")
-    lines.append(f"- Total recommendations today: {total}")
-    lines.append(f"- Deep read: {len(deep_entries)}")
-    lines.append(f"- Quick skim: {len(quick_entries)}")
+    lines.append(f"- Dernière exécution : {effective_generated_at}")
+    lines.append(f"- Exécutions du jour : {run_count}")
+    lines.append(f"- Recommandations du jour : {total}")
+    lines.append(f"- Lecture approfondie : {len(deep_entries)}")
+    lines.append(f"- Lecture rapide : {len(quick_entries)}")
     if summary:
         lines.append("")
         lines.append("## Today's brief (AI)")
@@ -2484,7 +2497,7 @@ def build_day_report_markdown(
         lines.append("> No paper was recommended during this run.")
         lines.append("")
 
-    lines.append("## Deep read")
+    lines.append("## Lecture approfondie")
     if deep_entries:
         for idx, (paper_id, title, _tags) in enumerate(deep_entries, start=1):
             safe_title = (title or "").strip() or paper_id
@@ -2492,10 +2505,10 @@ def build_day_report_markdown(
             suffix = f"({score})" if score else ""
             lines.append(f"{idx}. [{safe_title}]({build_docsify_id_href(paper_id)}) {suffix}")
     else:
-        lines.append("- No deep-read recommendation for this run.")
+        lines.append("- Aucune recommandation en lecture approfondie pour cette exécution.")
     lines.append("")
 
-    lines.append("## Quick skim")
+    lines.append("## Lecture rapide")
     if quick_entries:
         for idx, (paper_id, title, _tags) in enumerate(quick_entries, start=1):
             safe_title = (title or "").strip() or paper_id
@@ -2503,11 +2516,11 @@ def build_day_report_markdown(
             suffix = f"({score})" if score else ""
             lines.append(f"{idx}. [{safe_title}]({build_docsify_id_href(paper_id)}) {suffix}")
     else:
-        lines.append("- No quick-skim recommendation for this run.")
+        lines.append("- Aucune recommandation en lecture rapide pour cette exécution.")
     lines.append("")
 
     lines.append("---")
-    lines.append("使用键盘方向键可在日报/论文之间快速切换。")
+    lines.append("Utilisez les flèches du clavier pour passer d'un article à l'autre.")
     lines.append("")
     return "\n".join(lines)
 
@@ -2602,11 +2615,11 @@ def build_home_readme_content(
     )
 
     lines: List[str] = []
-    lines.append(notice_md or "（公告模块为空）")
+    lines.append(notice_md or "(module annonce vide)")
     lines.append("")
     lines.append(latest_report_md)
     lines.append("")
-    lines.append(promo_md or "（宣传模块为空）")
+    lines.append(promo_md or "(module promo vide)")
     lines.append("")
     return "\n".join(lines)
 
@@ -2722,11 +2735,11 @@ def backfill_history_day_reports(docs_dir: str) -> int:
 
             date8 = f"{ym}{day}"
             date_label = format_date_str(date8)
-            lines = [f"# 日报 · {date_label}", ""]
-            lines.append("- 该日报为历史补齐版本（由已有文档自动生成）。")
-            lines.append(f"- 论文数量：{len(paper_files)}")
+            lines = [f"# Brief · {date_label}", ""]
+            lines.append("- Brief rétroactif généré à partir des documents existants.")
+            lines.append(f"- Nombre de papiers : {len(paper_files)}")
             lines.append("")
-            lines.append("## 论文列表")
+            lines.append("## Liste des papiers")
             if paper_files:
                 for idx, fn in enumerate(paper_files, start=1):
                     base = fn[:-3]
@@ -2735,7 +2748,7 @@ def backfill_history_day_reports(docs_dir: str) -> int:
                     title_guess = title_guess or base
                     lines.append(f"{idx}. [{title_guess}]({build_docsify_id_href(f'{ym}/{day}/{base}')})")
             else:
-                lines.append("- 当天目录暂无论文文档。")
+                lines.append("- Aucun document de papier pour ce jour.")
             lines.append("")
 
             with open(readme_path, "w", encoding="utf-8") as f:
@@ -2753,6 +2766,10 @@ def _extract_md_section(md_text: str, heading: str) -> str:
         return ""
     marker = f"## {heading}\n"
     start = md_text.find(marker)
+    if start == -1:
+        # tolerate a heading followed by a blank line before the body
+        marker = f"## {heading}\n\n"
+        start = md_text.find(marker)
     if start == -1:
         return ""
     after = md_text[start + len(marker) :]
@@ -2937,10 +2954,12 @@ def _parse_generated_md_to_meta(
             tags_typed.append({"kind": kind, "label": label})
 
     parsed_abstract_en = _extract_md_section(text, "Abstract")
+    if not parsed_abstract_en:
+        parsed_abstract_en = _extract_md_section(text, "Original abstract (EN)")
     abstract_en = str(paper_abstract or "").strip()
     if not abstract_en:
         abstract_en = parsed_abstract_en
-    if not abstract_en and "## Abstract" in text:
+    if not abstract_en and ("## Abstract" in text or "## Original abstract (EN)" in text):
         # 兜底：md 有 Abstract 标题但抽取文本为空
         abstract_en = parsed_abstract_en
     if not abstract_en:
@@ -3355,13 +3374,13 @@ def main() -> None:
             quick_entries.append((pid, title, extract_sidebar_tags(paper)))
         log_substep("6.3", "跳过生成文章（仅更新侧边栏）", "SKIP")
     else:
-        log_substep("6.2", "生成精读区文章", "START")
+        log_substep("6.2", "Génération des articles en lecture approfondie", "START")
         deep_entries = _process_section("deep", deep_list, sidebar_evidence_by_id)
-        log_substep("6.2", "生成精读区文章", "END")
+        log_substep("6.2", "Génération des articles en lecture approfondie", "END")
 
-        log_substep("6.3", "生成速读区文章", "START")
+        log_substep("6.3", "Génération des articles en lecture rapide", "START")
         quick_entries = _process_section("quick", quick_list, sidebar_evidence_by_id)
-        log_substep("6.3", "生成速读区文章", "END")
+        log_substep("6.3", "Génération des articles en lecture rapide", "END")
 
     log_substep("6.4", "合并当日结果并同步日报与首页", "START")
     run_generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -3399,7 +3418,7 @@ def main() -> None:
         deep_entries=deep_entries,
         quick_entries=quick_entries,
         total_count=len(deep_entries) + len(quick_entries),
-        run_status="成功" if merged_recommend_exists else "未产出 recommend 文件（视为无结果）",
+        run_status="réussi" if merged_recommend_exists else "aucun fichier recommend produit (considéré comme vide)",
     )
 
     day_readme = write_day_report_readme(

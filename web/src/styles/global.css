@@ -138,7 +138,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font); font-weight: 700; line-height
 }
 
 /* Cover gradients (featured + card, per tag) */
-.cv-default { background: linear-gradient(135deg, var(--ink-900) 0%, var(--indigo) 100%); }
+.cv-default, .cv-reading { background: linear-gradient(135deg, var(--ink-900) 0%, var(--indigo) 100%); }
 .cv-rag { background: linear-gradient(135deg, #ECE8FF 0%, #C7BEFF 60%, #533AFD 100%); }
 .cv-agents { background: linear-gradient(135deg, #F5F1E8 0%, #B8B8AE 100%); }
 .cv-speech { background: linear-gradient(135deg, #ECE6D7 0%, #C7BEFF 100%); }

@@ -35,6 +35,24 @@ class FilterOutputTruncatedError(ValueError):
     """LLM 输出被截断时触发，优先拆小批次而不是重复请求同一批。"""
 
 
+def _looks_like_truncation_error(exc: Exception) -> bool:
+    """True when the failure is an output-budget problem (finish_reason=length).
+
+    The model may return truncated JSON without the explicit
+    ``unexpected finish_reason: length`` marker (empty content, half-written
+    object, missing required fields). In all those cases retrying the same
+    batch cannot help: the batch has to be split.
+    """
+    text = str(exc or "").lower()
+    if "unexpected finish_reason: length" in text:
+        return True
+    if "missing required field" in text:
+        return True
+    if "模型未返回合法 json" in text:
+        return True
+    return False
+
+
 def log(message: str) -> None:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] {message}", flush=True)
@@ -537,12 +555,12 @@ def _normalize_filter_result_item(item: Dict[str, Any]) -> Dict[str, Any]:
     evidence_cn = _norm_text(item.get("evidence_cn") or legacy or evidence_en)
     score = _coerce_score(item.get("score"))
     tldr_en = _norm_text(item.get("tldr_en")) or ("not relevant" if score <= 0 else evidence_en)
-    tldr_cn = _norm_text(item.get("tldr_cn")) or ("不相关" if score <= 0 else (evidence_cn or tldr_en))
+    tldr_cn = _norm_text(item.get("tldr_cn")) or ("non pertinent" if score <= 0 else (evidence_cn or tldr_en))
     title_zh = _norm_text(item.get("title_zh"))
-    motivation_cn = _norm_text(item.get("motivation_cn")) or ("不相关" if score <= 0 else evidence_cn)
-    method_cn = _norm_text(item.get("method_cn")) or ("不相关" if score <= 0 else "方法细节请参考摘要与原文")
-    result_cn = _norm_text(item.get("result_cn")) or ("不相关" if score <= 0 else tldr_cn)
-    conclusion_cn = _norm_text(item.get("conclusion_cn")) or ("不相关" if score <= 0 else tldr_cn)
+    motivation_cn = _norm_text(item.get("motivation_cn")) or ("non pertinent" if score <= 0 else evidence_cn)
+    method_cn = _norm_text(item.get("method_cn")) or ("non pertinent" if score <= 0 else "Détails de la méthode dans l'abstract et l'article complet.")
+    result_cn = _norm_text(item.get("result_cn")) or ("non pertinent" if score <= 0 else tldr_cn)
+    conclusion_cn = _norm_text(item.get("conclusion_cn")) or ("non pertinent" if score <= 0 else tldr_cn)
     return {
         "id": _norm_text(item.get("id")),
         "matched_requirement_index": _coerce_int(item.get("matched_requirement_index"), 0),
@@ -634,7 +652,12 @@ def recover_filter_results(
         except Exception as exc:
             last_error = exc
             log(f"[WARN] filter {debug_tag} attempt {attempt}/{max_attempts} invalid: {exc}")
-            if isinstance(exc, FilterOutputTruncatedError) and len(batch_docs) > 1:
+            # Truncation is a budget problem, not a prompt problem: re-asking the
+            # same batch only burns minutes. Split immediately when we can.
+            if len(batch_docs) > 1 and (
+                isinstance(exc, FilterOutputTruncatedError)
+                or _looks_like_truncation_error(exc)
+            ):
                 break
 
     if len(batch_docs) == 1:
@@ -660,6 +683,63 @@ def recover_filter_results(
     )
 
 
+def _recover_with_split_cap(
+    batch_docs: List[Dict[str, str]],
+    runner: Callable[[List[Dict[str, str]], int, str], List[Dict[str, Any]]],
+    *,
+    max_attempts: int,
+    debug_tag: str,
+    min_batch: int = 1,
+) -> List[Dict[str, Any]]:
+    """Recover a batch, splitting on truncation, but never below ``min_batch``.
+
+    The original recursion halves down to a single document, which multiplies
+    requests when the model's output window is too small for the prompt
+    (10 -> 5 -> 2 -> 1 = 15 calls per batch). Stopping at ``min_batch`` keeps the
+    call count bounded while still giving every document a fair chance.
+    """
+    if not batch_docs:
+        return []
+    last_error: Exception | None = None
+    for attempt in range(1, max(1, max_attempts) + 1):
+        retry_note = build_filter_retry_note(batch_docs, attempt, last_error) if last_error else ""
+        try:
+            raw_results = runner(batch_docs, attempt, retry_note)
+            return validate_filter_results(batch_docs, raw_results)
+        except Exception as exc:
+            last_error = exc
+            log(f"[WARN] filter {debug_tag} attempt {attempt}/{max_attempts} invalid: {exc}")
+            if len(batch_docs) > 1 and (
+                isinstance(exc, FilterOutputTruncatedError)
+                or _looks_like_truncation_error(exc)
+            ):
+                break
+
+    if len(batch_docs) <= max(1, min_batch):
+        raise ValueError(f"{debug_tag} failed after {max_attempts} attempts: {last_error}")
+
+    mid = max(1, len(batch_docs) // 2)
+    left_docs = batch_docs[:mid]
+    right_docs = batch_docs[mid:]
+    log(
+        f"[WARN] filter {debug_tag} split recovery: "
+        f"{len(left_docs)} + {len(right_docs)} docs"
+    )
+    return _recover_with_split_cap(
+        left_docs,
+        runner,
+        max_attempts=max_attempts,
+        debug_tag=f"{debug_tag}_left",
+        min_batch=min_batch,
+    ) + _recover_with_split_cap(
+        right_docs,
+        runner,
+        max_attempts=max_attempts,
+        debug_tag=f"{debug_tag}_right",
+        min_batch=min_batch,
+    )
+
+
 def _make_filter_client(api_key: str, model: str, max_output_tokens: int) -> DeepSeekClient:
     client = DeepSeekClient(api_key=api_key, model=model, base_url=DEFAULT_DEEPSEEK_BASE_URL)
     client.kwargs.update({"temperature": 0.1, "max_tokens": max_output_tokens})
@@ -668,6 +748,17 @@ def _make_filter_client(api_key: str, model: str, max_output_tokens: int) -> Dee
     # 与 Step 6 (6.generate_docs.py) 和 topic_research.py 保持一致的关闭方式。
     client.kwargs["thinking"] = {"type": "disabled"}
     return client
+
+
+def _filter_batch_max_tokens(base_tokens: int) -> int:
+    """Give the filter batch enough room for one full JSON object per paper.
+
+    The prompt asks for ~150-280 French chars of TLDR plus four 40-90 char
+    fields per paper, so a 10-doc batch needs roughly 4-6k tokens of content.
+    A tight global cap (e.g. 8192) leaves no margin once the model writes
+    slightly longer fields, and every batch ends in finish_reason=length.
+    """
+    return max(int(base_tokens or 0), 16384)
 
 
 def _make_filter_runner(
@@ -720,15 +811,15 @@ def merge_filter_result(
     if not tldr_en:
         tldr_en = "not relevant" if score <= 0 else evidence_en
     if not tldr_cn:
-        tldr_cn = "不相关" if score <= 0 else (evidence_cn or tldr_en)
+        tldr_cn = "non pertinent" if score <= 0 else (evidence_cn or tldr_en)
     if not motivation_cn:
-        motivation_cn = "不相关" if score <= 0 else evidence_cn
+        motivation_cn = "non pertinent" if score <= 0 else evidence_cn
     if not method_cn:
-        method_cn = "不相关" if score <= 0 else "方法细节请参考摘要与原文"
+        method_cn = "non pertinent" if score <= 0 else "Détails de la méthode dans l'abstract et l'article complet."
     if not result_cn:
-        result_cn = "不相关" if score <= 0 else tldr_cn
+        result_cn = "non pertinent" if score <= 0 else tldr_cn
     if not conclusion_cn:
-        conclusion_cn = "不相关" if score <= 0 else tldr_cn
+        conclusion_cn = "non pertinent" if score <= 0 else tldr_cn
 
     matched_idx = _coerce_int(item.get("matched_requirement_index"), 0)
     matched_req = requirement_by_index.get(matched_idx) if matched_idx > 0 else None
@@ -766,7 +857,7 @@ def _filter_batch(
     max_output_tokens: int,
     debug_dir: str,
 ) -> tuple[int, List[Dict[str, str]], List[Dict[str, Any]]]:
-    client = _make_filter_client(api_key, filter_model, max_output_tokens)
+    client = _make_filter_client(api_key, filter_model, _filter_batch_max_tokens(max_output_tokens))
     runner = _make_filter_runner(
         client,
         all_requirements=all_requirements,
@@ -776,13 +867,40 @@ def _filter_batch(
     return (
         batch_idx,
         batch,
-        recover_filter_results(
+        _recover_with_split_cap(
             batch,
             runner,
             max_attempts=MAX_FILTER_RETRIES,
             debug_tag=f"batch_{batch_idx:03d}",
+            min_batch=2,
         ),
     )
+
+
+def _filter_batch_safe(
+    batch_idx: int,
+    batch: List[Dict[str, str]],
+    api_key: str,
+    all_requirements: List[Dict[str, str]],
+    filter_model: str,
+    max_output_tokens: int,
+    debug_dir: str,
+) -> tuple[int, List[Dict[str, str]], List[Dict[str, Any]]]:
+    """Never raise from a worker thread: return an empty result so the caller's
+    missing-doc recovery (single-doc calls) can pick the batch up."""
+    try:
+        return _filter_batch(
+            batch_idx,
+            batch,
+            api_key,
+            all_requirements,
+            filter_model,
+            max_output_tokens,
+            debug_dir,
+        )
+    except Exception as exc:
+        log(f"[WARN] filter batch {batch_idx:03d} failed: {exc}")
+        return batch_idx, batch, []
 
 
 def process_file(
@@ -878,7 +996,7 @@ def process_file(
         for idx, batch in enumerate(batches, start=1):
             log(f"[INFO] filter batch {idx}/{total_batches} dispatch docs={len(batch)}")
             pending[executor.submit(
-                _filter_batch,
+                _filter_batch_safe,
                 idx,
                 batch,
                 api_key,
@@ -907,7 +1025,7 @@ def process_file(
             if _norm_text(doc.get("id"))
         }
         recovery_docs = list(recovery_map.values())
-        recovery_client = _make_filter_client(api_key, filter_model, max_output_tokens)
+        recovery_client = _make_filter_client(api_key, filter_model, _filter_batch_max_tokens(max_output_tokens))
         log(
             f"[WARN] start missing-doc recovery: failed_batches_docs={len(failed_docs)} "
             f"| missing_after_merge={len(missing_docs)} | recover_docs={len(recovery_docs)}"
