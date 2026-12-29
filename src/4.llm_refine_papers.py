@@ -777,7 +777,7 @@ def _filter_batch_max_tokens(base_tokens: int) -> int:
     A tight global cap (e.g. 8192) leaves no margin once the model writes
     slightly longer fields, and every batch ends in finish_reason=length.
     """
-    return max(int(base_tokens or 0), 16384)
+    return min(max(int(base_tokens or 0), 16384), 16384)
 
 
 def _make_filter_runner(

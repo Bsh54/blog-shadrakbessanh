@@ -46,7 +46,7 @@ jobs:
       SUMMARY_BASE_URL: ${{ secrets.SUMMARY_BASE_URL }}
       SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
       LLM_PRIMARY_BASE_URL: ${{ secrets.LLM_PRIMARY_BASE_URL }}
-      DPR_LLM_MAX_OUTPUT_TOKENS: "32768"
+      DPR_LLM_MAX_OUTPUT_TOKENS: "16384"
       DPR_LLM_TIMEOUT_SECONDS: "600"
       # Embedding + rerank (public zwwen service, same as local)
       DPR_EMBED_API_URL: ${{ secrets.DPR_EMBED_API_URL || 'https://zwwen.online/embed' }}
