@@ -15,6 +15,18 @@ import requests
 
 # 单次实验级别的全局 token 统计（需由调用方在实验开始前手动 reset）
 DEFAULT_MAX_OUTPUT_TOKENS = 393216
+DEFAULT_LLM_TIMEOUT_SECONDS = 300
+
+
+def _resolve_llm_timeout() -> int:
+    """Per-request HTTP timeout. Slow gateways (2api) need more than 120s."""
+    raw = os.getenv("DPR_LLM_TIMEOUT_SECONDS") or os.getenv("LLM_TIMEOUT_SECONDS")
+    if not raw:
+        return DEFAULT_LLM_TIMEOUT_SECONDS
+    try:
+        return max(10, int(raw))
+    except Exception:
+        return DEFAULT_LLM_TIMEOUT_SECONDS
 
 
 def resolve_max_output_tokens(default: int = DEFAULT_MAX_OUTPUT_TOKENS) -> int:
@@ -541,7 +553,7 @@ class LLMClient:
         for attempt_idx, req_base in enumerate(request_bases, start=1):
             request_url = self._build_chat_completions_url(req_base)
             try:
-                response = requests.post(request_url, headers=headers, json=payload, timeout=120)
+                response = requests.post(request_url, headers=headers, json=payload, timeout=_resolve_llm_timeout())
                 response.raise_for_status()
                 try:
                     response_data = response.json()
