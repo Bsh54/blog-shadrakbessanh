@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-29T08:45:38.711185+00:00",
+  "updated_date": "20261229",
+  "carryover_days": 9,
+  "tag_states": {
+    "NLP-LR": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "AFR-AI": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "DID": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "RAG": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "AGENTS": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "LLM": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "SPEECH": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "VISION": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "REASON": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "EFF": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "SAFETY": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "CODE": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    },
+    "IMPACT": {
+      "updated_date": "20261229",
+      "carryover_days": 9,
+      "items": []
+    }
+  }
+}
