@@ -20,7 +20,11 @@ const dateStr = new Date(data.date).toLocaleDateString('en-US', {
 ---
 <article class="card">
   <a href={href} class="card-cover-link">
-    <TypoCover title={titleEn} tags={data.tags} variant="card" />
+    {data.cover_image ? (
+      <img class="card-cover-img" src={data.cover_image} alt={titleEn} width="1200" height="800" loading="lazy" decoding="async" />
+    ) : (
+      <TypoCover title={titleEn} tags={data.tags} variant="card" />
+    )}
   </a>
   <h3 class="card-title lang-en-only"><a href={href}>{titleEn}</a></h3>
   {titleFr !== titleEn && (
@@ -38,4 +42,12 @@ const dateStr = new Date(data.date).toLocaleDateString('en-US', {
     transition: transform 0.25s;
   }
   .card:hover .card-cover-link { transform: translateY(-3px); }
+  .card-cover-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: inherit;
+  }
 </style>

@@ -38,6 +38,7 @@ const posts = defineCollection({
     blog_title_fr: z.string().optional(),
     blog_excerpt: z.string().optional(),
     blog_excerpt_fr: z.string().optional(),
+    cover_image: z.string().optional(),
   }),
 });
 

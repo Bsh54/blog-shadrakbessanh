@@ -58,6 +58,11 @@ jobs:
       PUBLIC_RERANK_API_BASE_URL: "https://zwwen.online/rerank"
       DPR_RERANK_GLOBAL_POOL_LIMIT: "120"
       DPR_RERANK_GUARANTEED_PER_LANE: "2"
+      # Cover images (RemakeFace gateway, public endpoint)
+      COVER_IMAGE_BASE_URL: ${{ vars.COVER_IMAGE_BASE_URL || 'https://api.shadrakbessanh.me/img' }}
+      COVER_IMAGE_TOKEN_FILE: ""
+      COVER_IMAGE_TOKEN: ${{ secrets.COVER_IMAGE_TOKEN }}
+      COVER_IMAGE_MODEL: ${{ vars.COVER_IMAGE_MODEL || 'banana_pro' }}
 
     steps:
       - name: Checkout
@@ -91,6 +96,21 @@ jobs:
           echo "gateway /v1/models -> $code"
           [ "$code" = "200" ] || { echo "LLM gateway unreachable"; exit 1; }
 
+      - name: Check cover image gateway
+        env:
+          COVER_IMAGE_BASE_URL: ${{ vars.COVER_IMAGE_BASE_URL || 'https://api.shadrakbessanh.me/img' }}
+          COVER_IMAGE_TOKEN: ${{ secrets.COVER_IMAGE_TOKEN }}
+        run: |
+          if [ -z "$COVER_IMAGE_TOKEN" ]; then
+            echo "COVER_IMAGE_TOKEN secret missing: covers will be skipped"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -m 20 \
+            -H "Authorization: Bearer ${COVER_IMAGE_TOKEN}" \
+            "${COVER_IMAGE_BASE_URL%/}/v1/models")
+          echo "cover gateway /v1/models -> $code"
+          [ "$code" = "200" ] || echo "WARN: cover gateway unreachable, covers will be skipped"
+
       - name: Run pipeline (includes step 7 sync to web/src/content/posts)
         timeout-minutes: 75
         run: |
@@ -113,7 +133,8 @@ jobs:
           # Content to commit:
           #  - docs/: raw markdown produced by the pipeline (source of truth)
           #  - web/src/content/posts/: editorial markdown consumed by Astro
-          git add docs web/src/content/posts 2>/dev/null || true
+          #  - web/public/covers/: generated cover images (one per post)
+          git add docs web/src/content/posts web/public/covers 2>/dev/null || true
           # archive/ is gitignored: force-add the small state files only, so
           # `git add` never exits 1 on an ignored path and kills the step.
           for f in archive/arxiv_seen.json archive/crawl_state.json archive/carryover.json; do

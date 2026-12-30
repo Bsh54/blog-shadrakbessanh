@@ -10,6 +10,7 @@ tldr: "How CottonPay turns cotton deliveries into verifiable digital credentials
 source: personal
 selection_source: handwritten
 id: cottonpay-digital-identity-id4africa
+cover_image: /covers/2026-05-20-cottonpay-digital-identity-id4africa.webp
 ---
 
 **CottonPay** won **2nd place** at the **Africa Digital ID Hackathon 2026 (ID4Africa)**, hosted by Carnegie Mellon University Africa's Upanzi Network and MicroSave Consulting in Abidjan, Cote d'Ivoire. Here is the problem it solves and how we built it.

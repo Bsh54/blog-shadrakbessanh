@@ -10,6 +10,7 @@ tldr: "A short introduction: who I am, where I come from, what I build, and what
 source: personal
 selection_source: handwritten
 id: who-is-bessanh-shadrak
+cover_image: /covers/2026-07-25-who-is-bessanh-shadrak.webp
 ---
 
 I'm **BESSANH Shadrak**, a Full-Stack and AI Developer from **Benin, West Africa**, and a Computer Science student at IFRI (Institut de Formation et de Recherche en Informatique), Universite d'Abomey-Calavi.

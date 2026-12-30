@@ -10,6 +10,7 @@ tldr: "Millions speak Fon in Benin, yet almost no AI understands it. Here is how
 source: personal
 selection_source: handwritten
 id: preserving-the-fon-language-with-ai
+cover_image: /covers/2026-06-10-preserving-the-fon-language-with-ai.webp
 ---
 
 Fongbe (Fon) is spoken by **millions of people in Benin**, and almost no AI understands it. Large language models are trained mostly on English and a handful of high-resource languages. Most African languages are invisible to them. The **Fon Dataset Generator** is my attempt to change that, one dataset at a time.

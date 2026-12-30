@@ -72,11 +72,15 @@ const related = relatedPosts(allPosts as any[], post as any, 3);
   path={`/${post.id}`}
   type="article"
   article={articleData}
+  image={post.data.cover_image}
   imageAlt={titleEn}
 >
 
   <!-- HERO full-width -->
-  <section class={`article-hero ${cover.className}`}>
+  <section class={`article-hero ${cover.className}${post.data.cover_image ? ' has-cover' : ''}`}>
+    {post.data.cover_image ? (
+      <img class="article-hero-img" src={post.data.cover_image} alt={titleEn} width="1200" height="800" decoding="async" />
+    ) : (
     <svg class="article-hero-pattern" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`transform: rotate(${rotation}deg)`}>
       {patternIndex === 0 && (
         <g fill="none" stroke="currentColor" stroke-width="2">
@@ -215,6 +219,7 @@ const related = relatedPosts(allPosts as any[], post as any, 3);
         </g>
       )}
     </svg>
+    )}
 
     <div class="article-hero-content">
       <nav class="article-hero-breadcrumb">
@@ -369,6 +374,33 @@ const related = relatedPosts(allPosts as any[], post as any, 3);
     height: 120%;
     opacity: 0.18;
     pointer-events: none;
+  }
+
+  .article-hero.has-cover {
+    color: var(--paper-50);
+  }
+  .article-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .article-hero.has-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 11, 10, 0.15) 0%, rgba(11, 11, 10, 0.72) 100%);
+    pointer-events: none;
+  }
+  .article-hero.has-cover .article-hero-title,
+  .article-hero.has-cover .article-hero-subtitle,
+  .article-hero.has-cover .article-hero-breadcrumb,
+  .article-hero.has-cover .article-hero-author,
+  .article-hero.has-cover .article-hero-byline,
+  .article-hero.has-cover .article-hero-byline a {
+    color: var(--paper-50);
   }
 
   .article-hero-content {

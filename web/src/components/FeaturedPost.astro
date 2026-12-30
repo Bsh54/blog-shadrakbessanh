@@ -22,7 +22,11 @@ const dateStr = new Date(data.date).toLocaleDateString('en-US', {
 ---
 <div class="featured">
   <a href={href} class="featured-cover-link">
-    <TypoCover title={titleEn} tags={data.tags} variant="featured" />
+    {data.cover_image ? (
+      <img class="featured-cover-img" src={data.cover_image} alt={titleEn} width="1200" height="800" decoding="async" />
+    ) : (
+      <TypoCover title={titleEn} tags={data.tags} variant="featured" />
+    )}
   </a>
   <div class="featured-body">
     <span class="featured-kicker" data-i18n-key="today_read">Today's read</span>
@@ -49,4 +53,12 @@ const dateStr = new Date(data.date).toLocaleDateString('en-US', {
     transition: transform 0.25s;
   }
   .featured:hover .featured-cover-link { transform: translateY(-2px); }
+  .featured-cover-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: inherit;
+  }
 </style>

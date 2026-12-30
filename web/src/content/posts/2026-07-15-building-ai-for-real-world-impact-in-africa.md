@@ -10,6 +10,7 @@ tldr: "Most AI demos impress for five minutes and solve nothing. Here is the app
 source: personal
 selection_source: handwritten
 id: building-ai-for-real-world-impact-in-africa
+cover_image: /covers/2026-07-15-building-ai-for-real-world-impact-in-africa.webp
 ---
 
 I build AI for one reason: to solve concrete problems for real people. Not to chase benchmarks, not to impress for five minutes. Here is the approach behind projects like NAWIRI, CottonPay, NeuroBridge and Oreus.

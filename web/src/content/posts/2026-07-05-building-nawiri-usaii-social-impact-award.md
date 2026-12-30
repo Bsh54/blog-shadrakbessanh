@@ -10,6 +10,7 @@ tldr: "How I built NAWIRI, a multilingual conversational AI that helps West Afri
 source: personal
 selection_source: handwritten
 id: building-nawiri-usaii-social-impact-award
+cover_image: /covers/2026-07-05-building-nawiri-usaii-social-impact-award.webp
 ---
 
 In June 2026, my project **NAWIRI** won the **Social Impact Award** at the **USAII Global AI Hackathon 2026**, organized by the United States Artificial Intelligence Institute. The competition drew more than **6,000 participants from over 90 countries**, with 808 qualified teams and 622 projects evaluated, and only **15 winners**. This is the story of what we built and why.

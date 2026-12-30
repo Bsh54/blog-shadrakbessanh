@@ -791,6 +791,18 @@ def main() -> None:
     else:
         print("[INFO] Step 7 skipped: scripts/sync_content.py not found.", flush=True)
 
+    # Step 7.1: generate one editorial cover image per new post (RemakeFace
+    # gateway). Non-fatal: a post without a cover keeps the typographic SVG.
+    covers_script = os.path.join(os.path.dirname(SRC_DIR), "scripts", "generate_covers.py")
+    if os.path.exists(covers_script):
+        status_reporter.report(step_code="step7.1", step_label="Step 7.1 - Cover images", force=True)
+        try:
+            run_step("Step 7.1 - Generate cover images", [python, covers_script])
+        except Exception as e:
+            print(f"[WARN] Step 7.1 cover images failed, continuing: {e}", flush=True)
+    else:
+        print("[INFO] Step 7.1 skipped: scripts/generate_covers.py not found.", flush=True)
+
     # Step 8: notify search engines (IndexNow + sitemap ping). Non-fatal.
     # Runs after the blog sync so the URL list reflects what Vercel will
     # serve on the next rebuild. See scripts/seo_ping.py for the full flow.
