@@ -164,6 +164,9 @@ def generate_image(prompt: str, *, base_url: str, model: str, api_token: str,
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_token}",
+            # Cloudflare in front of the gateway rejects Python-urllib's
+            # default User-Agent with a 403; send a plain one.
+            "User-Agent": "blog-covers/1.0",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
