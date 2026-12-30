@@ -1,0 +1,24 @@
+name: cover-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe RemakeFace gateway from a GitHub IP
+        env:
+          TOKEN: ${{ secrets.COVER_IMAGE_TOKEN }}
+        run: |
+          start=$(date +%s)
+          code=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 300 \
+            -H "Authorization: Bearer ${TOKEN}" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: blog-covers/1.0" \
+            -X POST "https://api.shadrakbessanh.me/img/v1/images/generations" \
+            -d '{"model":"banana2_lite","prompt":"Minimal editorial illustration, absolutely no text, no letters, no words, no labels, no watermark. Warm paper tones, indigo accents, flat modern vector style: a stylized map of Africa with glowing threads","size":"1152x896","n":1,"response_format":"b64_json"}')
+          end=$(date +%s)
+          echo "http=$code elapsed=$((end-start))s"
+          head -c 200 /tmp/out.json
